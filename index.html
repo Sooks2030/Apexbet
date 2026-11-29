@@ -70,14 +70,11 @@
       .logo-word .bet{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
       .logo-tag{font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin-top:3px}
       .header-mid{flex:1 1 auto;display:flex;justify-content:center;min-width:240px}
-      .wallet{display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 4px 18px rgba(0,0,0,.4)}
-      .wallet-bal{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 10px}
+      .wallet{display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+      .wallet-bal{display:flex;align-items:center;gap:8px;padding:5px 12px}
       .coin-ic{width:22px;height:22px;flex:0 0 auto}
       .wallet-amt{font-family:var(--font-disp);font-weight:700;font-size:17px;color:var(--gold)}
       .wallet-amt small{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em}
-      .reload-btn{background:linear-gradient(180deg,#FFCF3D,var(--gold));color:#3A2700;font-weight:800;font-size:13px;border-radius:999px;padding:8px 14px;min-height:36px;transition:filter .15s,opacity .15s;white-space:nowrap;box-shadow:0 2px 12px rgba(255,184,0,.3)}
-      .reload-btn:hover:not(:disabled){filter:brightness(1.1)}
-      .reload-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
       .header-right{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin-left:auto}
       .vip{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 12px;min-width:168px}
       .vip-top{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700}
@@ -409,8 +406,13 @@
       .chat-msgs{flex:1;overflow-y:auto;padding:12px 12px 6px;display:flex;flex-direction:column;gap:11px;min-height:0}
       .msg{display:flex;gap:8px;animation:fadeIn .25s ease}
       .msg .av{width:28px;height:28px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;font-family:var(--font-disp);color:#fff}
-      .msg .who{font-size:11.5px;font-weight:800}
-      .msg .who .tm{color:var(--muted2);font-weight:600;font-size:10px;margin-left:5px}
+      .msg .msg-main{flex:1;min-width:0}
+      .msg .who{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11.5px;font-weight:800;line-height:1.2}
+      .msg .who .chat-name{min-width:0;overflow-wrap:anywhere}
+      .msg .who .tm{margin-left:auto;font-size:10px;opacity:.6;color:var(--muted2);font-weight:600;white-space:nowrap;flex-shrink:0}
+      .msg .who .admin-tag,.msg .who .dev-badge{white-space:nowrap;flex-shrink:0;font-size:10px;padding:2px 6px;line-height:1.2;margin-left:0}
+      .msg .who .dev-badge .dev-code{line-height:1.2;padding:0 3px}
+      .msg .who .chat-verified-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(255,184,0,.16);border:1px solid rgba(255,184,0,.6);color:var(--gold);font-size:10px;line-height:1.2;white-space:nowrap;flex-shrink:0}
       .msg .tx{font-size:13px;color:#D8D2F5;line-height:1.4;word-break:break-word}
       .msg .tx b{color:var(--gold)}
       .msg.me .who{color:#B7A8FF}
@@ -498,7 +500,7 @@
       .dev-badge .dev-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:.92em;background:rgba(13,11,26,.38);border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:0 4px;line-height:1.5}
       .dev-badge-sm{font-size:10.5px;padding:2px 8px;gap:5px}
       .vip.dev-active{border-color:rgba(245,158,11,.85);box-shadow:0 0 16px rgba(124,58,237,.5),0 0 12px rgba(245,158,11,.35)}
-      .msg .who .dev-badge{margin-left:6px}
+      .msg .who .dev-badge{margin-left:0}
       .lb-tier .dev-badge{margin-top:2px}
       .prof-joined{font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:600}
       /* Edit Profile — username & avatar selector */
@@ -674,12 +676,11 @@
       body.mobile-mode .logo{flex:0 0 auto;gap:0}
       body.mobile-mode .logo svg{width:30px;height:30px}
       body.mobile-mode .header-mid{min-width:0;flex:1 1 auto;order:0}
-      body.mobile-mode .wallet{width:100%;justify-content:space-between;min-width:0;flex-wrap:nowrap}
-      body.mobile-mode .wallet-bal{padding:4px 2px 4px 7px;gap:4px;min-width:0}
+      body.mobile-mode .wallet{width:100%;justify-content:center;min-width:0;flex-wrap:nowrap}
+      body.mobile-mode .wallet-bal{padding:5px 8px;gap:5px;min-width:0}
       body.mobile-mode .wallet .coin-ic{width:17px;height:17px}
       body.mobile-mode .wallet-amt{font-size:13.5px;white-space:nowrap}
-      body.mobile-mode .wallet-amt small{display:none}
-      body.mobile-mode .reload-btn{padding:6px 9px;font-size:11px;min-height:40px;flex:0 0 auto;white-space:nowrap}
+      body.mobile-mode .wallet-amt small{font-size:9px}
       body.mobile-mode .header-right{margin-left:0;flex:0 0 auto;gap:6px;flex-wrap:nowrap}
       body.mobile-mode .profile-wrap{flex:0 0 auto}
       body.mobile-mode table.bets{min-width:0;font-size:12px}
@@ -805,7 +806,6 @@
               <svg class="coin-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFB800"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="#B97F00" stroke-width="1.6"/><path d="M12 7.4 L14.1 15.2 L9.9 15.2 Z" fill="#B97F00"/></svg>
               <span class="wallet-amt num"><span id="balanceAmt">0.00</span> <small>COINS</small></span>
             </div>
-            <button class="reload-btn" id="reloadBtn" disabled>+ Vault / Free Reload</button>
           </div>
         </div>
 
@@ -1555,6 +1555,7 @@
             <input class="admin-input" id="adminAnnounceInput" type="text" maxlength="240" placeholder="Announcement text for Live Chat" aria-label="Admin announcement" />
             <button type="button" class="admin-gold-btn" id="adminAnnounceBtn">Send [ADMIN] Post</button>
             <button type="button" class="admin-danger-btn" id="adminClearChatBtn">Clear Chat</button>
+            <button type="button" class="admin-danger-btn" id="adminClearBetsBtn">Clear Live Bets</button>
           </div>
         </div>
 
@@ -1613,7 +1614,7 @@
           <svg width="21" height="21" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
           Continue with Google
         </button>
-        <div class="auth-note" id="authNote">Free virtual Coins only — no real money, no deposits. One Google account keeps its own wallet and progress.</div>
+        <div class="auth-note" id="authNote">Sign in with Google to claim your one-time <b style="color:var(--gold)">+1,000 Coins Sign-Up Bonus</b> — free virtual Coins only, no real money, no deposits. One Google account keeps its own wallet and progress.</div>
       </div>
     </div>
 
@@ -1674,9 +1675,9 @@
       balance: 0, totalWagered: 0, vipWagered: 0, net: 0, bets: 0, wins: 0, biggestWin: 0,
       biggestMult: 0, gameWagered: {}, gameCounts: {}, animations: true,
       nonce: 0, profitSeries: [0], muted: false, rakeback: 0, ghost: false,
-      faucetReadyAt: Date.now() + 5*60*1000,
       customUsername: '', customAvatar: { type:'google' },
       customPhotoDataUrl: '', vipTier: 'Bronze', isVerified: false,
+      signupBonusClaimed: false, isNewLocalAccount: false,
     };
     let liveFeedReady = false;
 
@@ -1713,14 +1714,46 @@
        (profiles, chat, live bets, leaderboard, online count) read
        ONLY from RTDB — there are no simulated bots anywhere. */
     let db = null;
-    let dbRef = null, dbSet = null, dbGet = null, dbUpdate = null, dbPush = null;
-    let dbOnValue = null, dbQuery = null, dbLimitToLast = null, dbOnDisconnect = null, dbServerTimestamp = null;
+    let dbRef = null, dbSet = null, dbGet = null, dbUpdate = null, dbPush = null, dbRemove = null;
+    let dbOnValue = null, dbQuery = null, dbLimitToLast = null, dbOnDisconnect = null, dbServerTimestamp = null, dbRunTransaction = null;
     let rtdbStarted = false;
     let allUsersMap = {};
     let myUserUnsub = null;
     let lastDbSyncAt = 0;
     let suppressMySyncUntil = 0;
     const claimedRainIds = new Set();
+    let lastChatSnapshot = null;
+    /* Sign-up bonus bootstrap state per uid: 'awaiting' (signed in,
+       /users check not started), 'pending' (check in flight), 'done'.
+       While not 'done', syncUserToDb() is blocked so a local balance
+       can never create or overwrite the Firebase profile before the
+       one-time bonus check has read it. */
+    const dbBootstrapState = {};
+    /* Coin Rain claim lock — local half. The server half lives in
+       Firebase at /chat/{rainId}/claimedBy/{uid}; this per-account
+       localStorage record mirrors it so a claimed rain renders as
+       Claimed ✓ instantly on this device, even before RTDB replies. */
+    function rainLocalKey(rainId){ return (currentUser && currentUser.uid ? currentUser.uid : 'guest') + ':' + rainId; }
+    function rainStorageKey(){ return 'apex_claimed_rains_' + (currentUser && currentUser.uid ? currentUser.uid : 'guest'); }
+    function hasLocalRainClaim(rainId){
+      if (!rainId) return false;
+      if (claimedRainIds.has(rainLocalKey(rainId))) return true;
+      try {
+        const arr = JSON.parse(localStorage.getItem(rainStorageKey()) || '[]');
+        return Array.isArray(arr) && arr.indexOf(rainId) !== -1;
+      } catch(e){ return false; }
+    }
+    function markLocalRainClaim(rainId){
+      if (!rainId) return;
+      claimedRainIds.add(rainLocalKey(rainId));
+      try {
+        const key = rainStorageKey();
+        const arr = JSON.parse(localStorage.getItem(key) || '[]');
+        const list = Array.isArray(arr) ? arr : [];
+        if (list.indexOf(rainId) === -1) list.push(rainId);
+        localStorage.setItem(key, JSON.stringify(list.slice(-200)));
+      } catch(e){}
+    }
     function escHtml(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     function favoriteGameCalc(){
       let fav = '', favCount = 0, favWag = -1;
@@ -1751,6 +1784,7 @@
         balance: Math.round((+S.balance || 0) * 100) / 100,
         vipTier: S.vipTier || (isDev ? 'Apex Bet Dev' : 'Bronze'),
         isVerified: typeof S.isVerified === 'boolean' ? !!S.isVerified : isDev,
+        signupBonusClaimed: !!S.signupBonusClaimed,
         totalWagered: Math.round((+S.totalWagered || 0) * 100) / 100,
         netProfit: Math.round((+S.net || 0) * 100) / 100,
         totalBets: +S.bets || 0,
@@ -1765,6 +1799,12 @@
       /* Demo preview accounts are not real Firebase Auth users, so
          RTDB security rules would reject the write — keep them local. */
       if (currentUser.isDemo) return;
+      /* Sign-up bonus gate: until bootstrapDbProfile() has checked
+         whether /users/{uid} already exists, never write the profile —
+         a local 0 balance must not create the record (which would eat
+         the one-time bonus) or clobber a balance saved on another device. */
+      const bst = dbBootstrapState[currentUser.uid];
+      if (bst && bst !== 'done') return;
       try {
         suppressMySyncUntil = Date.now() + 1200;
         dbUpdate(dbRef(db, 'users/' + currentUser.uid), buildDbProfile()).catch(function(){});
@@ -1805,13 +1845,14 @@
           if (typeof d.balance === 'number' && Math.abs(d.balance - S.balance) > 0.001){ S.balance = d.balance; changed = true; }
           if (d.vipTier && TIERS.some(t => t.name === d.vipTier) && d.vipTier !== S.vipTier){ S.vipTier = d.vipTier; changed = true; }
           if (typeof d.isVerified === 'boolean' && d.isVerified !== S.isVerified){ S.isVerified = d.isVerified; changed = true; }
+          if (d.signupBonusClaimed === true && !S.signupBonusClaimed){ S.signupBonusClaimed = true; changed = true; }
           if (typeof d.totalWagered === 'number' && d.totalWagered > S.totalWagered){ S.totalWagered = d.totalWagered; }
           if (typeof d.username === 'string' && d.username && d.username !== myDisplayName() && d.username !== (currentUser.displayName || '')){
             /* Admin may have renamed via DB — only adopt if local custom name is empty or matches old DB name is unknowable; adopt DB username as custom. */
             if (!S.customUsername || S.customUsername !== d.username){ S.customUsername = d.username; changed = true; }
           }
           if (changed){
-            try { localStorage.setItem(userStorageKey(currentUser.uid), JSON.stringify(Object.assign(JSON.parse(localStorage.getItem(userStorageKey(currentUser.uid)) || '{}'), { balance: S.balance, vipTier: S.vipTier, isVerified: S.isVerified, customUsername: S.customUsername }))); } catch(e){}
+            try { localStorage.setItem(userStorageKey(currentUser.uid), JSON.stringify(Object.assign(JSON.parse(localStorage.getItem(userStorageKey(currentUser.uid)) || '{}'), { balance: S.balance, vipTier: S.vipTier, isVerified: S.isVerified, customUsername: S.customUsername, signupBonusClaimed: !!S.signupBonusClaimed }))); } catch(e){}
             refreshWallet();
             try { syncVerifiedBadge(); } catch(e){}
             try { syncCustomProfile(); } catch(e){}
@@ -1829,6 +1870,78 @@
       if (!db || !dbRef || !dbUpdate || !uid) return;
       try { dbUpdate(dbRef(db, 'users/' + uid), { online: false }).catch(function(){}); } catch(e){}
     }
+    /* ============ ONE-TIME SIGN-UP BONUS — 1,000 Coins, Firebase-locked ============
+       On Google Sign-In the source of truth is Firebase, checked FIRST:
+       - /users/{uid} does NOT exist → create the profile with
+         balance: 1000, signupBonusClaimed: true, vipTier Bronze
+         (Apex Bet Dev for suksdorfg@gmail.com), isVerified false
+         (true for the developer account), and celebrate with a toast.
+       - /users/{uid} already exists → load the stored balance and
+         NEVER award the bonus again (not on refresh, not on another
+         device). Guests stay at 0.00 Coins until they sign in. */
+    function handleLocalSignupBonus(user){
+      /* Demo preview accounts cannot reach RTDB, so their one-time
+         bonus is locked to the brand-new local account record instead. */
+      if (!user || !S.isNewLocalAccount || S.signupBonusClaimed) return;
+      S.balance = 1000;
+      S.signupBonusClaimed = true;
+      try { saveUserData(); } catch(e){}
+      try { refreshWallet(); } catch(e){}
+      try { Sound.coinCascade(true); } catch(e){}
+      toast('Welcome to APEX.BET! +1,000.00 Coins Sign-Up Bonus added!', 'gold');
+    }
+    function bootstrapDbProfile(user){
+      if (!user) return;
+      if (user.isDemo || !db || !dbRef || !dbGet){
+        try { syncUserToDb(); } catch(e){}
+        handleLocalSignupBonus(user);
+        return;
+      }
+      const st = dbBootstrapState[user.uid];
+      if (st === 'pending') return;
+      if (st === 'done'){ try { syncUserToDb(); } catch(e){} return; }
+      dbBootstrapState[user.uid] = 'pending';
+      (async () => {
+        try {
+          const snap = await dbGet(dbRef(db, 'users/' + user.uid));
+          if (!currentUser || currentUser.uid !== user.uid) return;
+          /* The check has read Firebase — profile writes are safe now.
+             Everything below runs synchronously, so no other sync can
+             slip in between the check and the state changes. */
+          dbBootstrapState[user.uid] = 'done';
+          if (!snap.exists()){
+            const dev = isAdminUser(user);
+            S.balance = 1000;
+            S.signupBonusClaimed = true;
+            if (dev){ S.vipTier = 'Apex Bet Dev'; S.isVerified = true; }
+            else if (!S.vipTier) S.vipTier = 'Bronze';
+            /* saveUserData persists locally AND creates /users/{uid}
+               with balance 1000 + signupBonusClaimed: true. */
+            saveUserData();
+            refreshWallet();
+            try { syncVerifiedBadge(); } catch(e){}
+            try { Sound.coinCascade(true); } catch(e){}
+            toast('Welcome to APEX.BET! +1,000.00 Coins Sign-Up Bonus added!', 'gold');
+          } else {
+            const d = snap.val() || {};
+            if (typeof d.balance === 'number' && isFinite(d.balance)) S.balance = d.balance;
+            if (d.vipTier && TIERS.some(t => t.name === d.vipTier)) S.vipTier = d.vipTier;
+            if (typeof d.isVerified === 'boolean') S.isVerified = d.isVerified;
+            /* Existing profile: mark the bonus claimed so it can
+               never be awarded on any later login or device. */
+            S.signupBonusClaimed = true;
+            saveUserData();
+            refreshWallet();
+            try { syncVerifiedBadge(); } catch(e){}
+          }
+        } catch(e){
+          dbBootstrapState[user.uid] = 'done';
+          try { syncUserToDb(); } catch(_){}
+        } finally {
+          if (dbBootstrapState[user.uid] === 'pending') dbBootstrapState[user.uid] = 'done';
+        }
+      })();
+    }
     function startRtdbListeners(){
       if (rtdbStarted || !db || !dbRef || !dbOnValue) return;
       rtdbStarted = true;
@@ -1842,7 +1955,7 @@
       } catch(e){}
       try {
         const q = dbQuery(dbRef(db, 'chat'), dbLimitToLast(50));
-        dbOnValue(q, function(snap){ try { renderChatFromDb(snap.val()); } catch(e){} });
+        dbOnValue(q, function(snap){ lastChatSnapshot = snap.val(); try { renderChatFromDb(lastChatSnapshot); } catch(e){} });
       } catch(e){}
       try {
         const q2 = dbQuery(dbRef(db, 'liveBets'), dbLimitToLast(25));
@@ -1891,9 +2004,25 @@
     function pushChatToDb(text, opts){
       opts = opts || {};
       if (!currentUser) return false;
+      const rainAmount = Math.floor(+opts.rainAmount || 0);
+      const createdAt = Date.now();
       if (!db || !dbPush || !dbRef || currentUser.isDemo){
-        /* Demo / offline fallback: render locally only (no bots involved). */
-        try { renderSingleChatMsg({ uid: currentUser.uid, username: opts.username || myDisplayName(), photoUrl: opts.username ? '' : myPhotoUrlForDb(), vipTier: S.vipTier, isVerified: !!effectiveVerified(), text: text, isAdmin: !!opts.isAdmin, rainAmount: opts.rainAmount || 0, timestamp: Date.now() }, null); } catch(e){}
+        /* Demo / offline fallback: render locally only (no bots involved).
+           A local rain still gets a rainId + 2-minute window + claim lock. */
+        try {
+          const localMsg = { uid: currentUser.uid, username: opts.username || myDisplayName(), photoUrl: opts.username ? '' : myPhotoUrlForDb(), vipTier: S.vipTier, isVerified: !!effectiveVerified(), text: text, isAdmin: !!opts.isAdmin, rainAmount: rainAmount, timestamp: createdAt };
+          let localKey = null;
+          if (rainAmount > 0){
+            localKey = 'local-' + createdAt + '-' + Math.random().toString(36).slice(2, 8);
+            localMsg.type = 'coin-rain';
+            localMsg.rainId = localKey;
+            localMsg.amount = rainAmount;
+            localMsg.createdAt = createdAt;
+            localMsg.expiresAt = createdAt + 120000;
+            localMsg.claimedBy = {};
+          }
+          renderSingleChatMsg(localMsg, localKey);
+        } catch(e){}
         return true;
       }
       try {
@@ -1907,8 +2036,27 @@
           isAdmin: !!opts.isAdmin,
           timestamp: dbServerTimestamp ? dbServerTimestamp() : Date.now()
         };
-        if (opts.rainAmount) payload.rainAmount = opts.rainAmount;
         if (opts.type) payload.type = opts.type;
+        if (rainAmount > 0){
+          /* Coin Rain — server-synced claim lock. The push key becomes
+             the rainId; claimedBy starts empty and each claim writes
+             /chat/{rainId}/claimedBy/{uid} = true via runTransaction,
+             so no account can ever claim the same rain twice. */
+          const chatRef = dbRef(db, 'chat');
+          const rainRef = dbPush(chatRef);
+          const rainId = rainRef && rainRef.key ? rainRef.key : ('rain-' + createdAt + '-' + Math.random().toString(36).slice(2, 8));
+          payload.type = 'coin-rain';
+          payload.rainId = rainId;
+          payload.amount = rainAmount;
+          payload.rainAmount = rainAmount;
+          payload.createdAt = createdAt;
+          payload.timestamp = createdAt;
+          payload.expiresAt = createdAt + 120000;
+          payload.claimedBy = {};
+          if (dbSet) dbSet(rainRef, payload).catch(function(){});
+          else dbPush(chatRef, payload).catch(function(){});
+          return true;
+        }
         dbPush(dbRef(db, 'chat'), payload).catch(function(){});
         return true;
       } catch(e){ return false; }
@@ -1924,7 +2072,7 @@
     function requireAuth(){
       if (currentUser) return true;
       openAuthModal();
-      toast('Sign in with Google to play — your Coins and stats save to your account.', 'gold');
+      toast('Sign in with Google to play and claim your +1,000 Coins Sign-Up Bonus — your Coins and stats save to your account.', 'gold');
       return false;
     }
     /* Per-user save: wallet Coins, VIP wager stats, joined date, bet
@@ -1938,7 +2086,6 @@
           balance: S.balance, totalWagered: S.totalWagered, vipWagered: (typeof S.vipWagered === 'number' ? S.vipWagered : S.totalWagered),
           net: S.net, bets: S.bets, wins: S.wins, biggestWin: S.biggestWin, biggestMult: S.biggestMult,
           gameWagered: S.gameWagered, gameCounts: S.gameCounts, rakeback: S.rakeback, ghost: S.ghost,
-          faucetReadyAt: S.faucetReadyAt,
           joinedAt: (function(){ try { return localStorage.getItem('apex_joined_at') || new Date().toISOString(); } catch(e){ return new Date().toISOString(); } })(),
           betHistory: (typeof betHistory !== 'undefined' && Array.isArray(betHistory)) ? betHistory : [],
           redeemedCodes: redeemed,
@@ -1948,6 +2095,7 @@
           customPhotoDataUrl: S.customPhotoDataUrl || '',
           vipTier: S.vipTier || 'Bronze',
           isVerified: !!S.isVerified,
+          signupBonusClaimed: !!S.signupBonusClaimed,
         };
         localStorage.setItem(userStorageKey(currentUser.uid), JSON.stringify(data));
       } catch(e){}
@@ -1958,6 +2106,7 @@
       S.biggestWin = 0; S.biggestMult = 0; S.gameWagered = {}; S.gameCounts = {}; S.rakeback = 0; S.profitSeries = [0];
       S.customUsername = ''; S.customAvatar = { type:'google' };
       S.customPhotoDataUrl = ''; S.vipTier = 'Bronze'; S.isVerified = false;
+      S.signupBonusClaimed = false; S.isNewLocalAccount = false;
       try { if (typeof betHistory !== 'undefined') betHistory = []; } catch(e){}
       try {
         const raw = localStorage.getItem(userStorageKey(user.uid));
@@ -1973,7 +2122,6 @@
             if (d.gameCounts && typeof d.gameCounts === 'object') S.gameCounts = d.gameCounts;
             S.rakeback = +d.rakeback || 0;
             S.ghost = !!d.ghost;
-            if (d.faucetReadyAt) S.faucetReadyAt = +d.faucetReadyAt;
             if (d.joinedAt) { try { localStorage.setItem('apex_joined_at', d.joinedAt); } catch(e){} }
             if (Array.isArray(d.betHistory)) { try { betHistory = d.betHistory.slice(0, 30); localStorage.setItem('apex_bet_history_v1', JSON.stringify(betHistory)); } catch(e){} }
             if (Array.isArray(d.redeemedCodes)) { try { localStorage.setItem('apex_redeemed_codes', JSON.stringify(d.redeemedCodes)); } catch(e){} }
@@ -1983,6 +2131,7 @@
             S.customPhotoDataUrl = (typeof d.customPhotoDataUrl === 'string') ? d.customPhotoDataUrl : '';
             S.vipTier = (typeof d.vipTier === 'string' && TIERS.some(t => t.name === d.vipTier)) ? d.vipTier : 'Bronze';
             S.isVerified = !!d.isVerified;
+            S.signupBonusClaimed = !!d.signupBonusClaimed;
             /* Admin Panel overrides (rank / verified granted by the admin)
                win over the saved record; the admin account itself is
                verified by default. */
@@ -2005,6 +2154,7 @@
             try { localStorage.setItem('apex_ghost_mode', S.ghost ? '1' : '0'); } catch(e){}
           }
         } else {
+          S.isNewLocalAccount = true;
           /* Brand-new account: everyone starts at Bronze — except the
              developer account, which starts at Apex Bet Dev + Verified
              (unless an admin override already says otherwise). */
@@ -2119,15 +2269,22 @@
       currentUser = user;
       isDemoAuth = !!(user && user.isDemo);
       if (user){
+        /* Arm the sign-up bonus gate BEFORE loadUserData() can save:
+           while the state is not 'done', profile writes to Firebase
+           are held so the /users/{uid} existence check stays honest. */
+        if (!user.isDemo && db && dbRef && dbGet && !dbBootstrapState[user.uid]) dbBootstrapState[user.uid] = 'awaiting';
         loadUserData(user);
         applyAuthUI();
         closeAuthModal();
         refreshWallet();
         try { renderLeaderboard(); } catch(e){}
         try { renderBets(false); } catch(e){}
+        /* Re-render chat so Coin Rain buttons reflect this account's
+           server + local claim state (claimedBy/{uid}). */
+        try { if (lastChatSnapshot) renderChatFromDb(lastChatSnapshot); } catch(e){}
         /* Real-time profile sync: publish to /users/{uid}, arm the
            onDisconnect offline flag, and listen for admin changes. */
-        try { lastDbSyncAt = 0; syncUserToDb(); setupPresence(); listenToMyUser(); startRtdbListeners(); updateOnlineCounters(); } catch(e){}
+        try { lastDbSyncAt = 0; setupPresence(); listenToMyUser(); startRtdbListeners(); updateOnlineCounters(); bootstrapDbProfile(user); } catch(e){}
       } else {
         S.balance = 0; S.totalWagered = 0; S.vipWagered = 0; S.net = 0; S.bets = 0; S.wins = 0;
         S.biggestWin = 0; S.biggestMult = 0; S.gameWagered = {}; S.gameCounts = {}; S.rakeback = 0; S.profitSeries = [0];
@@ -2138,6 +2295,7 @@
         refreshWallet();
         try { renderLeaderboard(); } catch(e){}
         try { renderBets(false); } catch(e){}
+        try { if (lastChatSnapshot) renderChatFromDb(lastChatSnapshot); } catch(e){}
       }
     }
     function demoSignIn(){
@@ -2215,11 +2373,11 @@
         if (dbMod){
           try {
             db = dbMod.getDatabase(firebaseApp);
-            dbRef = dbMod.ref; dbSet = dbMod.set; dbGet = dbMod.get; dbUpdate = dbMod.update; dbPush = dbMod.push;
+            dbRef = dbMod.ref; dbSet = dbMod.set; dbGet = dbMod.get; dbUpdate = dbMod.update; dbPush = dbMod.push; dbRemove = dbMod.remove || null;
             dbOnValue = dbMod.onValue; dbQuery = dbMod.query; dbLimitToLast = dbMod.limitToLast;
-            dbOnDisconnect = dbMod.onDisconnect; dbServerTimestamp = dbMod.serverTimestamp;
+            dbOnDisconnect = dbMod.onDisconnect; dbServerTimestamp = dbMod.serverTimestamp; dbRunTransaction = dbMod.runTransaction || null;
             startRtdbListeners();
-            if (currentUser && !currentUser.isDemo){ syncUserToDb(); setupPresence(); listenToMyUser(); }
+            if (currentUser && !currentUser.isDemo){ setupPresence(); listenToMyUser(); bootstrapDbProfile(currentUser); }
           } catch(dbErr){ console.warn('Firebase Realtime Database init failed', dbErr); }
         }
         onAuthStateChanged(auth, function(user){
@@ -2525,9 +2683,8 @@
       $('rakeAmt').textContent = fmt(S.rakeback) + ' Coins';
       $('rakeBadge').textContent = S.rakeback >= 1 ? fmt(S.rakeback) : '0';
       $('rakeClaim').disabled = S.rakeback < 0.01;
-      updateFaucetBtn();
       /* Keep Blackjack chip affordability / DEAL state in sync whenever
-         the wallet changes (faucet, rain, admin, payouts). */
+         the wallet changes (rain, admin, payouts). */
       try { if (typeof bjSyncChips === 'function') bjSyncChips(); } catch(e){}
     }
     /* ============ BET VALIDATION (all games) — SINGLE SOURCE OF TRUTH ============
@@ -2574,7 +2731,7 @@
       if (isNaN(bet) || !(bet > 0) || bet > walletBalance){
         /* Block, reset the input to the true balance (or 0), toast. */
         if (inputId && $(inputId)) $(inputId).value = (walletBalance > 0 ? (Math.floor(walletBalance * 100) / 100).toString() : '0');
-        toast('Insufficient Coins' + (walletBalance <= 0 ? ' — your balance is 0. Claim the Faucet, catch a Coin Rain, or redeem a promo code.' : ' — that bet is ' + fmt(bet) + ' Coins, you have ' + fmt(walletBalance) + '.'), 'red');
+        toast('Insufficient Coins' + (walletBalance <= 0 ? ' — your balance is 0. Catch a Coin Rain, claim Rakeback, or redeem a promo code.' : ' — that bet is ' + fmt(bet) + ' Coins, you have ' + fmt(walletBalance) + '.'), 'red');
         Sound.thud();
         return false;
       }
@@ -2626,36 +2783,6 @@
       toast('+' + fmt(amount) + ' Coins — ' + label, 'gold');
     }
 
-    /* Faucet / Free Reload: instant below 100 Coins, otherwise every 5 minutes */
-    function updateFaucetBtn(){
-      const rb = $('reloadBtn');
-      const msLeft = S.faucetReadyAt - Date.now();
-      /* Mobile top bar is tight: the faucet button shortens to "+ Vault"
-         so the full balance amount always stays readable beside it. */
-      const shortLabel = document.body.classList.contains('mobile-mode');
-      if (S.balance < 100){
-        rb.disabled = false;
-        rb.textContent = shortLabel ? '+ Vault' : '+ Vault / Free Reload';
-        rb.title = 'Your balance is below 100 — claim +2,500 free Coins now';
-      } else if (msLeft <= 0){
-        rb.disabled = false;
-        rb.textContent = shortLabel ? '+ Vault' : '+ Vault / Free Reload';
-        rb.title = 'Faucet ready — claim +2,500 free Coins';
-      } else {
-        rb.disabled = true;
-        const s = Math.ceil(msLeft/1000);
-        rb.textContent = 'Faucet ' + Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
-        rb.title = 'Free reload unlocks when the faucet timer ends, or instantly below 100 Coins';
-      }
-    }
-    $('reloadBtn').addEventListener('click', () => {
-      if (!requireAuth()) return;
-      if ($('reloadBtn').disabled) return;
-      S.faucetReadyAt = Date.now() + 5*60*1000;
-      saveUserData();
-      grantCoins(2500, 'free reload claimed');
-    });
-    setInterval(updateFaucetBtn, 1000);
     $('rakeClaim').addEventListener('click', () => {
       if (!requireAuth()) return;
       if (S.rakeback < 0.01) return;
@@ -3161,7 +3288,6 @@
       const changed = on !== mobileMode;
       mobileMode = on;
       document.body.classList.toggle('mobile-mode', mobileMode);
-      if (typeof updateFaucetBtn === 'function'){ try { updateFaucetBtn(); } catch(e){} }
       const t = $('mobileModeToggle');
       if (t) t.setAttribute('aria-checked', String(mobileMode));
       if (!mobileMode){
@@ -3441,7 +3567,7 @@
     function renderSingleChatMsg(m, key){
       if (!chatBox || !m) return;
       hideChatEmpty();
-      if (m.rainAmount && +m.rainAmount > 0){
+      if ((m.rainAmount && +m.rainAmount > 0) || m.type === 'coin-rain' || (m.rainId && +m.amount > 0)){
         renderRainCardFromDb(m, key);
         return;
       }
@@ -3458,12 +3584,18 @@
       } else {
         avHTML = '<div class="av" style="background:var(--grad)">' + escHtml(name.charAt(0).toUpperCase()) + '</div>';
       }
-      const vBadge = m.isVerified ? '<span class="admin-tag">✓ VERIFIED</span>' : '';
-      const dBadge = (m.vipTier && isDevTier(m.vipTier)) ? devBadgeHTML(true) : '';
-      const aBadge = m.isAdmin ? '<span class="admin-tag">[ADMIN]</span>' : '';
+      const isDevMsg = !!(m.vipTier && isDevTier(m.vipTier));
+      const dBadge = isDevMsg ? devBadgeHTML(true) : '';
+      /* Dev messages show a compact ✓ icon instead of the full
+         ✓ VERIFIED pill, keeping the header to one clean row. */
+      const vBadge = m.isVerified
+        ? (isDevMsg ? '<span class="chat-verified-icon" title="Verified Member" aria-label="Verified Member">✓</span>' : '<span class="admin-tag">✓ VERIFIED</span>')
+        : '';
+      /* Never duplicate [ADMIN] next to the </> Apex Bet Dev badge. */
+      const aBadge = (m.isAdmin && !isDevMsg) ? '<span class="admin-tag">[ADMIN]</span>' : '';
       const safeText = escHtml(m.text || '');
       wrap.innerHTML = avHTML +
-        '<div style="min-width:0"><div class="who">' + escHtml(name) + dBadge + vBadge + aBadge + '<span class="tm">' + fmtMsgTime(m.timestamp) + '</span></div><div class="tx"' + (m.isAdmin ? ' style="color:#FFE08A;font-weight:700"' : '') + '>' + safeText + '</div></div>';
+        '<div class="msg-main"><div class="who"><span class="chat-name">' + escHtml(name) + '</span>' + dBadge + vBadge + aBadge + '<span class="tm">' + fmtMsgTime(m.timestamp) + '</span></div><div class="tx"' + (m.isAdmin ? ' style="color:#FFE08A;font-weight:700"' : '') + '>' + safeText + '</div></div>';
       chatBox.appendChild(wrap);
       while (chatBox.children.length > 60) chatBox.firstChild.remove();
       scrollChat();
@@ -3473,28 +3605,109 @@
     function addChatMsg(name, html, me){
       renderSingleChatMsg({ uid: currentUser ? currentUser.uid : '', username: name || myDisplayName(), photoUrl: me ? myPhotoUrlForDb() : '', vipTier: S.vipTier, isVerified: !!effectiveVerified(), text: String(html || '').replace(/<[^>]*>/g, ''), isAdmin: false, timestamp: Date.now() }, null);
     }
+    /* ============ COIN RAIN CLAIM — SERVER-SYNCED LOCK ============
+       A claim is valid exactly once per account, enforced in Firebase:
+       runTransaction on /chat/{rainId}/claimedBy/{uid} sets true only
+       when the current value is null; if it is already true the
+       transaction aborts and NO coins are added. The localStorage
+       mirror (hasLocalRainClaim) makes the Claimed ✓ state render
+       instantly and survive refreshes / new tabs on this device. */
+    async function claimRainCoins(rainId, amount, expiresAt, btn){
+      if (!requireAuth()) return;
+      if (!currentUser || !currentUser.uid || !rainId) return;
+      const uid = currentUser.uid;
+      const setClaimed = () => { markLocalRainClaim(rainId); btn.disabled = true; btn.textContent = 'Claimed ✓'; };
+      if (hasLocalRainClaim(rainId)){ setClaimed(); return; }
+      if (expiresAt && Date.now() > expiresAt){ btn.disabled = true; btn.textContent = 'Expired'; return; }
+      /* Lock the button instantly — double-clicks can never race. */
+      btn.disabled = true;
+      btn.textContent = 'Claiming...';
+      const isLocalRain = rainId.indexOf('local-') === 0;
+      if (currentUser.isDemo || isLocalRain){
+        /* Demo preview / locally-rendered rain: no real RTDB node
+           exists, so the per-account localStorage lock is the guard. */
+        setClaimed();
+        grantCoins(amount, 'coin rain claimed');
+        return;
+      }
+      if (!db || !dbRef || !dbRunTransaction){
+        /* Real rain but the database is unreachable: fail closed,
+           never credit coins without the server lock. */
+        btn.disabled = false;
+        btn.textContent = 'CLAIM ' + fmt(amount) + ' COINS';
+        toast('Could not claim — connection to the live server failed. Try again.', 'red');
+        return;
+      }
+      try {
+        const claimRef = dbRef(db, 'chat/' + rainId + '/claimedBy/' + uid);
+        const result = await dbRunTransaction(claimRef, function(currentValue){
+          if (currentValue !== null) return; /* already claimed — abort */
+          return true;
+        });
+        if (!result || !result.committed){
+          /* claimedBy/{uid} was already true on the server: no coins. */
+          setClaimed();
+          toast('You already claimed this Coin Rain.', 'gold');
+          return;
+        }
+        /* The claim slot is now locked server-side. Credit the balance
+           exactly once: atomic increment on /users/{uid}/balance, then
+           persist the new balance to localStorage via saveUserData(). */
+        markLocalRainClaim(rainId);
+        let credited = false;
+        try {
+          const balResult = await dbRunTransaction(dbRef(db, 'users/' + uid + '/balance'), function(cur){
+            const base = (typeof cur === 'number' && isFinite(cur)) ? cur : (+S.balance || 0);
+            return Math.round((base + amount) * 100) / 100;
+          });
+          if (balResult && balResult.committed && balResult.snapshot && typeof balResult.snapshot.val() === 'number'){
+            S.balance = balResult.snapshot.val();
+            credited = true;
+          }
+        } catch(e){}
+        if (!credited) S.balance = Math.round(((+S.balance || 0) + amount) * 100) / 100;
+        saveUserData();
+        refreshWallet();
+        Sound.coinCascade(amount >= 500);
+        toast('+' + fmt(amount) + ' Coins — coin rain claimed', 'gold');
+        btn.disabled = true;
+        btn.textContent = 'Claimed ✓';
+      } catch(e){
+        btn.disabled = false;
+        btn.textContent = 'CLAIM ' + fmt(amount) + ' COINS';
+        toast('Could not claim — check your connection and try again.', 'red');
+      }
+    }
     function renderRainCardFromDb(m, key){
-      const amount = +m.rainAmount || 0;
+      const amount = +m.amount || +m.rainAmount || 0;
+      const rainId = m.rainId || key || '';
+      const createdAt = +m.createdAt || +m.timestamp || 0;
+      const expiresAt = +m.expiresAt || (createdAt ? createdAt + 120000 : 0);
       const fromName = m.username || 'APEX ADMIN';
       const card = document.createElement('div');
       card.className = 'rain-card';
-      if (key) card.dataset.rainId = key;
+      if (rainId) card.dataset.rainId = rainId;
       card.innerHTML = '<div class="rt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 15.6a4.5 4.5 0 0 0-1.2-8.8 6 6 0 0 0-11.6 1A4 4 0 0 0 8 15.6"/><path d="M8 19v2M12 18v2M16 19v2"/></svg> COIN RAIN</div>' +
-        '<div class="rd"><b>' + escHtml(fromName) + '</b> is raining <b>' + fmt(amount) + ' Coins</b> on the chat. Every online player can claim once.</div>';
+        '<div class="rd"><b>' + escHtml(fromName) + '</b> is raining <b>' + fmt(amount) + ' Coins</b> on the chat. Every player can claim once — within 2 minutes.</div>';
       const btn = document.createElement('button');
       btn.className = 'rain-claim';
-      const already = key && claimedRainIds.has(key);
-      btn.textContent = already ? 'Claimed ✓' : 'CLAIM ' + fmt(amount) + ' COINS';
-      btn.disabled = !!already;
-      btn.addEventListener('click', () => {
-        if (!requireAuth()) return;
-        if (key && claimedRainIds.has(key)) return;
-        if (key) claimedRainIds.add(key);
-        btn.disabled = true;
-        btn.textContent = 'Claimed by ' + myDisplayName() + ' ✓';
-        grantCoins(amount, 'coin rain claimed');
-        /* Claim is credited locally from the real rain broadcast; no fake chat reply is posted. */
-      });
+      /* Claim state comes from BOTH Firebase claimedBy/{uid} and the
+         localStorage mirror, so it is correct after any refresh. */
+      const serverClaimed = !!(currentUser && currentUser.uid && m.claimedBy && m.claimedBy[currentUser.uid] === true);
+      if (serverClaimed && rainId) markLocalRainClaim(rainId);
+      const claimed = serverClaimed || hasLocalRainClaim(rainId);
+      const expired = !claimed && !!expiresAt && Date.now() > expiresAt;
+      btn.textContent = claimed ? 'Claimed ✓' : (expired ? 'Expired' : 'CLAIM ' + fmt(amount) + ' COINS');
+      btn.disabled = claimed || expired;
+      btn.addEventListener('click', () => { claimRainCoins(rainId, amount, expiresAt, btn); });
+      if (!claimed && !expired && expiresAt){
+        const delay = expiresAt - Date.now() + 250;
+        if (delay > 0 && delay < 2147483647){
+          setTimeout(() => {
+            if (btn.isConnected && !hasLocalRainClaim(rainId)){ btn.disabled = true; btn.textContent = 'Expired'; }
+          }, delay);
+        }
+      }
       card.appendChild(btn);
       chatBox.appendChild(card);
       while (chatBox.children.length > 60) chatBox.firstChild.remove();
@@ -3502,7 +3715,9 @@
     }
     function addRainCard(fromName, amount){
       /* Local-only rain (demo/offline). Real rains go through /chat via pushChatToDb. */
-      renderRainCardFromDb({ username: fromName, rainAmount: amount, timestamp: Date.now() }, 'local-' + Date.now() + '-' + Math.random().toString(36).slice(2,7));
+      const now = Date.now();
+      const id = 'local-' + now + '-' + Math.random().toString(36).slice(2,7);
+      renderRainCardFromDb({ username: fromName, rainAmount: amount, amount: amount, rainId: id, createdAt: now, expiresAt: now + 120000, claimedBy: {}, timestamp: now }, id);
     }
     function renderChatFromDb(val){
       if (!chatBox) return;
@@ -3761,15 +3976,32 @@
     $('adminAnnounceInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('adminAnnounceBtn').click(); } });
     $('adminClearChatBtn').addEventListener('click', async () => {
       if (!isAdmin()) return;
-      if (db && dbRef && dbSet){
-        try { await dbSet(dbRef(db, 'chat'), null); } catch(e){}
-        /* Post a fresh admin notice into the now-empty chat. */
-        setTimeout(() => addAdminAnnouncement('Chat history was cleared by an admin.'), 250);
-      } else {
-        chatBox.innerHTML = '';
-        showChatEmpty();
+      /* Silent clear: remove /chat entirely and wipe local chat state.
+         NO system/placeholder message is posted afterwards — the Live
+         Chat is left completely empty for every connected player. */
+      if (db && dbRef && (dbRemove || dbSet)){
+        try {
+          if (dbRemove) await dbRemove(dbRef(db, 'chat'));
+          else await dbSet(dbRef(db, 'chat'), null);
+        } catch(e){}
       }
-      toast('Admin: chat history cleared for everyone.', 'gold');
+      lastChatSnapshot = null;
+      if (chatBox) chatBox.innerHTML = '';
+      showChatEmpty();
+      toast('Chat cleared', 'gold');
+    });
+    $('adminClearBetsBtn').addEventListener('click', async () => {
+      if (!isAdmin()) return;
+      /* Silent clear: remove /liveBets entirely and wipe the local
+         feed state — no system message is added anywhere. */
+      if (db && dbRef && (dbRemove || dbSet)){
+        try {
+          if (dbRemove) await dbRemove(dbRef(db, 'liveBets'));
+          else await dbSet(dbRef(db, 'liveBets'), null);
+        } catch(e){}
+      }
+      try { liveBets.length = 0; renderBets(false); } catch(e){}
+      toast('Live Bets cleared', 'gold');
     });
     /* ---- Rigged Test Mode ---- */
     $('adminRigToggle').addEventListener('click', () => {
