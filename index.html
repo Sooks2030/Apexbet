@@ -129,7 +129,9 @@
       .section-title{display:flex;align-items:baseline;gap:10px;margin:26px 0 13px}
       .section-title h2{font-family:var(--font-disp);font-size:19px;margin:0;letter-spacing:.04em}
       .section-title span{color:var(--muted);font-size:12.5px}
-      .games-grid{display:grid;grid-template-columns:repeat(5, 1fr);gap:13px}
+      .games-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:13px}
+      .card-art .hot-tag{position:absolute;top:9px;right:9px;background:linear-gradient(135deg,#F59E0B,#FFB800);border:1px solid rgba(255,255,255,.45);color:#3A2700;font-size:9.5px;font-weight:800;letter-spacing:.12em;padding:3px 8px;border-radius:99px;box-shadow:0 0 14px rgba(255,184,0,.65)}
+      .art-olympus{background:linear-gradient(150deg,#2A1660 0%,#4C1D95 48%,#7C3AED 78%,#B45309 130%)}
       .game-card{border-radius:16px;border:1px solid var(--line);background:var(--surface);overflow:hidden;text-align:left;padding:0;transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column;min-height:0}
       .game-card:hover{transform:translateY(-5px);border-color:var(--violet);box-shadow:0 14px 34px rgba(109,93,246,.32)}
       .card-art{height:128px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -395,6 +397,180 @@
       }
       @media (max-width:820px){.pcard{width:56px;height:80px}.pcard-front .pip{font-size:29px}.bj-felt-text{font-size:9.5px}}
 
+      /* ============ APEX OLYMPUS — 16:9 WIDESCREEN CASCADE SLOT ============
+         Stake / Rainbet-style widescreen cabinet (Gates of Olympus layout):
+         full-width 16:9 temple frame, floating Buy / Double-Chance cards on
+         the left, a Total Multiplier crystal pillar on the right (Free Spins
+         only), a 6x5 pay-anywhere tumbling reel window in the centre, and a
+         dark translucent slot HUD bar across the bottom edge. */
+      .oly16-frame{position:relative;width:100%;aspect-ratio:16/9;min-height:460px;border-radius:20px;overflow:hidden;border:2px solid rgba(255,184,0,.55);background:linear-gradient(180deg,#1B0F3D 0%,#2A1660 46%,#170F38 100%);box-shadow:0 0 0 4px rgba(124,58,237,.25),0 0 44px rgba(124,58,237,.35),inset 0 0 60px rgba(0,0,0,.5);display:flex;flex-direction:column}
+      .oly16-sky{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 60% 42% at 18% -6%,rgba(168,85,247,.42),transparent 60%),radial-gradient(ellipse 55% 40% at 82% -4%,rgba(124,58,237,.48),transparent 60%),radial-gradient(ellipse 46% 34% at 50% 30%,rgba(109,93,246,.16),transparent 65%),radial-gradient(ellipse 70% 46% at 50% 118%,rgba(255,184,0,.15),transparent 60%)}
+      .oly16-pillar{position:absolute;top:0;bottom:0;width:30px;z-index:1;opacity:.75;background:linear-gradient(90deg,rgba(20,10,44,.92),rgba(88,52,180,.5) 42%,rgba(255,211,77,.5) 50%,rgba(88,52,180,.5) 58%,rgba(20,10,44,.92))}
+      .oly16-pillar::before{content:"";position:absolute;top:0;left:0;right:0;height:15px;background:linear-gradient(180deg,#FFD34D,#B45309)}
+      .oly16-pillar::after{content:"";position:absolute;bottom:0;left:0;right:0;height:15px;background:linear-gradient(0deg,#FFD34D,#B45309)}
+      .oly16-pillar.left{left:0}.oly16-pillar.right{right:0}
+      .oly16-sparks{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+      .oly16-sparks span{position:absolute;width:3px;height:10px;border-radius:2px;background:linear-gradient(180deg,#FFE9A8,#FFB800);opacity:.45;box-shadow:0 0 8px rgba(255,184,0,.8);animation:olySparkFloat 5s ease-in-out infinite alternate}
+      @keyframes olySparkFloat{from{transform:translateY(7px)}to{transform:translateY(-15px)}}
+      .oly16-main{position:relative;flex:1;display:flex;align-items:stretch;gap:10px;padding:14px 40px 10px;min-height:0;z-index:2}
+      .oly16-left{width:19%;max-width:176px;flex:0 0 auto;display:flex;flex-direction:column;gap:10px;justify-content:center}
+      .oly16-right{width:15%;max-width:134px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+      /* Left floating cards */
+      .oly16-buycard{display:block;width:100%;background:linear-gradient(160deg,rgba(42,22,96,.94),rgba(23,15,56,.96));border:1.5px solid rgba(255,184,0,.78);border-radius:14px;padding:12px 11px;text-align:center;color:#FFE08A;box-shadow:0 0 18px rgba(255,184,0,.25),inset 0 0 18px rgba(124,58,237,.25);transition:filter .15s,transform .08s;line-height:1.3}
+      .oly16-buycard:hover:not(:disabled){filter:brightness(1.14)}
+      .oly16-buycard:active:not(:disabled){transform:translateY(1px)}
+      .oly16-buycard:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+      .oly16-buycard .bc-t{display:block;font-family:var(--font-disp);font-weight:800;font-size:15.5px;letter-spacing:.05em;color:#FFD34D;line-height:1.25}
+      .oly16-buycard .bc-s{display:block;font-size:9.5px;font-weight:800;letter-spacing:.13em;color:#CFC8F5;margin-top:4px;line-height:1.5}
+      .oly16-buycard .bc-cost{display:inline-block;margin-top:9px;background:linear-gradient(135deg,#B45309,#F59E0B 55%,#FFB800);color:#2A1800;font-weight:800;font-size:12px;border-radius:99px;padding:4px 12px;box-shadow:0 0 12px rgba(255,184,0,.4)}
+      .oly16-dc{background:rgba(16,10,38,.9);border:1px solid rgba(167,139,250,.5);border-radius:14px;padding:11px 10px;text-align:center;transition:border-color .2s,box-shadow .2s}
+      .oly16-dc.on{border-color:rgba(255,184,0,.75);box-shadow:0 0 15px rgba(255,184,0,.28)}
+      .oly16-dc .dc-t{font-size:10.5px;font-weight:800;letter-spacing:.09em;color:#DCD4FF;line-height:1.5}
+      .oly16-dc .dc-s{font-size:10px;color:var(--muted);font-weight:700;margin-top:3px;line-height:1.45}
+      .oly16-switch{display:block;margin:9px auto 2px;width:52px;height:28px;min-height:28px;border-radius:99px;background:#241657;border:1px solid var(--input-edge);position:relative;transition:background .2s;padding:0}
+      .oly16-switch .knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#A79FD0;transition:left .2s,background .2s}
+      .oly16-switch[aria-checked="true"]{background:linear-gradient(135deg,#7C3AED,#B45309);border-color:rgba(255,184,0,.7)}
+      .oly16-switch[aria-checked="true"] .knob{left:27px;background:#FFD34D;box-shadow:0 0 10px rgba(255,184,0,.85)}
+      .oly16-switch:disabled{opacity:.45;cursor:not-allowed}
+      .oly16-dc .dc-state{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--muted);margin-top:5px}
+      .oly16-dc.on .dc-state{color:#FFD34D}
+      .oly16-fscard{display:none;background:linear-gradient(160deg,rgba(76,29,149,.5),rgba(23,15,56,.94));border:1.5px solid rgba(255,184,0,.7);border-radius:14px;padding:10px;text-align:center;box-shadow:0 0 16px rgba(255,184,0,.22)}
+      .oly16-frame.in-fs .oly16-fscard{display:block}
+      .oly16-fscard .fs-k{font-size:9.5px;letter-spacing:.17em;color:#CFC8F5;font-weight:800;margin-top:5px}
+      .oly16-fscard .fs-k:first-child{margin-top:0}
+      .oly16-fscard .fs-v{font-family:var(--font-disp);font-size:21px;font-weight:800;color:#FFD34D;line-height:1.2}
+      /* Centre reel window — 6 columns x 5 rows */
+      .oly16-reelwin{position:relative;flex:1;min-width:0;border:2px solid rgba(255,184,0,.68);border-radius:14px;background:linear-gradient(180deg,#150C31,#241257 50%,#150C31);box-shadow:inset 0 0 34px rgba(0,0,0,.62),0 0 22px rgba(255,184,0,.18);overflow:hidden}
+      .oly16-reels{display:flex;height:100%}
+      .oly16-reel{flex:1 1 0;min-width:0;position:relative;overflow:hidden;border-right:2px solid rgba(255,184,0,.35)}
+      .oly16-reel:last-child{border-right:none}
+      .oly16-reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 20%,transparent 80%,rgba(0,0,0,.42));z-index:3}
+      .oly16-reel.tease{animation:oly16Tease .55s ease-in-out infinite alternate;z-index:2}
+      @keyframes oly16Tease{from{box-shadow:inset 0 0 0 2px rgba(255,184,0,.55),0 0 12px rgba(255,184,0,.45)}to{box-shadow:inset 0 0 0 3px #FFD34D,0 0 32px rgba(255,184,0,.95)}}
+      .oly16-strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+      .oly16-strip.blur{filter:blur(1.6px) brightness(1.15)}
+      .oly16-cell{display:flex;align-items:center;justify-content:center;position:relative}
+      .oly16-cell svg{width:86%;height:86%;max-width:94px;max-height:94px;filter:drop-shadow(0 4px 7px rgba(0,0,0,.55))}
+      .oly16-cell[data-t="scatter"] svg{filter:drop-shadow(0 0 11px rgba(168,85,247,.9)) drop-shadow(0 4px 7px rgba(0,0,0,.5))}
+      .oly16-cell.win::before{content:"";position:absolute;inset:5% 7%;border-radius:50%;background:radial-gradient(circle,rgba(255,184,0,.48),transparent 70%);animation:olySymPulse .45s ease-in-out infinite alternate;pointer-events:none}
+      .oly16-cell.win svg,.oly16-cell.win .oly16-orb{animation:olySymPulse .45s ease-in-out infinite alternate}
+      .oly16-cell.pop svg,.oly16-cell.pop .oly16-orb{animation:oly16Pop .28s ease forwards}
+      @keyframes oly16Pop{40%{transform:scale(1.28)}100%{transform:scale(.15);opacity:0}}
+      /* Multiplier Orb — glowing sphere with its value (2x-500x) */
+      .oly16-orb{width:76%;max-width:82px;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:800;font-size:clamp(12px,1.7vw,19px);color:#fff;border:2px solid rgba(255,255,255,.55);text-shadow:0 1px 4px rgba(0,0,0,.6);animation:olyOrbPulse 1.6s ease-in-out infinite alternate}
+      .oly16-orb.o1{background:radial-gradient(circle at 35% 30%,#E9D5FF,#A855F7 55%,#581C87);box-shadow:0 0 14px rgba(168,85,247,.75),inset 0 -6px 12px rgba(0,0,0,.35)}
+      .oly16-orb.o2{background:radial-gradient(circle at 35% 30%,#FBCFE8,#D946EF 52%,#701A75);box-shadow:0 0 16px rgba(217,70,239,.8),inset 0 -6px 12px rgba(0,0,0,.35)}
+      .oly16-orb.o3{background:radial-gradient(circle at 35% 30%,#FFF3C4,#FFB800 52%,#92400E);box-shadow:0 0 20px rgba(255,184,0,.9),inset 0 -6px 12px rgba(0,0,0,.3);color:#FFF7D6}
+      @keyframes olyOrbPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+      .oly16-beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;opacity:0;transition:opacity .15s}
+      .oly16-beams.show{opacity:1}
+      .oly16-beams polyline{fill:none;stroke:#FFD34D;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px rgba(255,184,0,.95)) drop-shadow(0 0 15px rgba(255,150,0,.65))}
+      .oly16-banner{position:absolute;top:8px;left:50%;transform:translateX(-50%) scale(.9);background:rgba(13,8,30,.9);border:1px solid rgba(255,184,0,.72);color:#FFD34D;font-family:var(--font-disp);font-weight:800;font-size:14px;letter-spacing:.04em;border-radius:99px;padding:6px 17px;opacity:0;transition:opacity .2s,transform .2s;z-index:6;white-space:nowrap;pointer-events:none;box-shadow:0 0 16px rgba(255,184,0,.3)}
+      .oly16-banner.show{opacity:1;transform:translateX(-50%) scale(1)}
+      /* Right floating Total Multiplier crystal pillar (Free Spins) */
+      .oly16-pillar-badge{position:relative;text-align:center;opacity:0;transform:scale(.88);transition:opacity .3s,transform .3s;pointer-events:none}
+      .oly16-frame.in-fs .oly16-pillar-badge{opacity:1;transform:scale(1)}
+      .oly16-pillar-badge .pm-label{font-size:9.5px;font-weight:800;letter-spacing:.17em;color:#FFE08A;line-height:1.5;text-shadow:0 0 10px rgba(255,184,0,.5)}
+      .oly16-crystal{width:94px;height:106px;margin:9px auto 7px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle at 35% 28%,#F3E8FF,#A855F7 48%,#4C1D95);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 14px rgba(168,85,247,.65))}
+      .oly16-crystal .pm-val{font-family:var(--font-disp);font-size:27px;font-weight:800;color:#fff;text-shadow:0 0 13px rgba(255,211,77,.95),0 2px 5px rgba(0,0,0,.5)}
+      .oly16-pillar-badge .pm-sub{font-size:9px;font-weight:800;letter-spacing:.15em;color:#CFC8F5}
+      .oly16-pillar-badge .pm-bolt{position:absolute;top:44px;width:20px;height:32px;opacity:0;pointer-events:none}
+      .oly16-pillar-badge .pm-bolt.b1{left:-4px;transform:rotate(-14deg)}
+      .oly16-pillar-badge .pm-bolt.b2{right:-4px;transform:rotate(14deg) scaleX(-1)}
+      .oly16-pillar-badge.flash .oly16-crystal{animation:olyCrystalFlash .65s ease}
+      .oly16-pillar-badge.flash .pm-bolt{animation:olyBoltFlash .65s ease}
+      @keyframes olyCrystalFlash{0%{filter:drop-shadow(0 0 14px rgba(168,85,247,.65)) brightness(1)}30%{filter:drop-shadow(0 0 30px rgba(255,211,77,1)) brightness(1.85)}100%{filter:drop-shadow(0 0 14px rgba(168,85,247,.65)) brightness(1)}}
+      @keyframes olyBoltFlash{0%,100%{opacity:0}25%,70%{opacity:1}}
+      /* Bottom slot HUD bar */
+      .oly16-hud{position:relative;z-index:4;display:flex;align-items:center;gap:14px;background:rgba(9,5,22,.87);border-top:1px solid rgba(255,184,0,.38);padding:10px 16px;backdrop-filter:blur(6px)}
+      .oly16-hud-left{display:flex;gap:8px;flex:0 0 auto}
+      .oly16-iconbtn{width:44px;height:44px;min-height:44px;border-radius:50%;background:rgba(36,22,87,.85);border:1px solid rgba(167,139,250,.5);color:#DCD4FF;display:flex;align-items:center;justify-content:center;transition:border-color .15s,color .15s;padding:0}
+      .oly16-iconbtn:hover{border-color:var(--gold);color:#FFD34D}
+      .oly16-readouts{flex:1;display:flex;justify-content:center;gap:clamp(12px,3.6vw,52px);min-width:0}
+      .oly16-ro{text-align:center;min-width:82px}
+      .oly16-ro .k{font-size:9.5px;letter-spacing:.22em;color:var(--muted);font-weight:800}
+      .oly16-ro .v{font-family:var(--font-disp);font-weight:800;font-size:19px;color:#fff;margin-top:1px;white-space:nowrap}
+      .oly16-ro.win .v{color:#FFD34D;text-shadow:0 0 14px rgba(255,184,0,.55);font-size:16.5px}
+      .oly16-spincluster{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+      .oly16-autobtn{background:rgba(36,22,87,.85);border:1px solid rgba(167,139,250,.55);color:#DCD4FF;font-weight:800;font-size:11.5px;letter-spacing:.08em;border-radius:99px;padding:0 13px;min-height:40px;white-space:nowrap}
+      .oly16-autobtn:hover{border-color:var(--gold);color:#FFD34D}
+      .oly16-autobtn.active{border-color:var(--gold);color:#FFD34D;box-shadow:0 0 12px rgba(255,184,0,.4)}
+      .oly16-step{width:46px;height:46px;min-height:46px;border-radius:50%;background:rgba(36,22,87,.88);border:1px solid rgba(255,184,0,.55);color:#FFD34D;font-size:25px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;transition:filter .15s}
+      .oly16-step:hover:not(:disabled){filter:brightness(1.35)}
+      .oly16-step:disabled{opacity:.38;cursor:not-allowed}
+      .oly16-spin{width:68px;height:68px;min-height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3C4,#FFB800 55%,#B45309);border:3px solid #FFE9A8;color:#4C1D95;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(255,184,0,.28),0 0 24px rgba(255,184,0,.55);transition:transform .1s;padding:0;flex:0 0 auto}
+      .oly16-spin:hover{animation:olySpinPulse 1s ease-in-out infinite}
+      .oly16-spin:active{transform:scale(.95)}
+      @keyframes olySpinPulse{0%,100%{box-shadow:0 0 0 4px rgba(255,184,0,.28),0 0 24px rgba(255,184,0,.55)}50%{box-shadow:0 0 0 7px rgba(255,184,0,.18),0 0 36px rgba(255,184,0,.85)}}
+      .oly16-spin.stop{background:radial-gradient(circle at 35% 30%,#FCA5A5,#DC2626 60%,#7F1D1D);border-color:#FECACA;color:#fff;animation:none}
+      .oly16-spin .stop-txt{font-family:var(--font-disp);font-weight:800;font-size:21px;letter-spacing:.07em;line-height:1}
+      /* Autoplay popover */
+      .oly16-automenu{position:absolute;right:14px;bottom:96px;z-index:25;width:216px;background:#16102E;border:1px solid rgba(255,184,0,.55);border-radius:14px;padding:13px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+      .oly16-automenu.show{display:block;animation:fadeIn .18s ease}
+      .oly16-automenu .am-t{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#FFE08A;margin-bottom:9px}
+      .oly16-automenu .am-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+      .oly16-automenu .am-grid button{background:var(--input);border:1px solid var(--input-edge);color:var(--text);border-radius:9px;font-weight:800;font-size:13.5px;min-height:40px;padding:0}
+      .oly16-automenu .am-grid button:hover{border-color:var(--gold);color:#FFD34D}
+      .oly16-automenu .am-turbo{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;background:var(--input);border:1px solid var(--input-edge);color:var(--text);border-radius:9px;font-weight:800;font-size:12.5px;min-height:42px;padding:0 12px;letter-spacing:.05em}
+      .oly16-automenu .am-turbo .am-tstate{color:var(--muted)}
+      .oly16-automenu .am-turbo[aria-checked="true"]{border-color:var(--gold)}
+      .oly16-automenu .am-turbo[aria-checked="true"] .am-tstate{color:#FFD34D}
+      /* Full-frame win popup with coin shower */
+      .oly16-winpop{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(24,12,54,.45),rgba(8,4,20,.9));text-align:center;cursor:pointer;overflow:hidden}
+      .oly16-winpop.show{display:flex}
+      .oly16-winpop .wp-title{font-family:var(--font-disp);font-weight:800;font-size:clamp(38px,7vw,74px);letter-spacing:.05em;color:#FFD34D;text-shadow:0 0 26px rgba(255,184,0,.85),0 3px 0 #8a5c00;animation:bwPulse .5s ease-in-out infinite alternate;position:relative;z-index:2}
+      .oly16-winpop.mega .wp-title{color:#F0ABFC;text-shadow:0 0 28px rgba(217,70,239,.9),0 3px 0 #701A75}
+      .oly16-winpop.sens .wp-title{color:#fff;text-shadow:0 0 30px rgba(255,184,0,1),0 0 55px rgba(217,70,239,.8),0 3px 0 #8a5c00}
+      .oly16-winpop .wp-amt{font-family:var(--font-disp);font-weight:800;font-size:clamp(30px,5vw,54px);color:#fff;text-shadow:0 0 18px rgba(255,184,0,.7);position:relative;z-index:2}
+      .oly16-winpop .wp-sub{font-size:11px;font-weight:800;letter-spacing:.32em;color:#FFE08A;position:relative;z-index:2}
+      .oly16-wp-coins{position:absolute;inset:0;pointer-events:none;z-index:1}
+      .oly16-wp-coins .coin{position:absolute;top:-46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3C4,#FFB800 60%,#B45309);border:2px solid #FFE9A8;box-shadow:0 0 10px rgba(255,184,0,.55);animation-name:olyCoinFall;animation-timing-function:linear;animation-fill-mode:forwards}
+      @keyframes olyCoinFall{to{transform:translateY(1200px) rotate(560deg)}}
+      /* Paytable (inside the Olympus paytable modal) */
+      .oly-pay-modal{width:min(560px,100%)}
+      .oly-paytable{display:flex;flex-direction:column;gap:5px}
+      .oly-pay-row{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:11.5px;color:var(--muted)}
+      .oly-pay-row svg{width:21px;height:21px;flex:0 0 auto}
+      .oly-pay-row .oly16-orb{width:21px;height:21px;font-size:7.5px;border-width:1px;animation:none;flex:0 0 auto}
+      .oly-pay-row .pn{font-weight:800;color:var(--text);white-space:nowrap}
+      .oly-pay-row .pv{margin-left:auto;font-family:var(--font-disp);font-weight:700;color:var(--gold);white-space:nowrap;font-size:11px}
+      @media (max-width:900px){
+        .oly16-main{padding:12px 34px 8px;gap:7px}
+        .oly16-left{width:22%;max-width:128px}
+        .oly16-right{width:17%;max-width:92px}
+        .oly16-buycard .bc-t{font-size:12.5px}
+        .oly16-crystal{width:66px;height:76px}
+        .oly16-crystal .pm-val{font-size:19px}
+        .oly16-ro{min-width:62px}
+        .oly16-ro .v{font-size:15.5px}
+        .oly16-ro.win .v{font-size:13px}
+      }
+      @media (max-width:640px){
+        .oly16-frame{aspect-ratio:auto;height:min(84vh,640px);min-height:0}
+        .oly16-main{padding:10px 26px 6px}
+        .oly16-pillar{width:18px}
+        .oly16-buycard{padding:9px 7px}
+        .oly16-buycard .bc-s{display:none}
+        .oly16-buycard .bc-cost{font-size:10.5px;padding:3px 8px}
+        .oly16-dc{padding:8px 6px}
+        .oly16-dc .dc-t{font-size:8.5px}
+        .oly16-dc .dc-s{display:none}
+        .oly16-fscard .fs-v{font-size:16px}
+        .oly16-cell svg{max-width:52px;max-height:52px}
+        .oly16-orb{font-size:10.5px;border-width:1.5px}
+        .oly16-hud{gap:7px;padding:8px 9px}
+        .oly16-iconbtn{width:40px;height:40px;min-height:40px}
+        .oly16-spin{width:60px;height:60px;min-height:60px}
+        .oly16-step{width:40px;height:40px;min-height:40px;font-size:21px}
+        .oly16-autobtn{padding:0 9px;min-height:38px;font-size:10.5px}
+        .oly16-spincluster{gap:6px}
+        .oly16-autobtn .tb-txt{display:none}
+        .oly16-banner{font-size:11.5px;padding:5px 12px}
+        .oly16-automenu{bottom:84px;right:8px}
+      }
+      body.mobile-mode .oly16-frame{aspect-ratio:auto;height:min(84dvh,640px);min-height:0}
+      body.mobile-mode .oly16-spin{min-width:60px}
+
       /* ============ CHAT ============ */
       .chat{width:302px;flex:0 0 auto;position:sticky;top:65px;height:calc(100vh - 65px);display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line)}
       .chat.hidden{display:none}
@@ -585,6 +761,12 @@
       .admin-row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
       .admin-status{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:9px;line-height:1.5}
       .admin-status b{color:var(--gold)}
+      .mgr-reset-btn{background:rgba(255,77,94,.12);border:1px solid rgba(255,77,94,.55);color:#FF8A94;font-weight:800;font-size:11.5px;border-radius:8px;padding:7px 10px;min-height:34px;cursor:pointer;white-space:nowrap}
+      .mgr-reset-btn:hover{background:rgba(255,77,94,.22)}
+      .rst-stat{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+      .rst-stat .k{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+      .rst-stat .v{font-family:var(--font-disp);font-size:16px;color:var(--gold);margin-top:2px}
+      .rst-row-sel{border-color:var(--gold)!important;box-shadow:0 0 10px rgba(255,184,0,.25)}
       .msg.admin-msg .who{color:var(--gold)}
       .admin-tag{background:linear-gradient(180deg,#FFCF3D,var(--gold));color:#3A2700;font-size:9.5px;font-weight:800;letter-spacing:.06em;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:1px}
       .tile.peek-mine{box-shadow:inset 0 0 0 3px rgba(255,77,94,.9),inset 0 0 14px rgba(255,77,94,.45)}
@@ -628,7 +810,7 @@
       body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none !important;transition:none !important}
 
       /* ============ RESPONSIVE ============ */
-      @media (max-width:1380px){.games-grid{grid-template-columns:repeat(5, 1fr)}}
+      @media (max-width:1380px){.games-grid{grid-template-columns:repeat(3, 1fr)}}
       @media (max-width:1180px){
         .chat{position:fixed;right:0;top:0;height:100dvh;z-index:90;box-shadow:-18px 0 44px rgba(0,0,0,.5);width:min(320px,92vw)}
       }
@@ -905,6 +1087,10 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="17" rx="2" transform="rotate(-8 9 13.5)"/><path d="M12.2 3.6 18.6 2.5a2 2 0 0 1 2.3 1.6l2.2 12.4"/><path d="M8.5 9.5c-.9-1.3-2.8-.4-2.3 1 .3.9 1.4 1.3 2.3 2-.9.7-2 1.1-2.3 2-.5 1.4 1.4 2.3 2.3 1"/></svg>
           Blackjack <span class="newb">NEW</span>
         </button>
+        <button class="nav-tab" data-game="olympus">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+          Apex Olympus <span class="hot">HOT</span>
+        </button>
         <div class="side-divider"></div>
         <div class="side-label">Account</div>
         <button class="nav-tab admin-tab admin-only" id="sideAdmin" style="display:none">
@@ -923,8 +1109,8 @@
         <section class="game-view active" id="view-lobby">
           <div class="hero">
             <div class="hero-kicker">Apex Originals</div>
-            <h1>Five originals.<br />One golden vault.</h1>
-            <p>Crash, Mines, Plinko, Case Unbox and Blackjack — all running on free virtual Coins. Ride the curve, dodge the bombs, crack the Royal Case, beat the dealer.</p>
+            <h1>Six originals.<br />One golden vault.</h1>
+            <p>Crash, Mines, Plinko, Case Unbox, Blackjack and Apex Olympus — all running on free virtual Coins. Ride the curve, dodge the bombs, crack the Royal Case, beat the dealer, and climb the temple reels.</p>
             <div class="hero-row">
               <button class="hero-play" id="heroPlay">PLAY NOW</button>
               <div class="rain-timer">
@@ -980,6 +1166,19 @@
                 </svg>
               </div>
               <div class="card-body"><div class="t">Blackjack</div><div class="d">Beat the dealer to 21 — naturals pay 3 to 2.</div><div class="play">PLAY →</div></div>
+            </button>
+            <button class="game-card" data-open="olympus">
+              <div class="card-art art-olympus"><span class="live-tag">LIVE</span><span class="hot-tag">HOT</span>
+                <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <path d="M14 96 L60 22 L106 96 Z" fill="rgba(13,11,26,.35)" stroke="#FBBF24" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M34 96 L60 52 L86 96 Z" fill="rgba(255,184,0,.16)" stroke="rgba(255,211,77,.8)" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M64 8 L44 44 h12 L52 66 L76 30 H63 L64 8z" fill="#FFD34D" stroke="#B45309" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="30" cy="34" r="7" fill="#7C3AED" stroke="#FBBF24" stroke-width="2"/>
+                  <circle cx="92" cy="40" r="5.5" fill="#7C3AED" stroke="#FBBF24" stroke-width="2"/>
+                  <path d="M22 104h76" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-body"><div class="t">Apex Olympus</div><div class="d">16:9 widescreen temple slot — 6×5 pay-anywhere tumbles, Multiplier Orbs to 500× and 15 Free Spins.</div><div class="play">PLAY →</div></div>
             </button>
           </div>
 
@@ -1264,6 +1463,124 @@
           </div>
         </section>
 
+        <!-- ========== APEX OLYMPUS ========== -->
+        <section class="game-view" id="view-olympus">
+          <button class="back-btn" data-open="lobby">← Back to Lobby</button>
+          <div class="game-head">
+            <h1>Apex Olympus</h1><span class="orig">Apex Original</span>
+            <p>16:9 widescreen temple slot in the Gates style — 6×5 pay-anywhere reels, tumbling cascades, Multiplier Orbs up to 500×, and 15 Free Spins with a sticky Total Multiplier. 4+ APEX Scatter Orbs trigger the bonus.</p>
+          </div>
+          <div class="oly16-frame" id="olyFrame">
+            <div class="oly16-sky" aria-hidden="true"></div>
+            <div class="oly16-pillar left" aria-hidden="true"></div>
+            <div class="oly16-pillar right" aria-hidden="true"></div>
+            <div class="oly16-sparks" id="olySparks" aria-hidden="true"></div>
+            <div class="oly16-main">
+              <div class="oly16-left">
+                <button class="oly16-buycard" id="olyBuyBonus" type="button">
+                  <span class="bc-t">BUY FREE SPINS</span>
+                  <span class="bc-s">15 FREE SPINS · STICKY MULTIPLIER</span>
+                  <span class="bc-cost" id="olyBuyCost">10,000 Coins</span>
+                </button>
+                <div class="oly16-dc" id="olyDcCard">
+                  <div class="dc-t">DOUBLE CHANCE TO WIN FEATURE</div>
+                  <div class="dc-s">1.25× Bet · Scatter Orbs drop more often</div>
+                  <button class="oly16-switch" id="olyDcSwitch" type="button" role="switch" aria-checked="false" aria-label="Double Chance to win feature"><span class="knob"></span></button>
+                  <div class="dc-state" id="olyDcState">OFF</div>
+                </div>
+                <div class="oly16-fscard" id="olyFsCard">
+                  <div class="fs-k">FREE SPINS LEFT</div>
+                  <div class="fs-v num" id="olyFsLeft">15</div>
+                  <div class="fs-k">BONUS WIN</div>
+                  <div class="fs-v num" id="olyFsWinAmt">0</div>
+                </div>
+              </div>
+              <div class="oly16-reelwin" id="olyReelWin">
+                <div class="oly16-reels" id="olyReels" role="img" aria-label="Apex Olympus 6 column by 5 row slot machine reels">
+                  <div class="oly16-reel" data-reel="0"><div class="oly16-strip"></div></div>
+                  <div class="oly16-reel" data-reel="1"><div class="oly16-strip"></div></div>
+                  <div class="oly16-reel" data-reel="2"><div class="oly16-strip"></div></div>
+                  <div class="oly16-reel" data-reel="3"><div class="oly16-strip"></div></div>
+                  <div class="oly16-reel" data-reel="4"><div class="oly16-strip"></div></div>
+                  <div class="oly16-reel" data-reel="5"><div class="oly16-strip"></div></div>
+                </div>
+                <svg class="oly16-beams" id="olyBeams" aria-hidden="true"></svg>
+                <div class="oly16-banner" id="olyBanner"></div>
+              </div>
+              <div class="oly16-right">
+                <div class="oly16-pillar-badge" id="olyMultPillar">
+                  <div class="pm-label">TOTAL MULTIPLIER</div>
+                  <div class="oly16-crystal"><span class="pm-val num" id="olyMultVal">1x</span></div>
+                  <svg class="pm-bolt b1" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z" fill="#FFD34D" stroke="#B45309" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  <svg class="pm-bolt b2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z" fill="#FFD34D" stroke="#B45309" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  <div class="pm-sub">STICKY · FREE SPINS</div>
+                </div>
+              </div>
+            </div>
+            <div class="oly16-winpop" id="olyWinPop" role="status">
+              <div class="oly16-wp-coins" id="olyWpCoins"></div>
+              <div class="wp-title" id="olyWpTitle">BIG WIN!</div>
+              <div class="wp-amt num" id="olyWpAmt">0</div>
+              <div class="wp-sub">COINS</div>
+            </div>
+            <div class="oly16-automenu" id="olyAutoMenu">
+              <div class="am-t">AUTOPLAY — TAP A COUNT TO START</div>
+              <div class="am-grid">
+                <button type="button" data-acount="10">10</button>
+                <button type="button" data-acount="25">25</button>
+                <button type="button" data-acount="50">50</button>
+                <button type="button" data-acount="100">100</button>
+              </div>
+              <button class="am-turbo" id="olyTurboBtn" type="button" role="switch" aria-checked="false">TURBO SPIN <span class="am-tstate" id="olyTurboState">OFF</span></button>
+            </div>
+            <div class="oly16-hud">
+              <div class="oly16-hud-left">
+                <button class="oly16-iconbtn" id="olyPayBtn" type="button" aria-label="Open Apex Olympus paytable" title="Paytable">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="11" x2="12" y2="16.4"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor" stroke="none"/></svg>
+                </button>
+                <button class="oly16-iconbtn" id="olySoundBtn" type="button" aria-label="Toggle sound" title="Sound on/off">
+                  <span id="olySndOn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></span>
+                  <span id="olySndOff" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg></span>
+                </button>
+              </div>
+              <div class="oly16-readouts">
+                <div class="oly16-ro"><div class="k">CREDIT</div><div class="v num" id="olyCredit">0</div></div>
+                <div class="oly16-ro"><div class="k">BET</div><div class="v num" id="olyBetOut">100</div></div>
+                <div class="oly16-ro win"><div class="k">WIN</div><div class="v" id="olyWinOut">GOOD LUCK!</div></div>
+              </div>
+              <div class="oly16-spincluster">
+                <button class="oly16-autobtn" id="olyAutoBtn" type="button">AUTO</button>
+                <button class="oly16-autobtn" id="olyTurboHudBtn" type="button" role="switch" aria-checked="false" title="Turbo spin — fast 0.5s spins (off = full 2.3s roll)">⚡<span class="tb-txt"> TURBO</span></button>
+                <button class="oly16-step" id="olyBetMinus" type="button" aria-label="Decrease bet">−</button>
+                <button class="oly16-spin" id="olySpin" type="button" aria-label="Spin the reels">
+                  <span id="olySpinIco"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12a8.6 8.6 0 1 1-2.5-6.1"/><path d="M21.2 3.4v5.2h-5.2"/><path d="M3.4 12a8.6 8.6 0 0 0 2.5 6.1"/><path d="M2.8 20.6v-5.2h5.2"/></svg></span>
+                  <span class="stop-txt" id="olySpinStop" style="display:none">■</span>
+                </button>
+                <button class="oly16-step" id="olyBetPlus" type="button" aria-label="Increase bet">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="modal-back" id="olyPayBack">
+            <div class="modal oly-pay-modal" role="dialog" aria-modal="true" aria-labelledby="olyPayTitle">
+              <div class="modal-head">
+                <h2 id="olyPayTitle">Apex Olympus — Paytable</h2>
+                <button class="icon-btn" id="olyPayClose" type="button" aria-label="Close paytable">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+                </button>
+              </div>
+              <p><b style="color:var(--text)">Pay anywhere:</b> 8 or more matching symbols anywhere on the 6×5 reels win, paid as a multiple of your total bet. Winning symbols shatter and new ones tumble in from above, so one spin can chain several tumbles.</p>
+              <div class="oly-paytable" id="olyPayRows"></div>
+              <h3>Multiplier Orbs</h3>
+              <p>Glowing Multiplier Orbs (2×–500×) can land on any spin or tumble. If the spin wins, every Orb still on the board is summed and multiplies the whole spin payout — lightning carries the multiplier into the WIN readout.</p>
+              <h3>Free Spins</h3>
+              <p>4+ APEX Scatter Orbs anywhere award <b style="color:var(--text)">15 Free Spins</b>. During Free Spins, every Multiplier Orb that lands on a winning spin is added to the sticky Total Multiplier on the right of the reels, and that multiplier applies to every win for the rest of the bonus. 3+ Scatters during Free Spins adds +5 spins. BUY FREE SPINS jumps straight into the bonus for 100× your bet.</p>
+              <h3>Double Chance</h3>
+              <p>With Double Chance on, your bet rises to 1.25× and Scatter Orbs drop more often, so Free Spins trigger more frequently. Payouts are always calculated on your base bet.</p>
+            </div>
+          </div>
+        </section>
+
+
       </main>
 
       <!-- ================= CHAT ================= -->
@@ -1546,6 +1863,33 @@
         </div>
 
         <div class="admin-sec">
+          <h3>Reset Player Leaderboard Stats</h3>
+          <p>Pick any registered player to preview their current leaderboard stats, then clear them — Total Wagered, Net Profit, Total Bets and Biggest Multiplier go back to zero in Firebase. Their Coins balance, VIP rank, Verified status and username are NOT touched.</p>
+          <div class="admin-row">
+            <input class="admin-input" id="rstSearch" type="text" placeholder="Search players by username or email" aria-label="Search players for stats reset" autocomplete="off" />
+          </div>
+          <div id="rstList" style="margin-top:11px;display:flex;flex-direction:column;gap:7px;max-height:242px;overflow-y:auto"></div>
+          <div id="rstPreview" style="display:none;margin-top:13px;border-top:1px solid var(--line);padding-top:13px">
+            <div style="font-weight:800;font-size:15px">Stats for: <span id="rstName" style="color:var(--gold)"></span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+              <div class="rst-stat"><div class="k">Total Wagered</div><div class="v num" id="rstWagered">0.00</div></div>
+              <div class="rst-stat"><div class="k">Net Profit</div><div class="v num" id="rstNet">0.00</div></div>
+              <div class="rst-stat"><div class="k">Total Bets</div><div class="v num" id="rstBets">0</div></div>
+              <div class="rst-stat"><div class="k">Biggest Multiplier</div><div class="v num" id="rstMult">—</div></div>
+            </div>
+            <button type="button" class="admin-danger-btn" id="rstClearBtn" style="margin-top:12px;width:100%">Clear Player Leaderboard Stats</button>
+            <div id="rstConfirm" style="display:none;margin-top:11px;border:1px solid rgba(255,77,94,.55);background:rgba(255,77,94,.10);border-radius:10px;padding:11px 12px">
+              <div id="rstConfirmText" style="font-size:13px;font-weight:700;line-height:1.5"></div>
+              <div class="admin-row" style="margin-top:9px">
+                <button type="button" class="admin-danger-btn" id="rstConfirmBtn">Yes, Clear Stats</button>
+                <button type="button" class="admin-add-btn" id="rstCancelBtn" style="flex:0 0 auto">Cancel</button>
+              </div>
+            </div>
+            <div class="admin-status" id="rstStatus"></div>
+          </div>
+        </div>
+
+        <div class="admin-sec">
           <h3>Live Chat &amp; Coin Rain</h3>
           <div class="admin-row">
             <input class="admin-input" id="adminRainAmt" type="number" min="1" step="1" placeholder="Rain amount (Coins)" aria-label="Coin rain amount" />
@@ -1657,6 +2001,7 @@
           <button class="gsheet-card" data-sheet-game="plinko"><span class="gt">Plinko</span><span class="gd">Drop the ball — edges pay up to 130×.</span><span class="gp">PLAY →</span></button>
           <button class="gsheet-card" data-sheet-game="cases"><span class="gt">Case Unbox</span><span class="gd">Spin the reel for Gold Legendary loot.</span><span class="gp">PLAY →</span></button>
           <button class="gsheet-card" data-sheet-game="blackjack"><span class="gt">Blackjack</span><span class="gd">Beat the dealer — naturals pay 3 to 2.</span><span class="gp">PLAY →</span></button>
+          <button class="gsheet-card" data-sheet-game="olympus"><span class="gt">Apex Olympus</span><span class="gd">16:9 widescreen slot — 6×5 pay-anywhere tumbles, 15 Free Spins.</span><span class="gp">PLAY →</span></button>
         </div>
       </div>
     </div>
@@ -1847,13 +2192,34 @@
           if (typeof d.isVerified === 'boolean' && d.isVerified !== S.isVerified){ S.isVerified = d.isVerified; changed = true; }
           if (d.signupBonusClaimed === true && !S.signupBonusClaimed){ S.signupBonusClaimed = true; changed = true; }
           if (typeof d.totalWagered === 'number' && d.totalWagered > S.totalWagered){ S.totalWagered = d.totalWagered; }
+          /* Admin "Clear Player Leaderboard Stats" pickup: the reset
+             writes totalWagered/netProfit/totalBets/biggestMultiplier
+             all to 0 with favoriteGame "-" — a signature normal play
+             never produces (favoriteGameCalc returns '' or a game
+             name). When Firebase shows that signature while this
+             device still holds non-zero stats, zero the local stats
+             cache too, so Profile, Stats & Fairness and the
+             Leaderboard update immediately without a refresh. */
+          let statsReset = false;
+          if (d.totalWagered === 0 && d.totalBets === 0 && d.biggestMultiplier === 0 &&
+              (typeof d.netProfit !== 'number' || d.netProfit === 0) && d.favoriteGame === '-' &&
+              (S.totalWagered > 0 || S.bets > 0 || S.biggestMult > 0 || S.net !== 0)){
+            S.totalWagered = 0; S.vipWagered = 0; S.net = 0; S.bets = 0; S.wins = 0;
+            S.biggestWin = 0; S.biggestMult = 0; S.gameWagered = {}; S.gameCounts = {};
+            S.profitSeries = [0];
+            statsReset = true;
+            changed = true;
+          }
           if (typeof d.username === 'string' && d.username && d.username !== myDisplayName() && d.username !== (currentUser.displayName || '')){
             /* Admin may have renamed via DB — only adopt if local custom name is empty or matches old DB name is unknowable; adopt DB username as custom. */
             if (!S.customUsername || S.customUsername !== d.username){ S.customUsername = d.username; changed = true; }
           }
           if (changed){
-            try { localStorage.setItem(userStorageKey(currentUser.uid), JSON.stringify(Object.assign(JSON.parse(localStorage.getItem(userStorageKey(currentUser.uid)) || '{}'), { balance: S.balance, vipTier: S.vipTier, isVerified: S.isVerified, customUsername: S.customUsername, signupBonusClaimed: !!S.signupBonusClaimed }))); } catch(e){}
+            const lsMerge = { balance: S.balance, vipTier: S.vipTier, isVerified: S.isVerified, customUsername: S.customUsername, signupBonusClaimed: !!S.signupBonusClaimed };
+            if (statsReset) Object.assign(lsMerge, { totalWagered: 0, vipWagered: 0, net: 0, bets: 0, wins: 0, biggestWin: 0, biggestMult: 0, gameWagered: {}, gameCounts: {} });
+            try { localStorage.setItem(userStorageKey(currentUser.uid), JSON.stringify(Object.assign(JSON.parse(localStorage.getItem(userStorageKey(currentUser.uid)) || '{}'), lsMerge))); } catch(e){}
             refreshWallet();
+            if (statsReset){ try { renderLeaderboard(); } catch(e){} }
             try { syncVerifiedBadge(); } catch(e){}
             try { syncCustomProfile(); } catch(e){}
           }
@@ -1951,6 +2317,7 @@
           updateOnlineCounters();
           try { renderLeaderboard(); } catch(e){}
           try { if (typeof renderMgrList === 'function' && isAdmin()) renderMgrList(); } catch(e){}
+          try { if (typeof renderRstList === 'function' && isAdmin()) renderRstList(); } catch(e){}
         });
       } catch(e){}
       try {
@@ -2686,6 +3053,7 @@
       /* Keep Blackjack chip affordability / DEAL state in sync whenever
          the wallet changes (rain, admin, payouts). */
       try { if (typeof bjSyncChips === 'function') bjSyncChips(); } catch(e){}
+      try { if (typeof olySyncControls === 'function') olySyncControls(); } catch(e){}
     }
     /* ============ BET VALIDATION (all games) — SINGLE SOURCE OF TRUTH ============
        Every Bet click (Crash, Mines, Plinko, Case Unbox) funnels through
@@ -2819,6 +3187,7 @@
       }
       if (name === 'plinko') requestAnimationFrame(drawPlinko);
       if (name === 'crash') drawCrashIdle();
+      try { if (name === 'olympus' && typeof olyEnsureIdle === 'function') olyEnsureIdle(); } catch(e){}
       window.scrollTo({ top:0, behavior:'smooth' });
     }
     document.querySelectorAll('[data-game]').forEach(tab => {
@@ -3342,7 +3711,7 @@
       if (document.body.classList.contains('mobile-mode')) setMobileTab('lobby');
     }
     $('chatDrawerClose').addEventListener('click', () => { Sound.click(); closeChatDrawer(); });
-    /* Games bottom-sheet drawer: a clean 2-column picker for all 5 games */
+    /* Games bottom-sheet drawer: a clean 2-column picker for all 6 games */
     function openGamesSheet(){
       const b = $('gamesSheetBack');
       if (b) b.classList.add('open');
@@ -3757,6 +4126,7 @@
       $('adminWalletStatus').innerHTML = 'Current balance: <b>' + fmt(S.balance) + ' Coins</b> · Rank: <b>' + tierInfo().cur.name + '</b> · Verified: <b>' + (effectiveVerified() ? 'Yes' : 'No') + '</b>';
       renderAdminPromoList();
       renderMgrList();
+      renderRstList();
       $('adminBack').classList.add('open');
       Sound.click();
     }
@@ -3815,6 +4185,11 @@
             vipTier: u.vipTier || 'Bronze',
             isVerified: !!u.isVerified,
             balance: (typeof u.balance === 'number' ? u.balance : 0),
+            totalWagered: +u.totalWagered || 0,
+            netProfit: +u.netProfit || 0,
+            totalBets: +u.totalBets || 0,
+            biggestMultiplier: +u.biggestMultiplier || 0,
+            favoriteGame: u.favoriteGame || '-',
             online: !!u.online });
         });
       } catch(e){}
@@ -3822,7 +4197,10 @@
       if (currentUser && !seen.has(currentUser.uid)){
         list.push({ key: currentUser.uid, label: myDisplayName() + ' (you)', uid: currentUser.uid, isSelf:true,
           email: currentUser.email || '', username: myDisplayName(),
-          vipTier: S.vipTier, isVerified: effectiveVerified(), balance: S.balance, online: true });
+          vipTier: S.vipTier, isVerified: effectiveVerified(), balance: S.balance,
+          totalWagered: +S.totalWagered || 0, netProfit: +S.net || 0, totalBets: +S.bets || 0,
+          biggestMultiplier: +S.biggestMult || 0, favoriteGame: favoriteGameCalc() || '-',
+          online: true });
       }
       list.sort((a,b) => (b.balance || 0) - (a.balance || 0));
       return list;
@@ -3840,16 +4218,29 @@
         return;
       }
       members.forEach(m => {
-        const row = document.createElement('button');
-        row.type = 'button';
+        const row = document.createElement('div');
         row.className = 'rake-row';
+        row.setAttribute('role', 'button');
+        row.setAttribute('tabindex', '0');
         row.style.cssText = 'width:100%;text-align:left;cursor:pointer;color:var(--text)';
         row.innerHTML = '<span><b style="color:var(--text)">' + escHtml(m.label) + '</b>' +
           (m.isVerified ? ' <span class="admin-tag">✓ VERIFIED</span>' : '') +
           (m.online ? ' <span style="color:var(--green);font-size:11px;font-weight:800">● online</span>' : '') +
           '<br /><span style="font-size:11.5px">' + fmt(m.balance || 0) + ' Coins' + (m.email ? ' · ' + escHtml(m.email) : '') + '</span></span>' +
-          '<b>' + tierLabelHTML(m.vipTier, true) + '</b>';
+          '<span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><b>' + tierLabelHTML(m.vipTier, true) + '</b></span>';
+        const rstBtn = document.createElement('button');
+        rstBtn.type = 'button';
+        rstBtn.className = 'mgr-reset-btn';
+        rstBtn.textContent = 'Reset Stats';
+        rstBtn.setAttribute('aria-label', 'Reset leaderboard stats for ' + m.username);
+        rstBtn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          if (!isAdmin()) return;
+          selectRstMember(m, { arm: true });
+        });
+        row.lastElementChild.appendChild(rstBtn);
         row.addEventListener('click', () => selectMgrMember(m));
+        row.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); selectMgrMember(m); } });
         box.appendChild(row);
       });
     }
@@ -3948,6 +4339,119 @@
       renderMgrList();
       Sound.coinCascade(false);
       toast('Admin: +10,000 Coins to ' + m.label + '.', 'gold');
+    });
+    /* ---- Reset Player Leaderboard Stats (owner-only) ----
+       Dedicated card + the quick Reset Stats button on every Member
+       Manager row both land here. The Firebase write is exactly:
+       update(ref(db, 'users/' + targetUid), { totalWagered: 0,
+       netProfit: 0, totalBets: 0, biggestMultiplier: 0,
+       favoriteGame: "-" }) — balance, vipTier, isVerified and
+       username are never part of the patch. Online targets pick the
+       reset up live through their own /users/{uid} onValue listener
+       (see listenToMyUser), which zeroes their local stats cache so
+       Profile, Stats & Fairness and the Leaderboard update at once. */
+    let rstSelected = null; /* member object from mgrMembers() */
+    function rstFreshStats(m){
+      const u = (allUsersMap && m && allUsersMap[m.uid]) || null;
+      if (u) return { totalWagered: +u.totalWagered || 0, netProfit: +u.netProfit || 0, totalBets: +u.totalBets || 0, biggestMultiplier: +u.biggestMultiplier || 0 };
+      if (m && m.isSelf) return { totalWagered: +S.totalWagered || 0, netProfit: +S.net || 0, totalBets: +S.bets || 0, biggestMultiplier: +S.biggestMult || 0 };
+      return { totalWagered: +((m && m.totalWagered) || 0), netProfit: +((m && m.netProfit) || 0), totalBets: +((m && m.totalBets) || 0), biggestMultiplier: +((m && m.biggestMultiplier) || 0) };
+    }
+    function renderRstList(){
+      const box = $('rstList');
+      if (!box) return;
+      const q = $('rstSearch') ? $('rstSearch').value.trim().toLowerCase() : '';
+      box.innerHTML = '';
+      let members = mgrMembers();
+      if (q) members = members.filter(m => (m.username || '').toLowerCase().indexOf(q) !== -1 || (m.email || '').toLowerCase().indexOf(q) !== -1);
+      if (!members.length){
+        const d = document.createElement('div');
+        d.className = 'empty-state';
+        d.textContent = q ? 'No registered player matches that search.' : 'No registered players yet — real accounts appear here as soon as someone signs in with Google.';
+        box.appendChild(d);
+        return;
+      }
+      members.forEach(m => {
+        const st = rstFreshStats(m);
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'rake-row' + (rstSelected && rstSelected.uid === m.uid ? ' rst-row-sel' : '');
+        row.style.cssText = 'width:100%;text-align:left;cursor:pointer;color:var(--text)';
+        row.innerHTML = '<span><b style="color:var(--text)">' + escHtml(m.label) + '</b>' +
+          (m.isVerified ? ' <span class="admin-tag">✓ VERIFIED</span>' : '') +
+          (m.online ? ' <span style="color:var(--green);font-size:11px;font-weight:800">● online</span>' : '') +
+          '<br /><span style="font-size:11.5px">' + fmt(st.totalWagered) + ' wagered · ' + (st.totalBets || 0).toLocaleString('en-US') + ' bets</span></span>' +
+          '<b>' + tierLabelHTML(m.vipTier, true) + '</b>';
+        row.addEventListener('click', () => selectRstMember(m));
+        box.appendChild(row);
+      });
+    }
+    function updateRstPreview(){
+      if (!rstSelected) return;
+      const st = rstFreshStats(rstSelected);
+      $('rstWagered').textContent = fmt(st.totalWagered);
+      const rn = $('rstNet');
+      rn.textContent = (st.netProfit >= 0 ? '+' : '−') + fmt(Math.abs(st.netProfit));
+      rn.style.color = st.netProfit >= 0 ? '#00E701' : '#FF4D5E';
+      $('rstBets').textContent = (st.totalBets || 0).toLocaleString('en-US');
+      $('rstMult').textContent = st.biggestMultiplier > 0 ? fmtX(st.biggestMultiplier) : '—';
+    }
+    function selectRstMember(m, opts){
+      rstSelected = m;
+      $('rstPreview').style.display = '';
+      $('rstName').textContent = m.label;
+      $('rstConfirm').style.display = 'none';
+      $('rstStatus').innerHTML = '';
+      updateRstPreview();
+      renderRstList();
+      if (opts && opts.arm){
+        armRstConfirm();
+        const pv = $('rstPreview');
+        if (pv && pv.scrollIntoView) pv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      Sound.click();
+    }
+    function armRstConfirm(){
+      if (!rstSelected) return;
+      $('rstConfirmText').innerHTML = 'Reset all leaderboard stats for <b style="color:var(--gold)">' + escHtml(rstSelected.username) + '</b>? Total Wagered, Net Profit, Total Bets and Biggest Multiplier go to zero. Their Coins balance, VIP rank, Verified status and username stay untouched.';
+      $('rstConfirm').style.display = '';
+    }
+    function zeroLocalStatsCache(){
+      S.totalWagered = 0; S.vipWagered = 0; S.net = 0; S.bets = 0; S.wins = 0;
+      S.biggestWin = 0; S.biggestMult = 0; S.gameWagered = {}; S.gameCounts = {};
+      S.profitSeries = [0];
+    }
+    async function clearPlayerLeaderboardStats(m){
+      const patch = { totalWagered: 0, netProfit: 0, totalBets: 0, biggestMultiplier: 0, favoriteGame: '-' };
+      await adminUpdateUser(m.uid, patch);
+      if (allUsersMap[m.uid]) Object.assign(allUsersMap[m.uid], patch);
+      m.totalWagered = 0; m.netProfit = 0; m.totalBets = 0; m.biggestMultiplier = 0; m.favoriteGame = '-';
+      if (m.isSelf){
+        /* Resetting yourself: zero the live local stats cache right
+           now (other online targets get it via their onValue listener). */
+        zeroLocalStatsCache();
+        try { saveUserData(); } catch(e){}
+        try { refreshWallet(); } catch(e){}
+      }
+      $('rstConfirm').style.display = 'none';
+      updateRstPreview();
+      $('rstStatus').innerHTML = 'Leaderboard stats cleared for <b>' + escHtml(m.username) + '</b> — saved live to Firebase <b>/users/' + escHtml(m.uid) + '</b>. Balance, rank, Verified and username untouched.';
+      renderMgrList();
+      renderRstList();
+      try { renderLeaderboard(); } catch(e){}
+      Sound.pop();
+      toast('Cleared leaderboard stats for ' + m.username, 'gold');
+    }
+    $('rstSearch').addEventListener('input', () => renderRstList());
+    $('rstClearBtn').addEventListener('click', () => {
+      if (!isAdmin() || !rstSelected){ toast('Select a player first.', 'red'); return; }
+      armRstConfirm();
+      Sound.click();
+    });
+    $('rstCancelBtn').addEventListener('click', () => { $('rstConfirm').style.display = 'none'; Sound.click(); });
+    $('rstConfirmBtn').addEventListener('click', async () => {
+      if (!isAdmin() || !rstSelected){ toast('Select a player first.', 'red'); return; }
+      await clearPlayerLeaderboardStats(rstSelected);
     });
     /* ---- Chat & rain tools (REAL — broadcast via Firebase /chat) ---- */
     function addAdminAnnouncement(text){
@@ -5321,6 +5825,696 @@
     $('bjSplit').addEventListener('click', bjSplit);
     bjBuildShoe();
     bjRender();
+
+    /* ==================== APEX OLYMPUS — 16:9 WIDESCREEN CASCADE SLOT ====================
+       A Stake / Rainbet-style widescreen video slot (Gates of Olympus /
+       Sweet Bonanza layout) inside a 16:9 temple cabinet:
+       - Full-width frame, NO left control sidebar: floating BUY FREE
+         SPINS (100x) + DOUBLE CHANCE (1.25x bet, boosted Scatter odds)
+         cards on the left inside the stage, a TOTAL MULTIPLIER crystal
+         pillar on the right that only appears during Free Spins, and a
+         dark translucent slot HUD bar across the bottom (Paytable +
+         Sound, CREDIT / BET / WIN readouts, - / + bet steppers on the
+         Pragmatic bet ladder, a 68px circular SPIN that turns into a
+         red STOP slam button, and an AUTOPLAY popover 10/25/50/100
+         with a Turbo Spin toggle). Spacebar spins / slams too.
+       - 6 columns x 5 rows. Each column is a masked vertical viewport
+         holding a tall strip (final 5 outcome symbols on top, 12-17
+         fillers, the previous spin's 5 resting symbols at the bottom)
+         that physically rolls downward via translate3d with an 80ms
+         -14px anticipation kick, a blurred high-speed roll and a
+         staggered left-to-right stop (1150..2250ms, one column every
+         220ms) overshooting +14px before a 220ms snap-back settle,
+         with a subtle reel-stop thud. TURBO (⚡, next to AUTO in the
+         HUD) is the only fast mode (~0.5s total); with TURBO off every
+         spin runs the full ~2.3s roll. If 3 Scatter Orbs have landed
+         on the earlier columns, the remaining columns tease-roll for
+         an extra +1.2s inside a glowing gold border with a rising
+         suspense tone. While a spin rolls, SPIN becomes a red ■ STOP
+         slam button (Spacebar slams too).
+       - Pay-anywhere: 8+ matching symbols anywhere win (x total bet).
+         Winners glow gold, shatter with a chime, and new symbols tumble
+         in from the top until no new cluster forms. Multiplier Orbs
+         (2x-500x) can land on any cell; if the spin wins, every Orb on
+         the final board sums and multiplies the whole payout, with
+         lightning beams flying into the WIN readout.
+       - APEX Scatter Orbs: 4+ anywhere = 15 Free Spins. In Free Spins
+         every Orb on a winning spin is ADDED to a sticky Total
+         Multiplier (crystal pillar) that applies to every later win;
+         3+ Scatters retrigger +5 spins.
+       - Win tiers pop a full-frame gold coin shower with a ticking
+         counter BEFORE settle(): NICE WIN 5x+, BIG WIN 15x+,
+         MEGA WIN 40x+, SENSATIONAL 100x+.
+       - Strict anti-glitch lock: the total wager (base bet, x1.25 with
+         Double Chance, or 100x for BUY FREE SPINS) is deducted
+         SYNCHRONOUSLY through placeBet() before the first column
+         moves; every control locks while a round runs; settle() runs
+         exactly once at the end (credits the payout, records stats and
+         pushes the round to Firebase /liveBets).
+       Monte Carlo (120k rounds of this exact engine): ~88% RTP,
+       ~33% hit frequency, Free Spins ~1-in-250 averaging ~40x,
+       max observed ~1,300x. */
+    const OLY_COLS_N = 6, OLY_ROWS_N = 5;
+    const OLY_SYMBOLS = [
+      { id:'sapphire',  name:'Blue Sapphire', w:18, pay:[0.25, 0.5, 2] },
+      { id:'emerald',   name:'Emerald',       w:16, pay:[0.4, 0.8, 4] },
+      { id:'topaz',     name:'Topaz',         w:15, pay:[0.5, 1, 5] },
+      { id:'ruby',      name:'Ruby',          w:13, pay:[0.8, 1.5, 8] },
+      { id:'chalice',   name:'Gold Chalice',  w:11, pay:[1.5, 3, 12] },
+      { id:'ring',      name:'Royal Ring',    w:10, pay:[2, 4, 15] },
+      { id:'hourglass', name:'Hourglass',     w:9,  pay:[2.5, 6, 25] },
+      { id:'crown',     name:'Apex Crown',    w:8,  pay:[4, 10, 50] },
+    ];
+    const OLY_TOTW = OLY_SYMBOLS.reduce((s, x) => s + x.w, 0);
+    const OLY_SYM_BY_ID = {};
+    OLY_SYMBOLS.forEach(s => { OLY_SYM_BY_ID[s.id] = s; });
+    const OLY_P_SCAT = 0.019, OLY_P_ORB = 0.0045;
+    const OLY_ORB_VALS = [[2,40],[3,28],[5,18],[10,8],[25,3.5],[50,1.5],[100,0.6],[250,0.25],[500,0.15]];
+    const OLY_ORB_TOT = OLY_ORB_VALS.reduce((s, x) => s + x[1], 0);
+    const OLY_BET_LADDER = [10, 20, 50, 100, 250, 500, 1000, 2500, 5000];
+    const OLY_STOP_TIMES = [1150, 1370, 1590, 1810, 2030, 2250];
+    const OLY_TURBO_TIMES = [110, 190, 270, 350, 430, 500];
+    const OLY_FS_SPINS = 15, OLY_FS_RETRIGGER = 5;
+    const oly = {
+      spinning:false, rolling:false, slam:false, grid:[], resting:null,
+      betIdx:3, doubleChance:false, autoLeft:0, turbo:false,
+      inFs:false, fsLeft:0, fsWin:0, globalMult:1,
+      idleReady:false, bwSkip:false, activeAnims:[], winShown:0,
+    };
+    function olyRound2(v){ return Math.round(v * 100) / 100; }
+    function olySleep(ms){
+      if (oly.slam) ms = Math.min(ms, 45);
+      else if (!S.animations) ms = Math.min(ms, 60);
+      else if (oly.turbo) ms = Math.round(ms * 0.45);
+      return new Promise(res => setTimeout(res, ms));
+    }
+    function olyOrbValue(){
+      let x = Math.random() * OLY_ORB_TOT;
+      for (let i = 0; i < OLY_ORB_VALS.length; i++){ x -= OLY_ORB_VALS[i][1]; if (x < 0) return OLY_ORB_VALS[i][0]; }
+      return 2;
+    }
+    function olyGenCell(inFs){
+      const pS = OLY_P_SCAT * ((oly.doubleChance && !inFs) ? 1.6 : 1);
+      const r = Math.random();
+      if (r < pS) return { t:'scatter' };
+      if (r < pS + OLY_P_ORB) return { t:'orb', v:olyOrbValue() };
+      let x = Math.random() * OLY_TOTW;
+      for (let i = 0; i < OLY_SYMBOLS.length; i++){ x -= OLY_SYMBOLS[i].w; if (x < 0) return { t:'sym', id:OLY_SYMBOLS[i].id }; }
+      return { t:'sym', id:'sapphire' };
+    }
+    function olyGenGrid(inFs){
+      const g = [];
+      for (let c = 0; c < OLY_COLS_N; c++){ const col = []; for (let r = 0; r < OLY_ROWS_N; r++) col.push(olyGenCell(inFs)); g.push(col); }
+      return g;
+    }
+    /* ---------- Glossy beveled symbols — no text labels, no tile boxes ---------- */
+    function olyGemSVG(gid, c1, c2, c3){
+      return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset=".5" stop-color="' + c2 + '"/><stop offset="1" stop-color="' + c3 + '"/></linearGradient></defs><path d="M28 16h44l14 24-36 46L14 40z" fill="url(#' + gid + ')" stroke="rgba(255,255,255,.8)" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 40h72M50 86 36 40l8-24M50 86 64 40l-8-24M36 40h28" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2"/><path d="M28 16h44l6 10H22z" fill="rgba(255,255,255,.42)"/></svg>';
+    }
+    function olySymbolSVG(cell){
+      if (cell.t === 'scatter') return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="olyOrb" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#F3E8FF"/><stop offset=".45" stop-color="#A855F7"/><stop offset="1" stop-color="#3B1470"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#olyOrb)" stroke="#FFD34D" stroke-width="3"/><path d="M55 12 33 54h13l-5 30 24-44H51l4-28z" fill="#FFD34D" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="36" cy="30" rx="11" ry="7" fill="rgba(255,255,255,.45)" transform="rotate(-24 36 30)"/></svg>';
+      if (cell.t === 'orb') return '';
+      switch (cell.id){
+        case 'sapphire': return olyGemSVG('olySap', '#BFDBFE', '#3B82F6', '#1E3A8A');
+        case 'emerald': return olyGemSVG('olyEme', '#A7F3D0', '#34D399', '#047857');
+        case 'topaz': return olyGemSVG('olyTop', '#FDE68A', '#F59E0B', '#92400E');
+        case 'ruby': return olyGemSVG('olyRub', '#FECDD3', '#F43F5E', '#881337');
+        case 'chalice': return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="olyGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".5" stop-color="#FBBF24"/><stop offset="1" stop-color="#B45309"/></linearGradient></defs><path d="M28 24h-9c0 11 5 18 14 20M72 24h9c0 11-5 18-14 20" fill="none" stroke="url(#olyGold)" stroke-width="5.5" stroke-linecap="round"/><path d="M27 13h46v9c0 15-10 25-23 25S27 37 27 22z" fill="url(#olyGold)" stroke="#8a5c00" stroke-width="2"/><path d="M46 47h8l2 17H44z" fill="url(#olyGold)" stroke="#8a5c00" stroke-width="2" stroke-linejoin="round"/><path d="M29 82h42l-5-9H34z" fill="url(#olyGold)" stroke="#8a5c00" stroke-width="2" stroke-linejoin="round"/><ellipse cx="41" cy="26" rx="4.5" ry="9" fill="rgba(255,255,255,.5)"/><circle cx="50" cy="20" r="3.4" fill="#7C3AED" stroke="#FFD34D" stroke-width="1.4"/></svg>';
+        case 'ring': return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="olyRingG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".5" stop-color="#FBBF24"/><stop offset="1" stop-color="#B45309"/></linearGradient></defs><circle cx="50" cy="60" r="25" fill="none" stroke="url(#olyRingG)" stroke-width="9"/><circle cx="50" cy="60" r="25" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.5"/><path d="M50 6 63 20 50 36 37 20z" fill="#A855F7" stroke="#FFD34D" stroke-width="2" stroke-linejoin="round"/><path d="M37 20h26M50 36 43 20l4-14M50 36 57 20l-4-14" fill="none" stroke="rgba(59,20,112,.5)" stroke-width="1.6"/></svg>';
+        case 'hourglass': return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="olyHgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".5" stop-color="#FBBF24"/><stop offset="1" stop-color="#B45309"/></linearGradient></defs><rect x="26" y="8" width="48" height="8" rx="3" fill="url(#olyHgG)" stroke="#8a5c00" stroke-width="1.8"/><rect x="26" y="84" width="48" height="8" rx="3" fill="url(#olyHgG)" stroke="#8a5c00" stroke-width="1.8"/><path d="M33 16h34v8L54 46a6 6 0 0 0 0 8l13 22v8H33v-8l13-22a6 6 0 0 0 0-8L33 24z" fill="rgba(219,234,254,.28)" stroke="url(#olyHgG)" stroke-width="3" stroke-linejoin="round"/><path d="M40 24h20l-7 13H47z" fill="#F59E0B"/><path d="M43 76h14l-4-9h-6z" fill="#F59E0B"/><circle cx="50" cy="52" r="2.4" fill="#FBBF24"/></svg>';
+        case 'crown': return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="olyCrn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".5" stop-color="#FFD34D"/><stop offset="1" stop-color="#D97706"/></linearGradient></defs><circle cx="15" cy="26" r="5" fill="#FFD34D" stroke="#8a5c00" stroke-width="1.6"/><circle cx="50" cy="16" r="6" fill="#FFD34D" stroke="#8a5c00" stroke-width="1.6"/><circle cx="85" cy="26" r="5" fill="#FFD34D" stroke="#8a5c00" stroke-width="1.6"/><path d="M14 78 9 30l22 15L50 20l19 25 22-15-5 48z" fill="url(#olyCrn)" stroke="#8a5c00" stroke-width="2.4" stroke-linejoin="round"/><rect x="14" y="78" width="72" height="9" rx="3" fill="url(#olyCrn)" stroke="#8a5c00" stroke-width="2"/><path d="M53 38 40 60h8l-3 13 15-23h-9l2-12z" fill="#7C3AED" stroke="#FFD34D" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+      }
+      return '';
+    }
+    /* ---------- Reel strip plumbing ---------- */
+    function olyStripEl(c){ const all = document.querySelectorAll('#olyReels .oly16-strip'); return all[c] || null; }
+    function olyReelEl(c){ const all = document.querySelectorAll('#olyReels .oly16-reel'); return all[c] || null; }
+    function olyCellH(){
+      const reel = olyReelEl(0);
+      if (reel && reel.clientHeight > 30) return reel.clientHeight / OLY_ROWS_N;
+      const rw = $('olyReelWin');
+      if (rw && rw.clientHeight > 30) return rw.clientHeight / OLY_ROWS_N;
+      return 64;
+    }
+    function olyCellHTML(cell, cellH){
+      let inner = '', cls = '';
+      if (cell.t === 'orb'){
+        cls = ' orbz';
+        inner = '<div class="oly16-orb ' + (cell.v <= 5 ? 'o1' : (cell.v <= 25 ? 'o2' : 'o3')) + '">' + cell.v + 'x</div>';
+      } else {
+        inner = olySymbolSVG(cell);
+      }
+      return '<div class="oly16-cell' + cls + '" data-t="' + cell.t + '"' + (cell.t === 'sym' ? ' data-sym="' + cell.id + '"' : '') + ' style="height:' + cellH + 'px">' + inner + '</div>';
+    }
+    function olyRenderColumn(c){
+      const strip = olyStripEl(c);
+      if (!strip || !oly.grid[c]) return;
+      const cellH = olyCellH();
+      strip.innerHTML = oly.grid[c].map(cell => olyCellHTML(cell, cellH)).join('');
+      strip.style.transform = 'translate3d(0,0px,0)';
+      strip.classList.remove('blur');
+    }
+    function olyRenderResting(){
+      if (!oly.resting) oly.resting = olyGenGrid(false);
+      oly.grid = oly.resting;
+      for (let c = 0; c < OLY_COLS_N; c++) olyRenderColumn(c);
+    }
+    /* Build one column's tall strip: [5 outcome symbols][12-17 fillers]
+       [previous spin's 5 resting symbols]. The strip starts showing the
+       bottom 5 (seamless) and rolls down to Y=0 on the outcome. */
+    function olyBuildStrip(c, outcomeCol){
+      const strip = olyStripEl(c);
+      if (!strip) return;
+      const prev = oly.resting ? oly.resting[c] : outcomeCol;
+      const fillerCount = 12 + Math.floor(Math.random() * 6);
+      const cellH = olyCellH();
+      let html = '';
+      for (let r = 0; r < OLY_ROWS_N; r++) html += olyCellHTML(outcomeCol[r], cellH);
+      for (let i = 0; i < fillerCount; i++) html += olyCellHTML(olyGenCell(false), cellH);
+      for (let r = 0; r < OLY_ROWS_N; r++) html += olyCellHTML(prev[r], cellH);
+      strip.innerHTML = html;
+      strip.style.transform = 'translate3d(0,' + (-(strip.children.length - OLY_ROWS_N) * cellH) + 'px,0)';
+    }
+    /* ---------- Sounds ---------- */
+    function olyReelStopSound(){
+      try { Sound.tone(92, 0.13, 'sine', 0.22, 0, 46); Sound.tone(150, 0.07, 'triangle', 0.12, 0, 70); Sound.tone(2300, 0.03, 'square', 0.04, 0.005); } catch(e){}
+    }
+    function olySuspenseSound(sec){
+      const d = sec || 0.85;
+      try { Sound.tone(280, d, 'sawtooth', 0.04, 0, 940); Sound.tone(560, d, 'sine', 0.05, 0.1, 1500); } catch(e){}
+    }
+    /* ---------- Physical column roll: -14px anticipation kick (80ms),
+       blurred downward roll, +14px overshoot with a 220ms snap-back
+       settle and a subtle reel-stop thud as the column locks ---------- */
+    function olySpinReel(c, duration){
+      return new Promise(resolve => {
+        const strip = olyStripEl(c);
+        if (!strip || !strip.animate){ resolve(); return; }
+        const cellH = olyCellH();
+        const startY = -(strip.children.length - OLY_ROWS_N) * cellH;
+        strip.classList.add('blur');
+        const kickFrac = Math.min(80 / duration, 0.2);
+        const settleMs = Math.min(220, duration * 0.4);
+        const settleOff = Math.max(0.5, 1 - settleMs / duration);
+        const blurTimer = setTimeout(() => strip.classList.remove('blur'), Math.max(duration - 220, 10));
+        let anim;
+        try {
+          anim = strip.animate([
+            { transform: 'translate3d(0,' + startY + 'px,0)' },
+            { transform: 'translate3d(0,' + (startY - 14) + 'px,0)', offset: kickFrac, easing: 'cubic-bezier(.12,.61,.22,1)' },
+            { transform: 'translate3d(0,14px,0)', offset: settleOff, easing: 'cubic-bezier(.22,1.25,.36,1)' },
+            { transform: 'translate3d(0,0px,0)' }
+          ], { duration: duration, fill: 'forwards' });
+        } catch(e){
+          clearTimeout(blurTimer);
+          strip.classList.remove('blur');
+          strip.style.transform = 'translate3d(0,0px,0)';
+          resolve();
+          return;
+        }
+        oly.activeAnims.push(anim);
+        anim.onfinish = () => {
+          clearTimeout(blurTimer);
+          strip.classList.remove('blur');
+          strip.style.transform = 'translate3d(0,0px,0)';
+          try { anim.cancel(); } catch(e){}
+          const i = oly.activeAnims.indexOf(anim);
+          if (i >= 0) oly.activeAnims.splice(i, 1);
+          olyReelStopSound();
+          resolve();
+        };
+      });
+    }
+    function olySlam(){
+      oly.slam = true;
+      oly.activeAnims.slice().forEach(a => { try { a.finish(); } catch(e){} });
+    }
+    /* ---------- HUD / banner helpers ---------- */
+    function olySetWinText(t){ const o = $('olyWinOut'); if (o) o.textContent = t; }
+    function olyCountWin(amount){
+      const o = $('olyWinOut');
+      if (!o){ return; }
+      const from = oly.winShown || 0;
+      if (!S.animations || oly.slam){ oly.winShown = amount; o.textContent = fmt(amount); return; }
+      const t0 = performance.now(), dur = 480;
+      (function frame(now){
+        const p = Math.min((now - t0) / dur, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        const v = olyRound2(from + (amount - from) * e);
+        oly.winShown = v;
+        o.textContent = fmt(v);
+        if (p < 1) requestAnimationFrame(frame);
+      })(t0);
+    }
+    function olyShowBanner(txt){
+      const b = $('olyBanner');
+      if (!b) return;
+      b.textContent = txt;
+      b.classList.add('show');
+    }
+    function olyHideBanner(){ const b = $('olyBanner'); if (b) b.classList.remove('show'); }
+    function olyShowFsUI(){
+      const l = $('olyFsLeft'); if (l) l.textContent = String(Math.max(oly.fsLeft, 0));
+      const w = $('olyFsWinAmt'); if (w) w.textContent = fmt(oly.fsWin || 0);
+      const mv = $('olyMultVal'); if (mv) mv.textContent = (oly.globalMult || 1) + 'x';
+    }
+    function olyFlashPillar(){
+      olyShowFsUI();
+      const p = $('olyMultPillar');
+      if (!p) return;
+      p.classList.remove('flash');
+      void p.offsetWidth;
+      p.classList.add('flash');
+      setTimeout(() => p.classList.remove('flash'), 700);
+    }
+    function olyForEachCell(fn){
+      for (let c = 0; c < OLY_COLS_N; c++){
+        const strip = olyStripEl(c);
+        if (!strip) continue;
+        for (let r = 0; r < OLY_ROWS_N; r++){
+          const el = strip.children[r];
+          if (el && oly.grid[c] && oly.grid[c][r]) fn(el, oly.grid[c][r], c, r);
+        }
+      }
+    }
+    /* ---------- Cascade evaluation ---------- */
+    function olyCountWins(){
+      const counts = {};
+      oly.grid.forEach(col => col.forEach(cell => { if (cell.t === 'sym') counts[cell.id] = (counts[cell.id] || 0) + 1; }));
+      const wins = [];
+      Object.keys(counts).forEach(id => {
+        const n = counts[id];
+        if (n >= 8) wins.push({ id:id, count:n, amount: OLY_SYM_BY_ID[id].pay[n >= 12 ? 2 : (n >= 10 ? 1 : 0)] });
+      });
+      return wins;
+    }
+    function olyBoardStats(){
+      let orbSum = 0, scatters = 0;
+      oly.grid.forEach(col => col.forEach(cell => {
+        if (cell.t === 'scatter') scatters++;
+        else if (cell.t === 'orb') orbSum += cell.v;
+      }));
+      return { orbSum: orbSum, scatters: scatters };
+    }
+    function olyOrbBeams(){
+      return new Promise(resolve => {
+        const svg = $('olyBeams'), win = $('olyReelWin');
+        if (!svg || !win){ resolve(); return; }
+        const wr = win.getBoundingClientRect();
+        if (wr.width < 10){ resolve(); return; }
+        svg.setAttribute('viewBox', '0 0 ' + wr.width + ' ' + wr.height);
+        const tx = wr.width / 2, ty = wr.height - 4;
+        let html = '';
+        for (let c = 0; c < OLY_COLS_N; c++) for (let r = 0; r < OLY_ROWS_N; r++){
+          if (!oly.grid[c] || oly.grid[c][r].t !== 'orb') continue;
+          const strip = olyStripEl(c);
+          const cellEl = strip ? strip.children[r] : null;
+          if (!cellEl) continue;
+          const b = cellEl.getBoundingClientRect();
+          const x = b.left - wr.left + b.width / 2, y = b.top - wr.top + b.height / 2;
+          const mx = (x + tx) / 2 + (Math.random() * 26 - 13), my = (y + ty) / 2;
+          html += '<polyline points="' + x + ',' + y + ' ' + mx + ',' + my + ' ' + tx + ',' + ty + '"/>';
+        }
+        if (!html){ resolve(); return; }
+        svg.innerHTML = html;
+        svg.classList.add('show');
+        try { Sound.tone(170, 0.32, 'sawtooth', 0.05, 0, 55); Sound.tone(2400, 0.2, 'square', 0.03, 0.05); } catch(e){}
+        setTimeout(() => { svg.classList.remove('show'); svg.innerHTML = ''; resolve(); }, (oly.turbo || oly.slam) ? 260 : 540);
+      });
+    }
+    /* Resolve the board after a roll: tumble until no 8+ cluster forms,
+       then apply Multiplier Orbs (base game: summed Orbs multiply the
+       spin; Free Spins: Orbs feed the sticky Total Multiplier first). */
+    async function olyResolveBoard(bet, isFree){
+      let baseX = 0, guard = 0;
+      while (guard++ < 40){
+        const wins = olyCountWins();
+        if (!wins.length) break;
+        wins.forEach(w => { baseX = olyRound2(baseX + w.amount); });
+        const winIds = new Set(wins.map(w => w.id));
+        olyForEachCell((el, cell) => { if (cell.t === 'sym' && winIds.has(cell.id)) el.classList.add('win'); });
+        Sound.chime(Math.min(3 + wins.length, 10));
+        olyShowBanner('TUMBLE WIN ' + fmt(olyRound2(bet * baseX)));
+        olySetWinText(fmt(olyRound2(bet * baseX)));
+        await olySleep(430);
+        olyForEachCell((el, cell) => { if (cell.t === 'sym' && winIds.has(cell.id)){ el.classList.remove('win'); el.classList.add('pop'); } });
+        Sound.pop();
+        await olySleep(270);
+        /* Collapse: survivors keep their order, fresh symbols drop in
+           from the top of each column. */
+        const drops = [];
+        for (let c = 0; c < OLY_COLS_N; c++){
+          const surv = oly.grid[c].filter(cell => !(cell.t === 'sym' && winIds.has(cell.id)));
+          const need = OLY_ROWS_N - surv.length;
+          const fresh = [];
+          for (let i = 0; i < need; i++) fresh.push(olyGenCell(isFree));
+          oly.grid[c] = fresh.concat(surv);
+          drops.push(need);
+        }
+        oly.resting = oly.grid;
+        for (let c = 0; c < OLY_COLS_N; c++){
+          olyRenderColumn(c);
+          const strip = olyStripEl(c);
+          if (strip && drops[c] > 0 && strip.animate && S.animations && !oly.slam){
+            try { strip.animate([
+              { transform: 'translate3d(0,' + (-drops[c] * olyCellH()) + 'px,0)' },
+              { transform: 'translate3d(0,0px,0)' }
+            ], { duration: oly.turbo ? 150 : 290, easing: 'cubic-bezier(.22,1,.36,1)' }); } catch(e){}
+          }
+        }
+        await olySleep(300);
+      }
+      const stats = olyBoardStats();
+      let payout = 0;
+      if (baseX > 0){
+        let effMult = 1;
+        if (isFree){
+          if (stats.orbSum > 0){ oly.globalMult += stats.orbSum; }
+          effMult = Math.max(1, oly.globalMult);
+          if (stats.orbSum > 0){ await olyOrbBeams(); olyFlashPillar(); olyShowBanner('TOTAL MULTIPLIER ×' + effMult + '!'); await olySleep(480); }
+        } else {
+          effMult = Math.max(1, stats.orbSum);
+          if (stats.orbSum > 0){ await olyOrbBeams(); olyShowBanner('MULTIPLIER ×' + effMult + '!'); Sound.coinCascade(false); await olySleep(500); }
+        }
+        payout = olyRound2(bet * baseX * effMult);
+        olyShowBanner('WIN ' + fmt(payout));
+        olyCountWin(isFree ? olyRound2((oly.fsWin || 0) + payout) : payout);
+      }
+      return { payout: payout, scatters: stats.scatters, baseX: baseX, orbSum: stats.orbSum };
+    }
+    /* ---------- One full spin: build strips, roll, stop, resolve ---------- */
+    async function olyPlaySpin(bet, isFree){
+      oly.slam = false;
+      const grid = olyGenGrid(isFree);
+      oly.grid = grid;
+      for (let c = 0; c < OLY_COLS_N; c++) olyBuildStrip(c, grid[c]);
+      Sound.spinTick();
+      /* 3-Scatter tease: once 3 Scatter Orbs have landed on the earlier
+         columns, every column still to stop keeps rolling for an extra
+         +1.2s inside a glowing gold border with a rising suspense tone
+         (the bonus needs 4, so the suspense is real). */
+      let teaseFrom = -1, cumScat = 0;
+      for (let c = 0; c < OLY_COLS_N; c++){
+        for (let r = 0; r < OLY_ROWS_N; r++) if (grid[c][r].t === 'scatter') cumScat++;
+        if (cumScat >= 3){ teaseFrom = c + 1; break; }
+      }
+      const teaseActive = !oly.turbo && S.animations && teaseFrom >= 0 && teaseFrom < OLY_COLS_N;
+      let durations = (oly.turbo ? OLY_TURBO_TIMES : OLY_STOP_TIMES).slice();
+      if (teaseActive) for (let c = teaseFrom; c < OLY_COLS_N; c++) durations[c] += 1200;
+      if (!S.animations) durations = durations.map((d, i) => 60 + i * 22);
+      oly.rolling = true;
+      olySyncControls();
+      const rolls = durations.map((d, c) => olySpinReel(c, d));
+      if (teaseActive){
+        olySuspenseSound(1.25);
+        for (let c = teaseFrom; c < OLY_COLS_N; c++){
+          const el = olyReelEl(c);
+          if (!el) continue;
+          el.classList.add('tease');
+          rolls[c].then(() => el.classList.remove('tease'));
+        }
+      }
+      await Promise.all(rolls);
+      document.querySelectorAll('#olyReels .oly16-reel.tease').forEach(el => el.classList.remove('tease'));
+      oly.rolling = false;
+      oly.resting = grid;
+      for (let c = 0; c < OLY_COLS_N; c++) olyRenderColumn(c);
+      const res = await olyResolveBoard(bet, isFree);
+      olySyncControls();
+      return res;
+    }
+    async function olyRunFreeSpins(bet){
+      oly.inFs = true;
+      oly.fsLeft = OLY_FS_SPINS;
+      oly.fsWin = 0;
+      oly.globalMult = 1;
+      oly.winShown = 0;
+      const frame = $('olyFrame');
+      if (frame) frame.classList.add('in-fs');
+      olyShowFsUI();
+      olySetWinText('FREE SPINS!');
+      Sound.coinCascade(true);
+      await olySleep(950);
+      let total = 0;
+      while (oly.fsLeft > 0){
+        oly.fsLeft--;
+        olyShowFsUI();
+        const res = await olyPlaySpin(bet, true);
+        total = olyRound2(total + res.payout);
+        oly.fsWin = total;
+        olyShowFsUI();
+        if (res.payout <= 0) olySetWinText(fmt(total));
+        if (res.scatters >= 3){
+          oly.fsLeft += OLY_FS_RETRIGGER;
+          olyShowFsUI();
+          toast('+' + OLY_FS_RETRIGGER + ' Free Spins — ' + res.scatters + ' APEX ORBS retriggered the bonus!', 'gold');
+          Sound.coinCascade(false);
+          olyShowBanner('+' + OLY_FS_RETRIGGER + ' FREE SPINS');
+          await olySleep(750);
+        }
+        await olySleep(500);
+      }
+      oly.inFs = false;
+      if (frame) frame.classList.remove('in-fs');
+      olyShowBanner('BONUS WIN ' + fmt(total));
+      return olyRound2(total);
+    }
+    /* ---------- Win popup tiers (coin shower + ticking counter) ---------- */
+    function olyShowWinPop(ratio, amount){
+      return new Promise(resolve => {
+        const pop = $('olyWinPop'), title = $('olyWpTitle'), amt = $('olyWpAmt'), coins = $('olyWpCoins');
+        if (!pop || !amt){ resolve(); return; }
+        title.textContent = ratio >= 100 ? 'SENSATIONAL!' : (ratio >= 40 ? 'MEGA WIN!' : (ratio >= 15 ? 'BIG WIN!' : 'NICE WIN!'));
+        pop.classList.toggle('mega', ratio >= 40 && ratio < 100);
+        pop.classList.toggle('sens', ratio >= 100);
+        if (coins){
+          let ch = '';
+          for (let i = 0; i < 28; i++){
+            const sz = 10 + Math.random() * 17;
+            ch += '<span class="coin" style="width:' + sz + 'px;height:' + sz + 'px;left:' + (Math.random() * 100) + '%;animation-duration:' + (0.9 + Math.random() * 1.1) + 's;animation-delay:' + (Math.random() * 0.7) + 's"></span>';
+          }
+          coins.innerHTML = ch;
+        }
+        pop.classList.add('show');
+        oly.bwSkip = false;
+        Sound.coinCascade(ratio >= 15);
+        const dur = S.animations ? Math.min(2600, 1100 + ratio * 12) : 140;
+        const t0 = performance.now();
+        (function frame(now){
+          const p = oly.bwSkip ? 1 : Math.min((now - t0) / dur, 1);
+          const e = 1 - Math.pow(1 - p, 3);
+          amt.textContent = fmt(amount * e);
+          if (p < 1) requestAnimationFrame(frame);
+          else setTimeout(() => { pop.classList.remove('show'); resolve(); }, oly.bwSkip ? 60 : 450);
+        })(t0);
+      });
+    }
+    $('olyWinPop').addEventListener('click', () => { oly.bwSkip = true; });
+    /* ---------- Controls ---------- */
+    function olyBaseBet(){ return OLY_BET_LADDER[oly.betIdx]; }
+    function olyBetTotal(){ return olyRound2(olyBaseBet() * (oly.doubleChance ? 1.25 : 1)); }
+    function olySyncControls(){
+      const spin = $('olySpin');
+      if (!spin) return;
+      const credit = $('olyCredit'); if (credit) credit.textContent = fmt(S.balance);
+      const betOut = $('olyBetOut'); if (betOut) betOut.textContent = fmt(olyBetTotal());
+      const cost = $('olyBuyCost'); if (cost) cost.textContent = fmt(olyBaseBet() * 100) + ' Coins';
+      spin.classList.toggle('stop', oly.spinning);
+      const ico = $('olySpinIco'); if (ico) ico.style.display = oly.spinning ? 'none' : '';
+      const stp = $('olySpinStop'); if (stp) stp.style.display = oly.spinning ? '' : 'none';
+      const minus = $('olyBetMinus'), plus = $('olyBetPlus');
+      if (minus) minus.disabled = oly.spinning || oly.betIdx <= 0;
+      if (plus) plus.disabled = oly.spinning || oly.betIdx >= OLY_BET_LADDER.length - 1;
+      const buy = $('olyBuyBonus'); if (buy) buy.disabled = oly.spinning;
+      const dc = $('olyDcSwitch');
+      if (dc){ dc.disabled = oly.spinning; dc.setAttribute('aria-checked', String(oly.doubleChance)); }
+      const dcCard = $('olyDcCard'); if (dcCard) dcCard.classList.toggle('on', oly.doubleChance);
+      const dcState = $('olyDcState'); if (dcState) dcState.textContent = oly.doubleChance ? 'ON · 1.25× BET' : 'OFF';
+      const auto = $('olyAutoBtn');
+      if (auto){
+        auto.classList.toggle('active', oly.autoLeft > 0);
+        auto.textContent = oly.autoLeft > 0 ? 'AUTO · ' + oly.autoLeft : 'AUTO';
+      }
+      const tHud = $('olyTurboHudBtn');
+      if (tHud){ tHud.classList.toggle('active', oly.turbo); tHud.setAttribute('aria-checked', String(oly.turbo)); }
+      const tMenu = $('olyTurboBtn');
+      if (tMenu) tMenu.setAttribute('aria-checked', String(oly.turbo));
+      const tState = $('olyTurboState'); if (tState) tState.textContent = oly.turbo ? 'ON' : 'OFF';
+      const sndOn = $('olySndOn'), sndOff = $('olySndOff');
+      if (sndOn) sndOn.style.display = S.muted ? 'none' : '';
+      if (sndOff) sndOff.style.display = S.muted ? '' : 'none';
+    }
+    async function olyRunRound(mode){
+      if (oly.spinning) return;
+      const baseBet = olyBaseBet();
+      const wager = mode === 'buy' ? olyRound2(baseBet * 100) : olyBetTotal();
+      /* Synchronous deduction through the shared placeBet() lock —
+         nothing rolls until the Coins are actually deducted. */
+      const placed = placeBet(wager, 'Apex Olympus', null);
+      if (placed === false){ oly.autoLeft = 0; olySyncControls(); return; }
+      const betPerSpin = mode === 'buy' ? olyRound2(placed / 100) : baseBet;
+      oly.spinning = true;
+      oly.slam = false;
+      oly.winShown = 0;
+      olyHideBanner();
+      olySetWinText('GOOD LUCK!');
+      const menu = $('olyAutoMenu'); if (menu) menu.classList.remove('show');
+      olySyncControls();
+      let totalPayout = 0;
+      try {
+        if (mode === 'buy'){
+          toast('BUY FREE SPINS — ' + OLY_FS_SPINS + ' Free Spins with a sticky Total Multiplier start now!', 'gold');
+          totalPayout += await olyRunFreeSpins(betPerSpin);
+        } else {
+          const res = await olyPlaySpin(betPerSpin, false);
+          totalPayout += res.payout;
+          if (res.scatters >= 4){
+            toast('APEX SCATTER! ' + res.scatters + ' Orbs — ' + OLY_FS_SPINS + ' Free Spins awarded!', 'gold');
+            olyShowBanner(res.scatters + ' SCATTERS — FREE SPINS!');
+            await olySleep(950);
+            totalPayout += await olyRunFreeSpins(betPerSpin);
+          }
+        }
+      } catch(e){}
+      totalPayout = olyRound2(totalPayout);
+      const ratio = placed > 0 ? totalPayout / placed : 0;
+      /* Tiered win popup plays BEFORE settle() syncs the payout to the
+         wallet, Firebase /users/{uid}/balance and /liveBets. */
+      if (ratio >= 5) await olyShowWinPop(ratio, totalPayout);
+      settle(totalPayout, placed, 'Apex Olympus');
+      if (totalPayout > 0){
+        oly.winShown = totalPayout;
+        olySetWinText(fmt(totalPayout));
+        if (ratio < 5) Sound.chime(5);
+      } else {
+        olySetWinText('GOOD LUCK!');
+      }
+      olyHideBanner();
+      oly.spinning = false;
+      olySyncControls();
+      /* Autoplay chain: every remaining spin re-runs the full round
+         (and its own synchronous placeBet check) until the count ends,
+         the player stops it, or the balance can no longer cover it. */
+      if (oly.autoLeft > 0){
+        oly.autoLeft--;
+        olySyncControls();
+        if (oly.autoLeft > 0){
+          await olySleep(650);
+          if (oly.autoLeft > 0 && !oly.spinning) olyRunRound('spin');
+        }
+      }
+    }
+    function olyEnsureIdle(){
+      if (oly.idleReady || oly.spinning) return;
+      olyRenderResting();
+      oly.idleReady = true;
+      olySyncControls();
+    }
+    /* ---------- Wiring ---------- */
+    $('olySpin').addEventListener('click', () => {
+      if (oly.spinning){ olySlam(); return; }
+      Sound.click();
+      olyRunRound('spin');
+    });
+    $('olyBuyBonus').addEventListener('click', () => {
+      if (oly.spinning) return;
+      Sound.click();
+      oly.autoLeft = 0;
+      olyRunRound('buy');
+    });
+    $('olyBetMinus').addEventListener('click', () => {
+      if (oly.spinning || oly.betIdx <= 0) return;
+      oly.betIdx--;
+      Sound.click();
+      olySyncControls();
+    });
+    $('olyBetPlus').addEventListener('click', () => {
+      if (oly.spinning || oly.betIdx >= OLY_BET_LADDER.length - 1) return;
+      oly.betIdx++;
+      Sound.click();
+      olySyncControls();
+    });
+    $('olyDcSwitch').addEventListener('click', () => {
+      if (oly.spinning) return;
+      oly.doubleChance = !oly.doubleChance;
+      Sound.click();
+      olySyncControls();
+    });
+    $('olyAutoBtn').addEventListener('click', () => {
+      Sound.click();
+      if (oly.autoLeft > 0){ oly.autoLeft = 0; olySyncControls(); return; }
+      const menu = $('olyAutoMenu');
+      if (menu) menu.classList.toggle('show');
+    });
+    document.querySelectorAll('#olyAutoMenu [data-acount]').forEach(b => {
+      b.addEventListener('click', () => {
+        const n = parseInt(b.dataset.acount, 10) || 0;
+        const menu = $('olyAutoMenu'); if (menu) menu.classList.remove('show');
+        if (n <= 0 || oly.spinning) return;
+        Sound.click();
+        oly.autoLeft = n;
+        olySyncControls();
+        olyRunRound('spin');
+      });
+    });
+    function olySetTurbo(v){
+      oly.turbo = !!v;
+      Sound.click();
+      olySyncControls();
+    }
+    $('olyTurboBtn').addEventListener('click', () => { olySetTurbo(!oly.turbo); });
+    $('olyTurboHudBtn').addEventListener('click', () => { olySetTurbo(!oly.turbo); });
+    document.addEventListener('click', e => {
+      const menu = $('olyAutoMenu');
+      if (!menu || !menu.classList.contains('show')) return;
+      if (e.target.closest && (e.target.closest('#olyAutoMenu') || e.target.closest('#olyAutoBtn'))) return;
+      menu.classList.remove('show');
+    });
+    $('olySoundBtn').addEventListener('click', () => {
+      const mb = $('muteBtn');
+      if (mb) mb.click();
+      olySyncControls();
+    });
+    /* Paytable modal */
+    (function olyBuildPaytable(){
+      const box = $('olyPayRows');
+      if (!box) return;
+      let html = OLY_SYMBOLS.map(s =>
+        '<div class="oly-pay-row">' + olySymbolSVG({ t:'sym', id:s.id }) + '<span class="pn">' + s.name + '</span><span class="pv num">8–9: ' + s.pay[0] + '× · 10–11: ' + s.pay[1] + '× · 12+: ' + s.pay[2] + '×</span></div>'
+      ).join('');
+      html += '<div class="oly-pay-row">' + olySymbolSVG({ t:'scatter' }) + '<span class="pn">APEX Orb (Scatter)</span><span class="pv">4+ = ' + OLY_FS_SPINS + ' FREE SPINS</span></div>';
+      html += '<div class="oly-pay-row"><span class="oly16-orb o2">25x</span><span class="pn">Multiplier Orb</span><span class="pv">2× – 500× ON WINNING SPINS</span></div>';
+      box.innerHTML = html;
+    })();
+    $('olyPayBtn').addEventListener('click', () => { Sound.click(); $('olyPayBack').classList.add('open'); });
+    $('olyPayClose').addEventListener('click', () => { Sound.click(); $('olyPayBack').classList.remove('open'); });
+    $('olyPayBack').addEventListener('click', e => { if (e.target === $('olyPayBack')) $('olyPayBack').classList.remove('open'); });
+    /* Floating lightning particles inside the temple frame */
+    (function olyBuildSparks(){
+      const box = $('olySparks');
+      if (!box) return;
+      let html = '';
+      for (let i = 0; i < 14; i++){
+        html += '<span style="left:' + (2 + Math.random() * 96) + '%;top:' + (4 + Math.random() * 82) + '%;animation-duration:' + (3.6 + Math.random() * 3.4) + 's;animation-delay:' + (Math.random() * 3) + 's"></span>';
+      }
+      box.innerHTML = html;
+    })();
+    /* Spacebar: spin when idle, STOP-slam while a round is running —
+       only while the Olympus view is on screen and not typing. */
+    document.addEventListener('keydown', e => {
+      if (e.code !== 'Space' && e.key !== ' ') return;
+      const view = $('view-olympus');
+      if (!view || !view.classList.contains('active')) return;
+      const tag = e.target && e.target.tagName ? e.target.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      e.preventDefault();
+      if (oly.spinning) olySlam();
+      else { Sound.click(); olyRunRound('spin'); }
+    });
+    window.addEventListener('resize', () => { if (!oly.spinning && oly.idleReady) olyRenderResting(); });
+    olyRenderResting();
+    oly.idleReady = true;
+    olySyncControls();
 
     /* ==================== INIT ==================== */
     /* Start signed out: Sign In / Register show in the header, the wallet
