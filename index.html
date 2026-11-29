@@ -161,6 +161,13 @@
       .lb-tier{font-size:10.5px;color:var(--muted);font-weight:700}
       .lb-wag{margin-left:auto;font-family:var(--font-disp);color:var(--muted)}
       .lb-wag b{color:var(--text)}
+      .lb-av{width:32px;height:32px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff}
+      .lb-av img{width:100%;height:100%;object-fit:cover;display:block}
+      .empty-state{padding:18px 14px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.5}
+      .header-online{display:inline-flex;align-items:center;gap:6px;background:rgba(0,231,1,.1);border:1px solid rgba(0,231,1,.35);color:#5CFF62;font-size:11.5px;font-weight:800;border-radius:999px;padding:6px 10px;white-space:nowrap}
+      body.mobile-mode .header-online{padding:4px 7px;font-size:10.5px;gap:4px}
+      .header-online::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(0,231,1,.8);animation:pulse 1.6s infinite}
+      .chat-empty{padding:22px 14px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.55}
 
       /* Live bets table */
       .bets-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -428,6 +435,13 @@
       .prof-vip{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:13px 14px}
       .prof-avatar-big{width:68px;height:68px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:30px;color:#fff;flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,184,0,.55),0 0 26px rgba(155,81,224,.65)}
       .verified-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,184,0,.14);border:1px solid rgba(255,184,0,.55);color:var(--gold);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;margin-top:5px}
+      /* Apex Bet Dev — exclusive top rank badge (royal purple → metallic gold) */
+      .dev-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#7C3AED,#F59E0B);border:1px solid rgba(255,211,77,.9);color:#fff;font-family:var(--font-disp);font-weight:700;font-size:12px;letter-spacing:.04em;padding:3px 10px;border-radius:999px;box-shadow:0 0 14px rgba(124,58,237,.65),0 0 10px rgba(245,158,11,.45);white-space:nowrap;line-height:1.25;vertical-align:middle}
+      .dev-badge .dev-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:.92em;background:rgba(13,11,26,.38);border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:0 4px;line-height:1.5}
+      .dev-badge-sm{font-size:10.5px;padding:2px 8px;gap:5px}
+      .vip.dev-active{border-color:rgba(245,158,11,.85);box-shadow:0 0 16px rgba(124,58,237,.5),0 0 12px rgba(245,158,11,.35)}
+      .msg .who .dev-badge{margin-left:6px}
+      .lb-tier .dev-badge{margin-top:2px}
       .prof-joined{font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:600}
       /* Edit Profile — username & avatar selector */
       .edit-profile{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:15px}
@@ -738,6 +752,7 @@
         </div>
 
         <div class="header-right">
+          <span class="header-online num" id="headerOnlineCount" title="Players online now">0 online</span>
           <div class="vip" aria-label="VIP progress">
             <div class="vip-top">
               <span class="vip-dot" id="vipDot"></span>
@@ -1192,7 +1207,7 @@
       <aside class="chat" id="chatPanel" aria-label="Live community chat">
         <div class="chat-head">
           <span class="t">Live Chat</span>
-          <span class="online num" id="onlineCount">1,284 online</span>
+          <span class="online num" id="onlineCount">0 online</span>
           <button class="icon-btn" id="chatDrawerClose" aria-label="Close chat" title="Close chat" style="display:none;width:34px;height:34px;min-height:34px">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
           </button>
@@ -1436,7 +1451,7 @@
 
         <div class="admin-sec">
           <h3>Member &amp; Rank Manager</h3>
-          <p>Pick a member below, or type any username / email / account ID to manage them. Ranks never auto-level — Bronze is the default until you change it here.</p>
+          <p>Live from Firebase — every real registered account appears below. Pick a member, or type any username / email / account ID to manage them. Ranks never auto-level — Bronze is the default until you change it here.</p>
           <div class="admin-row">
             <input class="admin-input" id="mgrInput" type="text" placeholder="Username, email or account ID" aria-label="Member to manage" autocomplete="off" />
             <button type="button" class="admin-gold-btn" id="mgrSelectBtn">Select Member</button>
@@ -1444,6 +1459,7 @@
           <div id="mgrList" style="margin-top:11px;display:flex;flex-direction:column;gap:7px"></div>
           <div id="mgrPanel" style="display:none;margin-top:13px;border-top:1px solid var(--line);padding-top:13px">
             <div style="font-weight:800;font-size:15px">Managing: <span id="mgrName" style="color:var(--gold)"></span></div>
+            <div class="admin-status" id="mgrBalanceLine" style="margin-top:4px"></div>
             <div class="switch-row" style="margin-top:11px">
               <div>
                 <div class="sw-t">Verified Member</div>
@@ -1453,9 +1469,14 @@
             </div>
             <div class="admin-row">
               <select class="admin-input" id="mgrTierSelect" aria-label="VIP tier">
-                <option>Bronze</option><option>Silver</option><option>Gold</option><option>Platinum</option><option>Diamond</option><option>Apex Royalty</option>
+                <option>Bronze</option><option>Silver</option><option>Gold</option><option>Platinum</option><option>Diamond</option><option>Apex Royalty</option><option>Apex Bet Dev</option>
               </select>
               <button type="button" class="admin-gold-btn" id="mgrApplyBtn">Apply Rank</button>
+            </div>
+            <div class="admin-row" style="margin-top:9px">
+              <input class="admin-input" id="mgrBalanceInput" type="number" min="0" step="0.01" placeholder="Coin balance for this member" aria-label="Member coin balance" />
+              <button type="button" class="admin-gold-btn" id="mgrSetBalanceBtn">Set Balance</button>
+              <button type="button" class="admin-add-btn" id="mgrAddBalanceBtn" style="flex:0 0 auto">+10,000</button>
             </div>
             <div class="admin-status" id="mgrStatus"></div>
           </div>
@@ -1605,6 +1626,7 @@
     const firebaseConfig = {
       apiKey: "AIzaSyD1TTcc3QPlxnHfXuUpXjMgxgUlTyj3LbE",
       authDomain: "apexbet-85504.firebaseapp.com",
+      databaseURL: "https://apexbet-85504-default-rtdb.firebaseio.com",
       projectId: "apexbet-85504",
       storageBucket: "apexbet-85504.firebasestorage.app",
       messagingSenderId: "716352296105",
@@ -1620,6 +1642,214 @@
     let fbSignOut = null;
     let isDemoAuth = false;
     const DEMO_UID = 'demo_google_user';
+    /* ============ FIREBASE REALTIME DATABASE ============
+       getDatabase, ref, set, get, update, push, onValue, query,
+       limitToLast, onDisconnect, serverTimestamp — loaded from
+       https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js
+       alongside Auth in initFirebaseAuth(). All live surfaces
+       (profiles, chat, live bets, leaderboard, online count) read
+       ONLY from RTDB — there are no simulated bots anywhere. */
+    let db = null;
+    let dbRef = null, dbSet = null, dbGet = null, dbUpdate = null, dbPush = null;
+    let dbOnValue = null, dbQuery = null, dbLimitToLast = null, dbOnDisconnect = null, dbServerTimestamp = null;
+    let rtdbStarted = false;
+    let allUsersMap = {};
+    let myUserUnsub = null;
+    let lastDbSyncAt = 0;
+    let suppressMySyncUntil = 0;
+    const claimedRainIds = new Set();
+    function escHtml(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function favoriteGameCalc(){
+      let fav = '', favCount = 0, favWag = -1;
+      try {
+        Object.keys(S.gameCounts || {}).filter(g => g !== 'Dice').forEach(g => {
+          const c = S.gameCounts[g] || 0, w = (S.gameWagered || {})[g] || 0;
+          if (c > favCount || (c === favCount && c > 0 && w > favWag)){ fav = g; favCount = c; favWag = w; }
+        });
+        if (!fav){
+          let fw = 0;
+          Object.keys(S.gameWagered || {}).filter(g => g !== 'Dice').forEach(g => { if (S.gameWagered[g] > fw){ fw = S.gameWagered[g]; fav = g; } });
+        }
+      } catch(e){}
+      return fav || '';
+    }
+    function myPhotoUrlForDb(){
+      if (S.customPhotoDataUrl) return S.customPhotoDataUrl;
+      if (S.customAvatar && S.customAvatar.type === 'custom' && S.customAvatar.dataUrl) return S.customAvatar.dataUrl;
+      return (currentUser && currentUser.photoURL) ? currentUser.photoURL : '';
+    }
+    function buildDbProfile(){
+      const isDev = isAdminUser(currentUser);
+      return {
+        uid: currentUser.uid,
+        email: currentUser.email || '',
+        username: myDisplayName(),
+        photoUrl: myPhotoUrlForDb(),
+        balance: Math.round((+S.balance || 0) * 100) / 100,
+        vipTier: S.vipTier || (isDev ? 'Apex Bet Dev' : 'Bronze'),
+        isVerified: typeof S.isVerified === 'boolean' ? !!S.isVerified : isDev,
+        totalWagered: Math.round((+S.totalWagered || 0) * 100) / 100,
+        netProfit: Math.round((+S.net || 0) * 100) / 100,
+        totalBets: +S.bets || 0,
+        biggestMultiplier: +S.biggestMult || 0,
+        favoriteGame: favoriteGameCalc(),
+        isPublic: !S.ghost,
+        online: true
+      };
+    }
+    function syncUserToDb(){
+      if (!db || !dbRef || !dbUpdate || !currentUser || !currentUser.uid) return;
+      /* Demo preview accounts are not real Firebase Auth users, so
+         RTDB security rules would reject the write — keep them local. */
+      if (currentUser.isDemo) return;
+      try {
+        suppressMySyncUntil = Date.now() + 1200;
+        dbUpdate(dbRef(db, 'users/' + currentUser.uid), buildDbProfile()).catch(function(){});
+      } catch(e){}
+    }
+    let pendingSyncTimer = null;
+    function syncUserToDbThrottled(){
+      const now = Date.now();
+      if (now - lastDbSyncAt < 900){
+        /* Trailing edge: make sure the latest balance/stats still land
+           in RTDB even when saves happen in quick succession. */
+        if (!pendingSyncTimer){
+          pendingSyncTimer = setTimeout(function(){ pendingSyncTimer = null; lastDbSyncAt = Date.now(); syncUserToDb(); }, 950);
+        }
+        return;
+      }
+      lastDbSyncAt = now;
+      syncUserToDb();
+    }
+    function updateOnlineCounters(){
+      let n = 0;
+      try { Object.keys(allUsersMap || {}).forEach(k => { if (allUsersMap[k] && allUsersMap[k].online) n++; }); } catch(e){}
+      /* If RTDB has not delivered yet but we are signed in, count ourselves. */
+      if (n === 0 && currentUser && !currentUser.isDemo) n = 1;
+      const label = n.toLocaleString('en-US') + ' online';
+      const a = $('onlineCount'); if (a) a.textContent = label;
+      const b = $('headerOnlineCount'); if (b) b.textContent = label;
+    }
+    function listenToMyUser(){
+      if (myUserUnsub){ try { myUserUnsub(); } catch(e){} myUserUnsub = null; }
+      if (!db || !dbRef || !dbOnValue || !currentUser || !currentUser.uid || currentUser.isDemo) return;
+      try {
+        myUserUnsub = dbOnValue(dbRef(db, 'users/' + currentUser.uid), function(snap){
+          if (Date.now() < suppressMySyncUntil) return;
+          const d = snap.val();
+          if (!d) return;
+          let changed = false;
+          if (typeof d.balance === 'number' && Math.abs(d.balance - S.balance) > 0.001){ S.balance = d.balance; changed = true; }
+          if (d.vipTier && TIERS.some(t => t.name === d.vipTier) && d.vipTier !== S.vipTier){ S.vipTier = d.vipTier; changed = true; }
+          if (typeof d.isVerified === 'boolean' && d.isVerified !== S.isVerified){ S.isVerified = d.isVerified; changed = true; }
+          if (typeof d.totalWagered === 'number' && d.totalWagered > S.totalWagered){ S.totalWagered = d.totalWagered; }
+          if (typeof d.username === 'string' && d.username && d.username !== myDisplayName() && d.username !== (currentUser.displayName || '')){
+            /* Admin may have renamed via DB — only adopt if local custom name is empty or matches old DB name is unknowable; adopt DB username as custom. */
+            if (!S.customUsername || S.customUsername !== d.username){ S.customUsername = d.username; changed = true; }
+          }
+          if (changed){
+            try { localStorage.setItem(userStorageKey(currentUser.uid), JSON.stringify(Object.assign(JSON.parse(localStorage.getItem(userStorageKey(currentUser.uid)) || '{}'), { balance: S.balance, vipTier: S.vipTier, isVerified: S.isVerified, customUsername: S.customUsername }))); } catch(e){}
+            refreshWallet();
+            try { syncVerifiedBadge(); } catch(e){}
+            try { syncCustomProfile(); } catch(e){}
+          }
+        });
+      } catch(e){}
+    }
+    function setupPresence(){
+      if (!db || !dbRef || !dbOnDisconnect || !currentUser || !currentUser.uid || currentUser.isDemo) return;
+      try {
+        dbOnDisconnect(dbRef(db, 'users/' + currentUser.uid + '/online')).set(false);
+      } catch(e){}
+    }
+    function markOfflineInDb(uid){
+      if (!db || !dbRef || !dbUpdate || !uid) return;
+      try { dbUpdate(dbRef(db, 'users/' + uid), { online: false }).catch(function(){}); } catch(e){}
+    }
+    function startRtdbListeners(){
+      if (rtdbStarted || !db || !dbRef || !dbOnValue) return;
+      rtdbStarted = true;
+      try {
+        dbOnValue(dbRef(db, 'users'), function(snap){
+          allUsersMap = snap.val() || {};
+          updateOnlineCounters();
+          try { renderLeaderboard(); } catch(e){}
+          try { if (typeof renderMgrList === 'function' && isAdmin()) renderMgrList(); } catch(e){}
+        });
+      } catch(e){}
+      try {
+        const q = dbQuery(dbRef(db, 'chat'), dbLimitToLast(50));
+        dbOnValue(q, function(snap){ try { renderChatFromDb(snap.val()); } catch(e){} });
+      } catch(e){}
+      try {
+        const q2 = dbQuery(dbRef(db, 'liveBets'), dbLimitToLast(25));
+        dbOnValue(q2, function(snap){ try { renderLiveBetsFromDb(snap.val()); } catch(e){} });
+      } catch(e){}
+      /* Empty states show immediately if no data has arrived yet. */
+      setTimeout(function(){
+        try { renderLeaderboard(); } catch(e){}
+        try { renderBets(false); } catch(e){}
+        try { if (!chatBoxHasContent()) showChatEmpty(); } catch(e){}
+      }, 1200);
+    }
+    function chatBoxHasContent(){
+      const box = $('chatMsgs');
+      return !!(box && box.children.length > 0);
+    }
+    function showChatEmpty(){
+      const box = $('chatMsgs');
+      if (!box || box.children.length) return;
+      const d = document.createElement('div');
+      d.className = 'chat-empty';
+      d.id = 'chatEmptyState';
+      d.textContent = 'No messages yet — be the first to say hello! Sign in with Google to chat.';
+      box.appendChild(d);
+    }
+    function hideChatEmpty(){
+      const e = $('chatEmptyState'); if (e) e.remove();
+    }
+    function pushLiveBetToDb(game, bet, mult, payout){
+      if (S.ghost) return;
+      /* Optimistic local row so the player sees their own result instantly,
+         even before the RTDB round-trip returns it. */
+      try { pushUserLiveBetLocal(game, bet, mult, payout); } catch(e){}
+      if (!db || !dbPush || !dbRef || !currentUser || currentUser.isDemo) return;
+      try {
+        dbPush(dbRef(db, 'liveBets'), {
+          uid: currentUser.uid,
+          username: myDisplayName(),
+          photoUrl: myPhotoUrlForDb(),
+          vipTier: S.vipTier || 'Bronze',
+          game: game, betAmount: bet, multiplier: mult, payout: payout,
+          timestamp: dbServerTimestamp ? dbServerTimestamp() : Date.now()
+        }).catch(function(){});
+      } catch(e){}
+    }
+    function pushChatToDb(text, opts){
+      opts = opts || {};
+      if (!currentUser) return false;
+      if (!db || !dbPush || !dbRef || currentUser.isDemo){
+        /* Demo / offline fallback: render locally only (no bots involved). */
+        try { renderSingleChatMsg({ uid: currentUser.uid, username: opts.username || myDisplayName(), photoUrl: opts.username ? '' : myPhotoUrlForDb(), vipTier: S.vipTier, isVerified: !!effectiveVerified(), text: text, isAdmin: !!opts.isAdmin, rainAmount: opts.rainAmount || 0, timestamp: Date.now() }, null); } catch(e){}
+        return true;
+      }
+      try {
+        const payload = {
+          uid: currentUser.uid,
+          username: opts.username || myDisplayName(),
+          photoUrl: myPhotoUrlForDb(),
+          vipTier: S.vipTier || 'Bronze',
+          isVerified: !!effectiveVerified(),
+          text: String(text || ''),
+          isAdmin: !!opts.isAdmin,
+          timestamp: dbServerTimestamp ? dbServerTimestamp() : Date.now()
+        };
+        if (opts.rainAmount) payload.rainAmount = opts.rainAmount;
+        if (opts.type) payload.type = opts.type;
+        dbPush(dbRef(db, 'chat'), payload).catch(function(){});
+        return true;
+      } catch(e){ return false; }
+    }
     function userStorageKey(uid){ return 'apex_user_' + uid; }
     function myDisplayName(){
       if (S.customUsername) return S.customUsername;
@@ -1658,6 +1888,7 @@
         };
         localStorage.setItem(userStorageKey(currentUser.uid), JSON.stringify(data));
       } catch(e){}
+      try { syncUserToDbThrottled(); } catch(e){}
     }
     function loadUserData(user){
       S.balance = 0; S.totalWagered = 0; S.vipWagered = 0; S.net = 0; S.bets = 0; S.wins = 0;
@@ -1699,6 +1930,11 @@
                 if (o.vipTier && TIERS.some(t => t.name === o.vipTier)) S.vipTier = o.vipTier;
                 if (typeof o.isVerified === 'boolean') S.isVerified = o.isVerified;
               } else if (isAdminUser(user)){
+                /* Developer account: auto-assign the exclusive Apex Bet
+                   Dev rank + Verified on login. This only runs when no
+                   admin override exists, so a rank the admin changed
+                   manually in the Admin Panel is always respected. */
+                S.vipTier = 'Apex Bet Dev';
                 S.isVerified = true;
               }
             } catch(e){}
@@ -1706,6 +1942,20 @@
             try { localStorage.setItem('apex_ghost_mode', S.ghost ? '1' : '0'); } catch(e){}
           }
         } else {
+          /* Brand-new account: everyone starts at Bronze — except the
+             developer account, which starts at Apex Bet Dev + Verified
+             (unless an admin override already says otherwise). */
+          try {
+            const ov0 = getAdminOverrides();
+            const o0 = ov0[user.uid] || (user.email ? ov0[String(user.email).toLowerCase()] : null);
+            if (o0){
+              if (o0.vipTier && TIERS.some(t => t.name === o0.vipTier)) S.vipTier = o0.vipTier;
+              if (typeof o0.isVerified === 'boolean') S.isVerified = o0.isVerified;
+            } else if (isAdminUser(user)){
+              S.vipTier = 'Apex Bet Dev';
+              S.isVerified = true;
+            }
+          } catch(e){}
           try { localStorage.setItem('apex_joined_at', new Date().toISOString()); } catch(e){}
           try { localStorage.setItem('apex_redeemed_codes', '[]'); } catch(e){}
           try { localStorage.setItem('apex_bet_history_v1', '[]'); } catch(e){}
@@ -1755,6 +2005,7 @@
     function persistCustomProfile(){
       try { localStorage.setItem('apex_custom_profile_v1', JSON.stringify({ customUsername: S.customUsername, customAvatar: S.customAvatar, customPhotoDataUrl: S.customPhotoDataUrl || '' })); } catch(e){}
       saveUserData();
+      try { lastDbSyncAt = 0; syncUserToDb(); } catch(e){}
     }
 
     /* ==================== ADMIN GATE & OVERRIDES ====================
@@ -1798,6 +2049,10 @@
       if (t) t.textContent = v ? ' Verified Member' : '';
     }
     function setCurrentUser(user){
+      const prevUid = currentUser ? currentUser.uid : null;
+      const prevWasReal = !!(currentUser && !currentUser.isDemo);
+      if (!user && prevUid && prevWasReal){ try { markOfflineInDb(prevUid); } catch(e){} }
+      if (!user && myUserUnsub){ try { myUserUnsub(); } catch(e){} myUserUnsub = null; }
       currentUser = user;
       isDemoAuth = !!(user && user.isDemo);
       if (user){
@@ -1807,6 +2062,9 @@
         refreshWallet();
         try { renderLeaderboard(); } catch(e){}
         try { renderBets(false); } catch(e){}
+        /* Real-time profile sync: publish to /users/{uid}, arm the
+           onDisconnect offline flag, and listen for admin changes. */
+        try { lastDbSyncAt = 0; syncUserToDb(); setupPresence(); listenToMyUser(); startRtdbListeners(); updateOnlineCounters(); } catch(e){}
       } else {
         S.balance = 0; S.totalWagered = 0; S.vipWagered = 0; S.net = 0; S.bets = 0; S.wins = 0;
         S.biggestWin = 0; S.biggestMult = 0; S.gameWagered = {}; S.gameCounts = {}; S.rakeback = 0; S.profitSeries = [0];
@@ -1865,6 +2123,7 @@
     }
     async function handleSignOut(){
       closeProfileMenu();
+      try { if (currentUser && !currentUser.isDemo) markOfflineInDb(currentUser.uid); } catch(e){}
       if (currentUser && currentUser.isDemo){
         isDemoAuth = false;
         try { localStorage.removeItem('apex_demo_session'); } catch(e){}
@@ -1880,6 +2139,8 @@
       try {
         const appMod = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
         const authMod = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
+        let dbMod = null;
+        try { dbMod = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js'); } catch(dbErr){ console.warn('Firebase Database module failed to load', dbErr); }
         const initializeApp = appMod.initializeApp;
         const getAuth = authMod.getAuth;
         GoogleAuthProvider = authMod.GoogleAuthProvider;
@@ -1888,6 +2149,16 @@
         fbSignOut = authMod.signOut;
         firebaseApp = initializeApp(firebaseConfig);
         auth = getAuth(firebaseApp);
+        if (dbMod){
+          try {
+            db = dbMod.getDatabase(firebaseApp);
+            dbRef = dbMod.ref; dbSet = dbMod.set; dbGet = dbMod.get; dbUpdate = dbMod.update; dbPush = dbMod.push;
+            dbOnValue = dbMod.onValue; dbQuery = dbMod.query; dbLimitToLast = dbMod.limitToLast;
+            dbOnDisconnect = dbMod.onDisconnect; dbServerTimestamp = dbMod.serverTimestamp;
+            startRtdbListeners();
+            if (currentUser && !currentUser.isDemo){ syncUserToDb(); setupPresence(); listenToMyUser(); }
+          } catch(dbErr){ console.warn('Firebase Realtime Database init failed', dbErr); }
+        }
         onAuthStateChanged(auth, function(user){
           if (user){
             isDemoAuth = false;
@@ -1911,7 +2182,22 @@
       { name:'Platinum',     at:250000,  color:'#7DE8F0' },
       { name:'Diamond',      at:500000,  color:'#A5F3FC' },
       { name:'Apex Royalty', at:1000000, color:'#9B51E0' },
+      { name:'Apex Bet Dev', at:2000000, color:'#7C3AED' },
     ];
+    /* Apex Bet Dev — the exclusive top VIP/staff tier, above Apex
+       Royalty. It is never earned by wagering: the developer account
+       (suksdorfg@gmail.com) is auto-assigned it on login (unless an
+       admin override changed it manually), and the Admin Panel's VIP
+       Tier Selector can assign or remove it for any player. Everywhere
+       the rank renders — header, Profile, Live Chat, Live Bets feed and
+       Leaderboard — it shows as a glowing purple→gold pill with a
+       </> code mark instead of plain text. */
+    const DEV_TIER_NAME = 'Apex Bet Dev';
+    function isDevTier(name){ return name === DEV_TIER_NAME; }
+    function devBadgeHTML(sm){
+      return '<span class="dev-badge' + (sm ? ' dev-badge-sm' : '') + '"><span class="dev-code">&lt;/&gt;</span> Apex Bet Dev</span>';
+    }
+    function tierLabelHTML(name, sm){ return isDevTier(name) ? devBadgeHTML(sm) : name; }
     function wageredForVip(){
       return (typeof S.vipWagered === 'number' && !isNaN(S.vipWagered)) ? S.vipWagered : S.totalWagered;
     }
@@ -2139,9 +2425,13 @@
     function refreshWallet(){
       $('balanceAmt').textContent = fmt(S.balance);
       const { cur, next } = tierInfo();
-      $('vipTier').textContent = cur.name;
-      $('profileTier').textContent = (cur.name + ' VIP').toUpperCase();
-      const dot = $('vipDot'); dot.style.background = cur.color; dot.style.color = cur.color;
+      const dev = isDevTier(cur.name);
+      if (dev){ $('vipTier').innerHTML = devBadgeHTML(true); } else { $('vipTier').textContent = cur.name; }
+      if (dev){ $('profileTier').innerHTML = devBadgeHTML(true); } else { $('profileTier').textContent = (cur.name + ' VIP').toUpperCase(); }
+      const vipBox = document.querySelector('.vip'); if (vipBox) vipBox.classList.toggle('dev-active', dev);
+      const dot = $('vipDot');
+      if (dev){ dot.style.background = 'linear-gradient(135deg,#7C3AED,#F59E0B)'; dot.style.color = '#F59E0B'; }
+      else { dot.style.background = cur.color; dot.style.color = cur.color; }
       /* Rank is locked & admin-assigned: no wager-driven progress toward
          the next tier is shown — wagering is tracked in stats only. */
       if (next){
@@ -2158,7 +2448,7 @@
       $('mBets').textContent = S.bets.toLocaleString('en-US');
       $('mBigWin').textContent = '+' + fmt(S.biggestWin);
       $('mBalance').textContent = fmt(S.balance);
-      $('mTier').textContent = cur.name;
+      if (dev){ $('mTier').innerHTML = devBadgeHTML(true); } else { $('mTier').textContent = cur.name; }
       $('seedNonce').textContent = S.nonce;
       // rakeback
       $('rakeAmt').textContent = fmt(S.rakeback) + ' Coins';
@@ -2244,8 +2534,8 @@
       if (game && bet > 0){
         if (payout > bet) S.wins += 1;
         recordBetHistory(game, bet, payout);
-        if (liveFeedReady && !S.ghost){
-          pushUserLiveBet(game, bet, Math.round(payout / bet * 100) / 100, payout);
+        if (!S.ghost){
+          pushLiveBetToDb(game, bet, Math.round(payout / bet * 100) / 100, payout);
         }
       }
       S.profitSeries.push(S.net);
@@ -2453,8 +2743,10 @@
       const gd = $('ghostDesc'); if (gd) gd.textContent = 'Incognito Mode hides ' + myDisplayName() + ' from the Live Bets feed and Leaderboard.';
       $('profJoined').textContent = joinedLabel();
       const { cur, next } = tierInfo();
-      $('profTierName').textContent = cur.name + ' VIP';
-      const dot = $('profVipDot'); dot.style.background = cur.color; dot.style.color = cur.color;
+      if (isDevTier(cur.name)){ $('profTierName').innerHTML = devBadgeHTML(false); } else { $('profTierName').textContent = cur.name + ' VIP'; }
+      const dot = $('profVipDot');
+      if (isDevTier(cur.name)){ dot.style.background = 'linear-gradient(135deg,#7C3AED,#F59E0B)'; dot.style.color = '#F59E0B'; }
+      else { dot.style.background = cur.color; dot.style.color = cur.color; }
       if (next){
         $('profVipFill').style.width = '0%';
         $('profVipPct').textContent = 'Locked';
@@ -2462,7 +2754,7 @@
       } else {
         $('profVipFill').style.width = '100%';
         $('profVipPct').textContent = '100%';
-        $('profVipNext').textContent = 'MAX RANK — Apex Royalty reached';
+        $('profVipNext').textContent = 'MAX RANK — ' + cur.name + ' reached';
       }
       $('profWagered').textContent = fmt(S.totalWagered);
       const pn = $('profNet');
@@ -2744,6 +3036,7 @@
       S.ghost = !S.ghost;
       lsSet(GHOST_KEY, S.ghost ? '1' : '0');
       saveUserData();
+      try { lastDbSyncAt = 0; syncUserToDb(); } catch(e){}
       syncGhostToggle();
       if (S.ghost){
         for (let i = liveBets.length - 1; i >= 0; i--) if (liveBets[i].you) liveBets.splice(i, 1);
@@ -2921,81 +3214,130 @@
     $('promoRedeem').addEventListener('click', redeemPromo);
     $('promoInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); redeemPromo(); } });
 
-    /* ==================== LEADERBOARD ==================== */
-    const LB = [
-      { name:'GoldRush_G', tier:'Apex Royalty', wag:4820500 },
-      { name:'NovaStrike', tier:'Platinum', wag:2910300 },
-      { name:'QueenBee', tier:'Platinum', wag:1745900 },
-      { name:'MoonRaker', tier:'Gold', wag:986400 },
-      { name:'BlitzBree', tier:'Gold', wag:764250 },
-      { name:'Sooks2013', tier:'Bronze', wag:0, you:true },
-    ];
+    /* ==================== LEADERBOARD (REAL — from /users) ====================
+       Built dynamically from Firebase /users, sorted by totalWagered
+       descending, excluding anyone with isPublic === false (Ghost /
+       Incognito). No simulated entries exist. */
+    function allUsersList(){
+      const arr = [];
+      try {
+        Object.keys(allUsersMap || {}).forEach(uid => {
+          const u = allUsersMap[uid];
+          if (!u || typeof u !== 'object') return;
+          if (u.isPublic === false) return;
+          arr.push({
+            uid: uid,
+            username: u.username || 'Player',
+            photoUrl: u.photoUrl || '',
+            vipTier: u.vipTier || 'Bronze',
+            isVerified: !!u.isVerified,
+            totalWagered: +u.totalWagered || 0,
+            online: !!u.online,
+            you: !!(currentUser && uid === currentUser.uid)
+          });
+        });
+      } catch(e){}
+      /* Signed-in player whose RTDB row has not echoed back yet still
+         sees themselves (real data from their own session only). */
+      if (currentUser && !currentUser.isDemo && !S.ghost && !arr.some(p => p.you)){
+        arr.push({ uid: currentUser.uid, username: myDisplayName(), photoUrl: myPhotoUrlForDb(), vipTier: S.vipTier || 'Bronze', isVerified: !!effectiveVerified(), totalWagered: +S.totalWagered || 0, online: true, you: true });
+      }
+      if (currentUser && currentUser.isDemo && !S.ghost && (S.totalWagered > 0 || S.bets > 0)){
+        if (!arr.some(p => p.you)) arr.push({ uid: currentUser.uid, username: myDisplayName(), photoUrl: myPhotoUrlForDb(), vipTier: S.vipTier || 'Bronze', isVerified: !!effectiveVerified(), totalWagered: +S.totalWagered || 0, online: true, you: true });
+      }
+      arr.sort((a,b) => b.totalWagered - a.totalWagered);
+      return arr;
+    }
     function renderLeaderboard(){
-      const sorted = LB.slice().sort((a,b) => (b.you ? b.wag + S.totalWagered : b.wag) - (a.you ? a.wag + S.totalWagered : a.wag));
-      $('lbList').innerHTML = sorted.map((p,i) => {
-        if (p.you && S.ghost){
-          return '<div class="lb-row"><span class="lb-rank">' + (i+1) + '</span>' +
-            '<span><span class="lb-name">Anonymous</span><br /><span class="lb-tier">Incognito Mode</span></span>' +
-            '<span class="lb-wag"><b class="num">•••</b> hidden</span></div>';
-        }
-        const wag = p.you ? S.totalWagered : p.wag;
-        const tier = p.you ? tierInfo().cur.name : p.tier;
-        const displayName = p.you ? myDisplayName() : p.name;
+      const el = $('lbList');
+      if (!el) return;
+      const sorted = allUsersList();
+      if (!sorted.length){
+        el.innerHTML = '<div class="empty-state">No players on the leaderboard yet — sign in, place a bet and you will appear here!</div>';
+        return;
+      }
+      el.innerHTML = sorted.slice(0, 20).map((p,i) => {
+        const initial = escHtml((p.username || 'P').charAt(0).toUpperCase());
+        const av = p.photoUrl
+          ? '<span class="lb-av"><img src="' + escHtml(p.photoUrl) + '" alt="" referrerpolicy="no-referrer" /></span>'
+          : '<span class="lb-av">' + initial + '</span>';
+        const verified = p.isVerified ? ' <span style="color:var(--gold);font-weight:800" title="Verified Member">✓</span>' : '';
+        const onlineDot = p.online ? ' <span style="color:var(--green);font-size:10px">● online</span>' : '';
         return '<div class="lb-row"><span class="lb-rank' + (i<3 ? ' top' : '') + '">' + (i+1) + '</span>' +
-          '<span><span class="lb-name">' + displayName + (p.you ? ' (you)' : '') + '</span><br /><span class="lb-tier">' + tier + '</span></span>' +
-          '<span class="lb-wag"><b class="num">' + fmt(wag) + '</b> wagered</span></div>';
+          av +
+          '<span style="min-width:0"><span class="lb-name">' + escHtml(p.username) + (p.you ? ' (you)' : '') + verified + '</span><br /><span class="lb-tier">' + tierLabelHTML(p.vipTier, true) + (p.isVerified ? ' · ✓ Verified' : '') + onlineDot + '</span></span>' +
+          '<span class="lb-wag"><b class="num">' + fmt(p.totalWagered) + '</b> wagered</span></div>';
       }).join('');
     }
 
-    /* ==================== LIVE BETS TABLE ==================== */
-    const BOT_NAMES = ['NovaStrike','PixelPete','LuckyLena','TurboTom','QueenBee','MintyFresh','ZeroGravity','AceHigh','VividVic','MoonRaker','SilentStorm','GoldRush_G','EchoFox','BlitzBree','CaptainCoins','NeonNadia'];
-    const BOT_GAMES = ['Crash','Mines','Plinko','Case Unbox','Blackjack'];
+    /* ==================== LIVE BETS TABLE (REAL — from /liveBets) ==================== */
     const liveBets = [];
     let betsTab = 'all';
-    function newLiveBet(){
-      const game = pick(BOT_GAMES);
-      const high = Math.random() < 0.22;
-      const bet = high ? pick([500,750,1000,2500,5000]) : pick([10,25,50,100,150,250]);
-      const r = Math.random();
-      let mult;
-      if (r < 0.42) mult = 0;
-      else if (r < 0.9) mult = 0.5 + Math.random()*3.5;
-      else mult = 4 + Math.pow(Math.random(),1.6)*60;
-      mult = Math.floor(mult*100)/100;
-      return { game, user: pick(BOT_NAMES), bet, mult, payout: Math.floor(bet*mult*100)/100 };
-    }
     function betsFilter(b){
       if (betsTab === 'high') return b.bet >= 500;
       if (betsTab === 'lucky') return b.mult >= 10;
       return true;
     }
     function renderBets(newest){
-      const rows = liveBets.filter(b => !(b.you && S.ghost)).filter(betsFilter).slice(0, 10);
-      $('betsBody').innerHTML = rows.map((b,i) => {
+      const box = $('betsBody');
+      if (!box) return;
+      const filtered = liveBets.filter(betsFilter);
+      if (!filtered.length){
+        const msg = liveBets.length
+          ? 'No bets match this filter yet — try All Bets.'
+          : 'No recent bets yet — place a bet to appear live!';
+        box.innerHTML = '<tr><td colspan="5"><div class="empty-state">' + msg + '</div></td></tr>';
+        return;
+      }
+      const rows = filtered.slice(0, 25);
+      box.innerHTML = rows.map((b,i) => {
         const badge = b.mult === 0 ? '<span class="mbadge">0.00×</span>'
           : b.mult >= 10 ? '<span class="mbadge big">' + fmtX(b.mult) + '</span>'
           : '<span class="mbadge win">' + fmtX(b.mult) + '</span>';
         const pay = b.payout > 0
           ? '<span class="pay-pos num">+' + fmt(b.payout) + '</span>'
           : '<span class="pay-neg num">−' + fmt(b.bet) + '</span>';
-        const who = b.you ? '<b style="color:#B7A8FF">' + b.user + ' (you)</b>' : '<b>' + b.user + '</b>';
-        return '<tr' + (newest && i === 0 ? ' class="newrow"' : '') + '><td>' + b.game + '</td><td>' + who + '</td><td class="num">' + fmt(b.bet) + '</td><td>' + badge + '</td><td>' + pay + '</td></tr>';
-      }).join('') || '<tr><td colspan="5" style="color:var(--muted)">No bets in this tab yet — they land fast.</td></tr>';
+        const isYou = !!(currentUser && b.uid && b.uid === currentUser.uid) || !!b.you;
+        const who = isYou
+          ? '<b style="color:#B7A8FF">' + escHtml(b.user) + ' (you)</b>' + (b.vipTier && isDevTier(b.vipTier) ? ' ' + devBadgeHTML(true) : '')
+          : '<b>' + escHtml(b.user) + '</b>' + (b.vipTier && isDevTier(b.vipTier) ? ' ' + devBadgeHTML(true) : '') + (b.isVerified ? ' <span style="color:var(--gold)">✓</span>' : '');
+        return '<tr' + (newest && i === 0 ? ' class="newrow"' : '') + '><td>' + escHtml(b.game) + '</td><td>' + who + '</td><td class="num">' + fmt(b.bet) + '</td><td>' + badge + '</td><td>' + pay + '</td></tr>';
+      }).join('');
     }
-    function pushUserLiveBet(game, bet, mult, payout){
-      liveBets.unshift({ game, user: myDisplayName(), bet, mult, payout, you:true });
-      if (liveBets.length > 40) liveBets.pop();
+    function pushUserLiveBetLocal(game, bet, mult, payout){
+      liveBets.unshift({ game, user: myDisplayName(), uid: currentUser ? currentUser.uid : '', vipTier: S.vipTier, isVerified: !!effectiveVerified(), bet, mult, payout, you:true, timestamp: Date.now() });
+      if (liveBets.length > 25) liveBets.length = 25;
       renderBets(true);
     }
-    for (let i=0;i<10;i++) liveBets.push(newLiveBet());
+    /* Backwards-compatible alias — settle() now uses pushLiveBetToDb(). */
+    function pushUserLiveBet(game, bet, mult, payout){ pushLiveBetToDb(game, bet, mult, payout); }
+    function renderLiveBetsFromDb(val){
+      liveBets.length = 0;
+      if (val && typeof val === 'object'){
+        Object.keys(val).forEach(k => {
+          const v = val[k];
+          if (!v || typeof v !== 'object') return;
+          liveBets.push({
+            id: k,
+            game: v.game || '—',
+            user: v.username || 'Player',
+            uid: v.uid || '',
+            photoUrl: v.photoUrl || '',
+            vipTier: v.vipTier || '',
+            bet: +v.betAmount || 0,
+            mult: +v.multiplier || 0,
+            payout: +v.payout || 0,
+            timestamp: +v.timestamp || 0,
+            you: !!(currentUser && v.uid && v.uid === currentUser.uid)
+          });
+        });
+        liveBets.sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
+        if (liveBets.length > 25) liveBets.length = 25;
+      }
+      renderBets(false);
+    }
     renderBets(false);
     liveFeedReady = true;
-    setInterval(() => {
-      liveBets.unshift(newLiveBet());
-      if (liveBets.length > 40) liveBets.pop();
-      renderBets(true);
-      renderLeaderboard();
-    }, 1500);
     document.querySelectorAll('.bets-tab').forEach(t => {
       t.addEventListener('click', () => {
         document.querySelectorAll('.bets-tab').forEach(x => x.classList.toggle('active', x === t));
@@ -3005,92 +3347,109 @@
       });
     });
 
-    /* ==================== CHAT ==================== */
-    const AV_COLORS = ['#6D5DF6','#9B51E0','#B97F00','#2E7D5B','#8A3FFC','#3E63DD','#C2457A','#0E7490'];
-    const CHAT_LINES = [
-      'just cashed crash at <b>8.42×</b> lets gooo',
-      'mines is rigged in my favour today, 14 gems straight',
-      'anyone else riding plinko high risk?',
-      'that 24.10× crash earlier was insane',
-      'cracked the Cyber Vault and pulled an Epic, paid <b>4,800</b>',
-      'gm apex fam, who is up?',
-      'one more ball. one more ball. okay last one',
-      'royal case gold legendary when?? manifesting',
-      'cashed at 1.90× like a coward and it went to 30×, pain',
-      'the rain in here is actually free coins, claim them',
-      'hit <b>130×</b> on the plinko edge, screenshot or it didnt happen',
-    ];
+    /* ==================== CHAT (REAL — from /chat, limitToLast 50) ====================
+       Every message is a real Firebase record written by a signed-in
+       player: { uid, username, photoUrl, vipTier, isVerified, text,
+       isAdmin, timestamp }. No bot lines, no fake rain, no fake
+       online count — the counter counts /users with online:true. */
     const chatBox = $('chatMsgs');
     function timeNow(){
       const d = new Date();
       return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
     }
-    function scrollChat(){ chatBox.scrollTop = chatBox.scrollHeight; }
-    function addChatMsg(name, html, me){
-      const wrap = document.createElement('div');
-      wrap.className = 'msg' + (me ? ' me' : '');
-      let avHTML;
-      if (me){
-        /* Own messages carry the saved custom avatar + username. */
-        name = myDisplayName();
-        const r = avatarRender(S.customAvatar);
-        avHTML = '<div class="av" style="background:' + r.bg + '">' + (r.text !== undefined ? r.text : r.html) + '</div>';
-      } else {
-        const color = AV_COLORS[Math.abs(name.split('').reduce((a,c) => a + c.charCodeAt(0), 0)) % AV_COLORS.length];
-        avHTML = '<div class="av" style="background:' + color + '">' + name.charAt(0).toUpperCase() + '</div>';
+    function fmtMsgTime(ts){
+      if (!ts) return timeNow();
+      const d = new Date(+ts);
+      if (isNaN(d.getTime())) return timeNow();
+      return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+    }
+    function scrollChat(){ if (chatBox) chatBox.scrollTop = chatBox.scrollHeight; }
+    function renderSingleChatMsg(m, key){
+      if (!chatBox || !m) return;
+      hideChatEmpty();
+      if (m.rainAmount && +m.rainAmount > 0){
+        renderRainCardFromDb(m, key);
+        return;
       }
-      const safeName = String(name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-      const vBadge = (me && effectiveVerified()) ? '<span class="admin-tag">✓ VERIFIED</span>' : '';
+      const isMe = !!(currentUser && m.uid && m.uid === currentUser.uid);
+      const wrap = document.createElement('div');
+      wrap.className = 'msg' + (isMe ? ' me' : '') + (m.isAdmin ? ' admin-msg' : '');
+      const name = m.username || 'Player';
+      let avHTML;
+      if (m.photoUrl){
+        avHTML = '<div class="av" style="background:var(--input)"><img src="' + escHtml(m.photoUrl) + '" alt="" referrerpolicy="no-referrer" /></div>';
+      } else if (isMe){
+        const r = avatarRender(S.customAvatar);
+        avHTML = '<div class="av" style="background:' + r.bg + '">' + (r.text !== undefined ? escHtml(r.text) : r.html) + '</div>';
+      } else {
+        avHTML = '<div class="av" style="background:var(--grad)">' + escHtml(name.charAt(0).toUpperCase()) + '</div>';
+      }
+      const vBadge = m.isVerified ? '<span class="admin-tag">✓ VERIFIED</span>' : '';
+      const dBadge = (m.vipTier && isDevTier(m.vipTier)) ? devBadgeHTML(true) : '';
+      const aBadge = m.isAdmin ? '<span class="admin-tag">[ADMIN]</span>' : '';
+      const safeText = escHtml(m.text || '');
       wrap.innerHTML = avHTML +
-        '<div><div class="who">' + safeName + vBadge + '<span class="tm">' + timeNow() + '</span></div><div class="tx">' + html + '</div></div>';
+        '<div style="min-width:0"><div class="who">' + escHtml(name) + dBadge + vBadge + aBadge + '<span class="tm">' + fmtMsgTime(m.timestamp) + '</span></div><div class="tx"' + (m.isAdmin ? ' style="color:#FFE08A;font-weight:700"' : '') + '>' + safeText + '</div></div>';
       chatBox.appendChild(wrap);
       while (chatBox.children.length > 60) chatBox.firstChild.remove();
       scrollChat();
     }
-    function addRainCard(fromName, amount){
+    /* Legacy helper kept for local demo/offline rendering only — it now
+       routes through the same real renderer (never invents a sender). */
+    function addChatMsg(name, html, me){
+      renderSingleChatMsg({ uid: currentUser ? currentUser.uid : '', username: name || myDisplayName(), photoUrl: me ? myPhotoUrlForDb() : '', vipTier: S.vipTier, isVerified: !!effectiveVerified(), text: String(html || '').replace(/<[^>]*>/g, ''), isAdmin: false, timestamp: Date.now() }, null);
+    }
+    function renderRainCardFromDb(m, key){
+      const amount = +m.rainAmount || 0;
+      const fromName = m.username || 'APEX ADMIN';
       const card = document.createElement('div');
       card.className = 'rain-card';
+      if (key) card.dataset.rainId = key;
       card.innerHTML = '<div class="rt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 15.6a4.5 4.5 0 0 0-1.2-8.8 6 6 0 0 0-11.6 1A4 4 0 0 0 8 15.6"/><path d="M8 19v2M12 18v2M16 19v2"/></svg> COIN RAIN</div>' +
-        '<div class="rd"><b>' + fromName + '</b> is raining <b>' + fmt(amount) + ' Coins</b> on the chat. First come, first served.</div>';
+        '<div class="rd"><b>' + escHtml(fromName) + '</b> is raining <b>' + fmt(amount) + ' Coins</b> on the chat. Every online player can claim once.</div>';
       const btn = document.createElement('button');
       btn.className = 'rain-claim';
-      btn.textContent = 'CLAIM ' + fmt(amount) + ' COINS';
+      const already = key && claimedRainIds.has(key);
+      btn.textContent = already ? 'Claimed ✓' : 'CLAIM ' + fmt(amount) + ' COINS';
+      btn.disabled = !!already;
       btn.addEventListener('click', () => {
         if (!requireAuth()) return;
+        if (key && claimedRainIds.has(key)) return;
+        if (key) claimedRainIds.add(key);
         btn.disabled = true;
         btn.textContent = 'Claimed by ' + myDisplayName() + ' ✓';
         grantCoins(amount, 'coin rain claimed');
-        addChatMsg(myDisplayName(), 'claimed the rain, ty ' + fromName + '!', true);
+        /* Claim is credited locally from the real rain broadcast; no fake chat reply is posted. */
       });
       card.appendChild(btn);
       chatBox.appendChild(card);
       while (chatBox.children.length > 60) chatBox.firstChild.remove();
       scrollChat();
-      setTimeout(() => { if (!btn.disabled){ btn.disabled = true; btn.textContent = 'Rain ended'; } }, 60000);
     }
-    addChatMsg('NovaStrike', 'apex is live, crash lobby is packed today');
-    addChatMsg('LuckyLena', 'just cashed crash at <b>8.42×</b> lets gooo');
-    addChatMsg('TurboTom', 'who is opening the Royal Case with me');
-    setTimeout(() => addRainCard('GoldRush_G', 250), 9000);
-    setInterval(() => {
-      if (Math.random() < 0.16){
-        addRainCard(pick(BOT_NAMES), pick([100,150,250,400,500]));
-      } else {
-        addChatMsg(pick(BOT_NAMES), pick(CHAT_LINES));
-      }
-      $('onlineCount').textContent = (1150 + Math.floor(Math.random()*300)).toLocaleString('en-US') + ' online';
-    }, 7000);
+    function addRainCard(fromName, amount){
+      /* Local-only rain (demo/offline). Real rains go through /chat via pushChatToDb. */
+      renderRainCardFromDb({ username: fromName, rainAmount: amount, timestamp: Date.now() }, 'local-' + Date.now() + '-' + Math.random().toString(36).slice(2,7));
+    }
+    function renderChatFromDb(val){
+      if (!chatBox) return;
+      chatBox.innerHTML = '';
+      if (!val || typeof val !== 'object' || !Object.keys(val).length){ showChatEmpty(); return; }
+      const entries = Object.keys(val).map(k => ({ key: k, msg: val[k] })).filter(e => e.msg && typeof e.msg === 'object');
+      entries.sort((a,b) => (+a.msg.timestamp || 0) - (+b.msg.timestamp || 0));
+      /* claimedRainIds persists across re-renders so a claimed rain stays claimed. */
+      entries.forEach(e => renderSingleChatMsg(e.msg, e.key));
+      if (!entries.length) showChatEmpty();
+      scrollChat();
+    }
+    showChatEmpty();
     $('chatForm').addEventListener('submit', e => {
       e.preventDefault();
+      if (!requireAuth()) return;
       const v = $('chatInput').value.trim();
       if (!v) return;
-      const safe = v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-      addChatMsg(myDisplayName(), safe, true);
-      $('chatInput').value = '';
-      Sound.click();
-      if (Math.random() < 0.55){
-        setTimeout(() => addChatMsg(pick(BOT_NAMES), pick(['fr','real','W','lets gooo','gl gl','based','big if true'])), 1200 + Math.random()*1800);
-      }
+      const ok = pushChatToDb(v, {});
+      if (ok){ $('chatInput').value = ''; Sound.click(); }
+      else { toast('Could not send — check your connection and try again.', 'red'); }
     });
     $('chatToggle').addEventListener('click', () => {
       const p = $('chatPanel');
@@ -3150,52 +3509,57 @@
       Sound.thud();
       toast('Admin: balance reset to 0.', 'gold');
     });
-    /* ---- Member & Rank Manager ---- */
-    let mgrSelected = null; /* { key, label, uid, simulated, isSelf } */
+    /* ---- Member & Rank Manager (REAL — from Firebase /users) ---- */
+    let mgrSelected = null; /* { key, label, uid, isSelf, email } */
     let mgrVerified = false;
     function mgrMembers(){
       const list = [];
-      if (currentUser){
-        list.push({ key: currentUser.uid, label: myDisplayName() + ' (you)', uid: currentUser.uid, simulated:false, isSelf:true,
-          vipTier: S.vipTier, isVerified: effectiveVerified(), balance: S.balance });
-      }
+      const seen = new Set();
       try {
-        for (let i = 0; i < localStorage.length; i++){
-          const k = localStorage.key(i);
-          if (!k || k.indexOf('apex_user_') !== 0) continue;
-          const uid = k.slice('apex_user_'.length);
-          if (currentUser && uid === currentUser.uid) continue;
-          let d = {};
-          try { d = JSON.parse(localStorage.getItem(k) || '{}'); } catch(e){}
-          const ov = getAdminOverrides()[uid];
-          list.push({ key: uid, label: (d.customUsername || 'Account ' + uid.slice(0, 8) + '…'), uid: uid, simulated:false, isSelf:false,
-            vipTier: (ov && ov.vipTier) || d.vipTier || 'Bronze',
-            isVerified: (ov && typeof ov.isVerified === 'boolean') ? ov.isVerified : !!d.isVerified,
-            balance: +d.balance || 0 });
-        }
+        Object.keys(allUsersMap || {}).forEach(uid => {
+          const u = allUsersMap[uid];
+          if (!u || typeof u !== 'object') return;
+          seen.add(uid);
+          const isSelf = !!(currentUser && uid === currentUser.uid);
+          list.push({ key: uid, label: (u.username || 'Player') + (isSelf ? ' (you)' : ''), uid: uid, isSelf: isSelf,
+            email: u.email || '', username: u.username || 'Player',
+            vipTier: u.vipTier || 'Bronze',
+            isVerified: !!u.isVerified,
+            balance: (typeof u.balance === 'number' ? u.balance : 0),
+            online: !!u.online });
+        });
       } catch(e){}
-      BOT_NAMES.slice(0, 6).forEach(n => {
-        const ov = getAdminOverrides()[n];
-        list.push({ key: n, label: n + ' (simulated)', uid: null, simulated:true, isSelf:false,
-          vipTier: (ov && ov.vipTier) || 'Bronze',
-          isVerified: (ov && typeof ov.isVerified === 'boolean') ? ov.isVerified : false,
-          balance: null });
-      });
+      /* Own account before its first RTDB echo — still real (this session). */
+      if (currentUser && !seen.has(currentUser.uid)){
+        list.push({ key: currentUser.uid, label: myDisplayName() + ' (you)', uid: currentUser.uid, isSelf:true,
+          email: currentUser.email || '', username: myDisplayName(),
+          vipTier: S.vipTier, isVerified: effectiveVerified(), balance: S.balance, online: true });
+      }
+      list.sort((a,b) => (b.balance || 0) - (a.balance || 0));
       return list;
     }
     function renderMgrList(){
       const box = $('mgrList');
       if (!box) return;
       box.innerHTML = '';
-      mgrMembers().forEach(m => {
+      const members = mgrMembers();
+      if (!members.length){
+        const d = document.createElement('div');
+        d.className = 'empty-state';
+        d.textContent = 'No registered players yet — real accounts appear here as soon as someone signs in with Google.';
+        box.appendChild(d);
+        return;
+      }
+      members.forEach(m => {
         const row = document.createElement('button');
         row.type = 'button';
         row.className = 'rake-row';
         row.style.cssText = 'width:100%;text-align:left;cursor:pointer;color:var(--text)';
-        row.innerHTML = '<span><b style="color:var(--text)">' + String(m.label).replace(/</g,'&lt;') + '</b>' +
+        row.innerHTML = '<span><b style="color:var(--text)">' + escHtml(m.label) + '</b>' +
           (m.isVerified ? ' <span class="admin-tag">✓ VERIFIED</span>' : '') +
-          (m.balance !== null ? '<br /><span style="font-size:11.5px">' + fmt(m.balance) + ' Coins</span>' : '') + '</span>' +
-          '<b>' + m.vipTier + '</b>';
+          (m.online ? ' <span style="color:var(--green);font-size:11px;font-weight:800">● online</span>' : '') +
+          '<br /><span style="font-size:11.5px">' + fmt(m.balance || 0) + ' Coins' + (m.email ? ' · ' + escHtml(m.email) : '') + '</span></span>' +
+          '<b>' + tierLabelHTML(m.vipTier, true) + '</b>';
         row.addEventListener('click', () => selectMgrMember(m));
         box.appendChild(row);
       });
@@ -3205,74 +3569,112 @@
       mgrVerified = !!m.isVerified;
       $('mgrPanel').style.display = '';
       $('mgrName').textContent = m.label;
+      const bl = $('mgrBalanceLine');
+      if (bl) bl.innerHTML = 'Balance: <b>' + fmt(m.balance || 0) + ' Coins</b>' + (m.email ? ' · ' + escHtml(m.email) : '') + (m.online ? ' · <span style="color:var(--green)">online now</span>' : ' · offline');
+      const bi = $('mgrBalanceInput'); if (bi) bi.value = (typeof m.balance === 'number' ? String(m.balance) : '');
       $('mgrVerifiedToggle').setAttribute('aria-checked', String(mgrVerified));
       $('mgrTierSelect').value = TIERS.some(t => t.name === m.vipTier) ? m.vipTier : 'Bronze';
-      $('mgrStatus').innerHTML = m.simulated
-        ? 'Simulated player — rank &amp; verified save to admin overrides on this device.'
-        : 'Changes save into <b>apex_user_' + (m.uid || '') + '</b> and admin overrides.';
+      $('mgrStatus').innerHTML = 'Changes write live to Firebase <b>/users/' + escHtml(m.uid || '') + '</b> — the player sees rank, verified and balance update instantly, no refresh needed.';
       Sound.click();
+    }
+    function adminUpdateUser(uid, patch){
+      if (!uid) return Promise.resolve(false);
+      /* Local mirror for this device (keeps the existing per-account save working offline). */
+      try {
+        const k = userStorageKey(uid);
+        const raw = localStorage.getItem(k);
+        if (raw){ const d = JSON.parse(raw); Object.assign(d, patch); localStorage.setItem(k, JSON.stringify(d)); }
+      } catch(e){}
+      try { setAdminOverride(uid, Object.assign({}, getAdminOverrides()[uid] || {}, patch)); } catch(e){}
+      if (db && dbRef && dbUpdate){
+        return dbUpdate(dbRef(db, 'users/' + uid), patch).then(() => true).catch(() => false);
+      }
+      return Promise.resolve(true);
     }
     $('mgrSelectBtn').addEventListener('click', () => {
       if (!isAdmin()) return;
       const q = $('mgrInput').value.trim();
       if (!q){ toast('Type a username, email or account ID first.', 'red'); return; }
-      const found = mgrMembers().find(m => m.label.toLowerCase().indexOf(q.toLowerCase()) !== -1 || m.key.toLowerCase() === q.toLowerCase());
+      const ql = q.toLowerCase();
+      const found = mgrMembers().find(m => (m.username && m.username.toLowerCase().indexOf(ql) !== -1) || (m.email && m.email.toLowerCase() === ql) || m.key.toLowerCase() === ql || m.label.toLowerCase().indexOf(ql) !== -1);
       if (found){ selectMgrMember(found); return; }
-      selectMgrMember({ key: q.toLowerCase(), label: q, uid: null, simulated: true, isSelf: false, vipTier: 'Bronze', isVerified: false, balance: null });
-      $('mgrStatus').innerHTML = 'No saved account matched — managing <b>' + q.replace(/</g,'&lt;') + '</b> by identifier; rank &amp; verified save to admin overrides.';
+      toast('No real registered player matches "' + q + '" yet. Only signed-in Firebase accounts can be managed.', 'red');
+      Sound.thud();
     });
     $('mgrVerifiedToggle').addEventListener('click', () => {
       mgrVerified = !mgrVerified;
       $('mgrVerifiedToggle').setAttribute('aria-checked', String(mgrVerified));
       Sound.click();
     });
-    $('mgrApplyBtn').addEventListener('click', () => {
+    $('mgrApplyBtn').addEventListener('click', async () => {
       if (!isAdmin() || !mgrSelected){ toast('Select a member first.', 'red'); return; }
       const tier = $('mgrTierSelect').value;
       const m = mgrSelected;
-      setAdminOverride(m.key, { vipTier: tier, isVerified: mgrVerified });
-      if (m.uid && !m.isSelf){
-        try {
-          const k = userStorageKey(m.uid);
-          const d = JSON.parse(localStorage.getItem(k) || '{}');
-          d.vipTier = tier; d.isVerified = mgrVerified;
-          localStorage.setItem(k, JSON.stringify(d));
-        } catch(e){}
-      }
+      await adminUpdateUser(m.uid, { vipTier: tier, isVerified: mgrVerified });
       if (m.isSelf){
         S.vipTier = tier;
         S.isVerified = mgrVerified;
         persistStats();
         saveUserData();
+        try { lastDbSyncAt = 0; syncUserToDb(); } catch(e){}
         refreshWallet();
         syncVerifiedBadge();
         $('adminWalletStatus').innerHTML = 'Current balance: <b>' + fmt(S.balance) + ' Coins</b> · Rank: <b>' + tier + '</b> · Verified: <b>' + (mgrVerified ? 'Yes' : 'No') + '</b>';
       }
       m.vipTier = tier; m.isVerified = mgrVerified;
-      $('mgrStatus').innerHTML = '<b>' + String(m.label).replace(/</g,'&lt;') + '</b> is now <b>' + tier + '</b> · Verified: <b>' + (mgrVerified ? '✓ Yes' : 'No') + '</b>. Saved.';
+      if (allUsersMap[m.uid]){ allUsersMap[m.uid].vipTier = tier; allUsersMap[m.uid].isVerified = mgrVerified; }
+      $('mgrStatus').innerHTML = '<b>' + escHtml(m.label) + '</b> is now <b>' + escHtml(tier) + '</b> · Verified: <b>' + (mgrVerified ? '✓ Yes' : 'No') + '</b>. Saved live to Firebase.';
       renderMgrList();
+      try { renderLeaderboard(); } catch(e){}
       Sound.coinCascade(false);
       toast('Admin: ' + m.label + ' → ' + tier + (mgrVerified ? ' · Verified ✓' : ''), 'gold');
     });
-    /* ---- Chat & rain tools ---- */
+    $('mgrSetBalanceBtn').addEventListener('click', async () => {
+      if (!isAdmin() || !mgrSelected){ toast('Select a member first.', 'red'); return; }
+      const v = parseFloat($('mgrBalanceInput').value);
+      if (isNaN(v) || v < 0){ toast('Enter a valid balance of 0 or more.', 'red'); Sound.thud(); return; }
+      const nb = Math.round(v * 100) / 100;
+      const m = mgrSelected;
+      await adminUpdateUser(m.uid, { balance: nb });
+      if (m.isSelf){ S.balance = nb; saveUserData(); refreshWallet(); }
+      m.balance = nb;
+      if (allUsersMap[m.uid]) allUsersMap[m.uid].balance = nb;
+      const bl = $('mgrBalanceLine'); if (bl) bl.innerHTML = 'Balance: <b>' + fmt(nb) + ' Coins</b>' + (m.email ? ' · ' + escHtml(m.email) : '');
+      $('mgrStatus').innerHTML = 'Balance for <b>' + escHtml(m.label) + '</b> set to <b>' + fmt(nb) + ' Coins</b> — live in Firebase.';
+      renderMgrList();
+      Sound.pop();
+      toast('Admin: ' + m.label + ' balance set to ' + fmt(nb) + ' Coins.', 'gold');
+    });
+    $('mgrAddBalanceBtn').addEventListener('click', async () => {
+      if (!isAdmin() || !mgrSelected){ toast('Select a member first.', 'red'); return; }
+      const m = mgrSelected;
+      const nb = Math.round(((+m.balance || 0) + 10000) * 100) / 100;
+      await adminUpdateUser(m.uid, { balance: nb });
+      if (m.isSelf){ S.balance = nb; saveUserData(); refreshWallet(); }
+      m.balance = nb;
+      if (allUsersMap[m.uid]) allUsersMap[m.uid].balance = nb;
+      const bi = $('mgrBalanceInput'); if (bi) bi.value = String(nb);
+      const bl = $('mgrBalanceLine'); if (bl) bl.innerHTML = 'Balance: <b>' + fmt(nb) + ' Coins</b>' + (m.email ? ' · ' + escHtml(m.email) : '');
+      $('mgrStatus').innerHTML = 'Added <b>+10,000 Coins</b> to <b>' + escHtml(m.label) + '</b> — new balance <b>' + fmt(nb) + '</b>.';
+      renderMgrList();
+      Sound.coinCascade(false);
+      toast('Admin: +10,000 Coins to ' + m.label + '.', 'gold');
+    });
+    /* ---- Chat & rain tools (REAL — broadcast via Firebase /chat) ---- */
     function addAdminAnnouncement(text){
-      const wrap = document.createElement('div');
-      wrap.className = 'msg admin-msg';
-      const safe = String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-      wrap.innerHTML = '<div class="av" style="background:linear-gradient(135deg,#FFCF3D,#B97F00);color:#3A2700;font-weight:800">A</div>' +
-        '<div><div class="who">APEX ADMIN<span class="admin-tag">[ADMIN]</span><span class="tm">' + timeNow() + '</span></div><div class="tx" style="color:#FFE08A;font-weight:700">' + safe + '</div></div>';
-      chatBox.appendChild(wrap);
-      while (chatBox.children.length > 60) chatBox.firstChild.remove();
-      scrollChat();
+      /* Broadcasts to every connected player through /chat with isAdmin:true.
+         In demo/offline it renders locally through the same renderer. */
+      pushChatToDb(text, { isAdmin: true, username: 'APEX ADMIN' });
     }
     $('adminRainBtn').addEventListener('click', () => {
       if (!isAdmin()) return;
       const amt = Math.floor(parseFloat($('adminRainAmt').value) || 0);
       if (!(amt > 0)){ toast('Enter a rain amount above 0.', 'red'); Sound.thud(); return; }
-      addAdminAnnouncement('Coin Rain incoming — ' + fmt(amt) + ' Coins up for grabs!');
-      addRainCard('APEX ADMIN', amt);
+      /* One RTDB record broadcasts the rain to ALL online users; each
+         client renders the claim card and can claim it once. */
+      pushChatToDb('Coin Rain — ' + fmt(amt) + ' Coins up for grabs!', { isAdmin: true, username: 'APEX ADMIN', rainAmount: amt });
       $('adminRainAmt').value = '';
-      toast('Admin Coin Rain started: ' + fmt(amt) + ' Coins.', 'gold');
+      toast('Admin Coin Rain broadcast to all online players: ' + fmt(amt) + ' Coins.', 'gold');
     });
     $('adminAnnounceBtn').addEventListener('click', () => {
       if (!isAdmin()) return;
@@ -3283,11 +3685,17 @@
       Sound.pop();
     });
     $('adminAnnounceInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('adminAnnounceBtn').click(); } });
-    $('adminClearChatBtn').addEventListener('click', () => {
+    $('adminClearChatBtn').addEventListener('click', async () => {
       if (!isAdmin()) return;
-      chatBox.innerHTML = '';
-      addAdminAnnouncement('Chat history was cleared by an admin.');
-      toast('Admin: chat history cleared.', 'gold');
+      if (db && dbRef && dbSet){
+        try { await dbSet(dbRef(db, 'chat'), null); } catch(e){}
+        /* Post a fresh admin notice into the now-empty chat. */
+        setTimeout(() => addAdminAnnouncement('Chat history was cleared by an admin.'), 250);
+      } else {
+        chatBox.innerHTML = '';
+        showChatEmpty();
+      }
+      toast('Admin: chat history cleared for everyone.', 'gold');
     });
     /* ---- Rigged Test Mode ---- */
     $('adminRigToggle').addEventListener('click', () => {
