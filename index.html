@@ -141,7 +141,7 @@
       .art-mines{background:linear-gradient(150deg,#171038,#4C2A9E)}
       .art-plinko{background:linear-gradient(150deg,#33155E,#9B51E0)}
       .art-cases{background:linear-gradient(150deg,#3A2A05,#8a5c00 60%,#FFB800 130%)}
-      .art-blackjack{background:linear-gradient(150deg,#0E2A1A,#14532D 55%,#0B3D24)}
+      .art-blackjack{background:linear-gradient(135deg,#2D1B69 0%,#5B21B6 55%,#B45309 100%)}
       .card-art .live-tag{position:absolute;top:9px;left:9px;background:rgba(13,11,26,.65);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.12em;padding:3px 7px;border-radius:99px}
       .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
       .card-body .t{font-family:var(--font-disp);font-weight:700;font-size:16.5px}
@@ -464,6 +464,56 @@
       .custom-prev.active .cp-circle{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,184,0,.6),0 0 14px rgba(155,81,224,.5)}
       .custom-prev .cp-circle img{width:100%;height:100%;object-fit:cover;display:block}
       .save-profile-btn{width:100%;min-height:48px;font-size:15.5px}
+
+      /* ============ FULL-SCREEN PROFILE PAGE ============ */
+      #profileBack{padding:0;align-items:stretch;justify-content:center}
+      #profileBack .modal.profile-modal{width:100vw;max-width:none;height:100dvh;max-height:100dvh;border-radius:0;border-left:none;border-right:none;overflow-y:auto;padding:0}
+      .profile-sticky-head{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;background:rgba(22,19,41,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 20px}
+      .profile-sticky-head h2{font-family:var(--font-disp);margin:0;font-size:20px;letter-spacing:.03em}
+      .profile-close-btn{margin-left:auto;width:44px;height:44px;min-height:44px;min-width:44px;flex:0 0 auto}
+      .profile-fs-body{max-width:760px;margin:0 auto;padding:20px 20px 44px;width:100%}
+      .prof-avatar-wrap{position:relative;flex:0 0 auto}
+      .cam-badge{position:absolute;right:-5px;bottom:-5px;width:30px;height:30px;min-height:30px;border-radius:50%;background:linear-gradient(120deg,#6D5DF6,#9B51E0);border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 0 12px rgba(155,81,224,.65);padding:0}
+      .cam-badge:hover{filter:brightness(1.15)}
+      .display-name-edit{margin-top:13px;max-width:430px}
+      .dne-row{display:flex;gap:8px;align-items:stretch}
+      .dne-row .username-wrap{flex:1;min-width:0}
+      .dne-row .username-wrap input{font-size:16px}
+      .dne-save{background:linear-gradient(120deg,#6D5DF6,#9B51E0);border:1px solid rgba(255,184,0,.65);color:#fff;font-weight:800;font-size:14px;border-radius:10px;padding:0 20px;min-height:46px;box-shadow:0 0 16px rgba(155,81,224,.55),0 0 8px rgba(255,184,0,.3);flex:0 0 auto;white-space:nowrap}
+      .dne-save:hover{filter:brightness(1.12)}
+      body.mobile-mode #profileBack{align-items:stretch;padding:0}
+      body.mobile-mode #profileBack .modal{width:100vw;max-width:none;height:100dvh;max-height:100dvh;border-radius:0;padding:0}
+      body.mobile-mode .profile-fs-body{padding:16px 14px 40px}
+
+      /* ============ ADMIN PANEL (suksdorfg@gmail.com only) ============ */
+      .admin-entry-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#FFCF3D,var(--gold));color:#3A2700;font-weight:800;font-size:13.5px;border-radius:999px;padding:9px 16px;min-height:40px;box-shadow:0 0 18px rgba(255,184,0,.55),0 0 10px rgba(155,81,224,.4);white-space:nowrap}
+      .admin-entry-btn:hover{filter:brightness(1.08)}
+      .profile-menu button.admin-menu-btn{color:var(--gold)}
+      .profile-menu button.admin-menu-btn:hover{background:rgba(255,184,0,.14)}
+      .profile-menu button.admin-menu-btn svg{color:var(--gold)}
+      .nav-tab.admin-tab{color:var(--gold);border:1px solid rgba(255,184,0,.55);background:rgba(255,184,0,.08);box-shadow:0 0 14px rgba(255,184,0,.28)}
+      .nav-tab.admin-tab:hover{color:#FFD34D;background:rgba(255,184,0,.14)}
+      .admin-modal{width:min(880px,100%);background:linear-gradient(165deg,#241657 0%,#161329 55%);border:1px solid rgba(255,184,0,.55);box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 34px rgba(155,81,224,.35)}
+      .admin-modal h2{color:var(--gold)}
+      .admin-sec{background:rgba(16,13,32,.72);border:1px solid var(--line);border-radius:13px;padding:15px 16px;margin-top:13px}
+      .admin-sec h3{margin:0 0 11px;color:#FFD34D}
+      .admin-sec p{margin:0 0 10px}
+      .admin-grid-btns{display:flex;gap:8px;flex-wrap:wrap}
+      .admin-add-btn{background:var(--input);border:1px solid rgba(255,184,0,.6);color:var(--gold);font-weight:800;font-size:14px;border-radius:10px;padding:10px 14px;min-height:46px;flex:1 1 120px}
+      .admin-add-btn:hover{background:rgba(255,184,0,.14);color:#FFD34D}
+      .admin-gold-btn{background:linear-gradient(180deg,#FFCF3D,var(--gold));color:#3A2700;font-weight:800;font-size:14px;border-radius:10px;padding:0 18px;min-height:46px;box-shadow:0 0 14px rgba(255,184,0,.4);flex:0 0 auto;white-space:nowrap}
+      .admin-gold-btn:hover{filter:brightness(1.08)}
+      .admin-danger-btn{background:rgba(255,77,94,.12);border:1px solid rgba(255,77,94,.55);color:#FF8A94;font-weight:800;font-size:14px;border-radius:10px;padding:0 18px;min-height:46px;flex:0 0 auto;white-space:nowrap}
+      .admin-danger-btn:hover{background:rgba(255,77,94,.2)}
+      .admin-input{flex:1;min-width:150px;background:var(--input);border:1px solid var(--input-edge);border-radius:10px;padding:0 12px;min-height:46px;font-size:16px;font-weight:700;color:var(--text);outline:none}
+      .admin-input:focus{border-color:var(--gold)}
+      select.admin-input{appearance:auto}
+      .admin-row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+      .admin-status{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:9px;line-height:1.5}
+      .admin-status b{color:var(--gold)}
+      .msg.admin-msg .who{color:var(--gold)}
+      .admin-tag{background:linear-gradient(180deg,#FFCF3D,var(--gold));color:#3A2700;font-size:9.5px;font-weight:800;letter-spacing:.06em;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:1px}
+      .tile.peek-mine{box-shadow:inset 0 0 0 3px rgba(255,77,94,.9),inset 0 0 14px rgba(255,77,94,.45)}
       @media (max-width:520px){.avatar-picker-grid{grid-template-columns:repeat(4,1fr);gap:7px}.ao-circle{width:44px;height:44px}.avatar-opt .ao-name{font-size:9px}}
       .swatches{display:flex;gap:9px;flex-wrap:wrap}
       .swatch{width:36px;height:36px;border-radius:50%;border:2px solid var(--input-edge);padding:0;min-height:36px;flex:0 0 auto;transition:transform .12s,border-color .12s}
@@ -541,12 +591,12 @@
       .mobile-nav{display:none}
       .games-sheet-back{display:none}
       /* Viewport lock helpers: nothing may ever scroll sideways */
-      body.mobile-mode{overflow-x:hidden;max-width:100vw;padding-bottom:calc(64px + env(safe-area-inset-bottom) + 14px)}
+      body.mobile-mode{overflow-x:hidden;max-width:100vw;padding-bottom:calc(62px + env(safe-area-inset-bottom) + 14px)}
       body.mobile-mode .shell,body.mobile-mode .header-in{max-width:430px}
       body.mobile-mode .shell{margin:0 auto;width:100%;overflow-x:hidden}
       /* --- Slim sticky top bar: exactly 56px, one row, no wrapping --- */
       body.mobile-mode header{position:sticky;top:0;z-index:80}
-      body.mobile-mode header .header-in{flex-wrap:nowrap;gap:8px;padding:0 10px;height:56px;min-height:56px;max-height:56px;overflow:hidden}
+      body.mobile-mode header .header-in{flex-wrap:nowrap;gap:8px;padding:0 10px;height:54px;min-height:54px;max-height:54px;overflow:hidden}
       body.mobile-mode .logo-tag{display:none}
       body.mobile-mode .logo-word{display:none}
       body.mobile-mode .logo{flex:0 0 auto;gap:0}
@@ -578,15 +628,20 @@
       body.mobile-mode .sidebar{display:none !important}
       body.mobile-mode main{padding:14px 12px 26px;width:100%;min-width:0;overflow-x:hidden}
       body.mobile-mode .games-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-      body.mobile-mode .card-art{height:96px}
+      body.mobile-mode .card-art{height:104px}
+      body.mobile-mode .card-art svg{width:56px;height:56px}
+      body.mobile-mode .card-body{padding:11px 12px 13px}
+      body.mobile-mode .card-body .t{font-size:17px;line-height:1.2}
+      body.mobile-mode .card-body .d{font-size:12px;line-height:1.45;white-space:normal;overflow:visible}
       body.mobile-mode .lobby-cols{grid-template-columns:1fr}
-      body.mobile-mode .hero{padding:20px 16px}
-      body.mobile-mode .hero h1{font-size:30px}
+      body.mobile-mode .hero{padding:16px 14px}
+      body.mobile-mode .hero h1{font-size:29px}
       /* --- Single-column game stack: board on top (compact), controls below --- */
       body.mobile-mode .game-layout{display:flex;flex-direction:column;gap:12px;width:100%}
       body.mobile-mode .game-layout .stage{order:1;width:100%;min-height:0;overflow:hidden}
       body.mobile-mode .game-layout .panel{order:2;width:100%;padding:16px 14px}
-      body.mobile-mode #crashCanvas{height:240px;max-height:260px}
+      body.mobile-mode #crashCanvas{width:100%;height:auto;aspect-ratio:16/10;max-height:300px}
+      body.mobile-mode #plinkoCanvas{width:100%;height:auto;aspect-ratio:16/10}
       body.mobile-mode .crash-history{padding:10px 10px 0}
       body.mobile-mode .crash-mult{font-size:44px}
       body.mobile-mode #plinkoCanvas{max-height:290px}
@@ -602,7 +657,7 @@
       body.mobile-mode .contents-grid .reel-item{width:calc(50% - 4px);height:100px}
       /* --- Thumb-friendly controls: >=46px targets, 16px inputs (no iOS zoom) --- */
       body.mobile-mode input,body.mobile-mode select,body.mobile-mode textarea{font-size:16px !important}
-      body.mobile-mode button,body.mobile-mode .qbtn,body.mobile-mode .seg button,body.mobile-mode .plain-input,body.mobile-mode .bet-input-wrap,body.mobile-mode .bj-act,body.mobile-mode .back-btn,body.mobile-mode .bets-tab,body.mobile-mode .ghost-btn,body.mobile-mode .share-btn,body.mobile-mode .share-url,body.mobile-mode .chat-form input{min-height:46px}
+      body.mobile-mode button,body.mobile-mode .qbtn,body.mobile-mode .seg button,body.mobile-mode .plain-input,body.mobile-mode .bet-input-wrap,body.mobile-mode .bj-act,body.mobile-mode .back-btn,body.mobile-mode .bets-tab,body.mobile-mode .ghost-btn,body.mobile-mode .share-btn,body.mobile-mode .share-url,body.mobile-mode .chat-form input{min-height:48px}
       body.mobile-mode .action-btn{min-height:54px;font-size:17px;padding:12px}
       body.mobile-mode .bet-row{flex-wrap:wrap}
       body.mobile-mode .bet-input-wrap{flex:1 1 100%;padding:0 12px}
@@ -614,7 +669,7 @@
       body.mobile-mode .bj-act{padding:12px 8px}
       body.mobile-mode .case-card{padding:14px 12px}
       body.mobile-mode .nav-tab{min-height:48px}
-      body.mobile-mode .toast-zone{bottom:calc(64px + env(safe-area-inset-bottom) + 16px)}
+      body.mobile-mode .toast-zone{bottom:calc(62px + env(safe-area-inset-bottom) + 16px)}
       /* --- Chat as a slide-up drawer, never squeezed into the layout --- */
       body.mobile-mode .chat{display:none}
       body.mobile-mode .chat.mobile-open{display:flex;position:fixed;inset:0;top:0;width:100%;max-width:100vw;height:100dvh;z-index:120;border-left:none;box-shadow:none;animation:chatUp .22s ease}
@@ -628,7 +683,7 @@
       body.mobile-mode .modal .icon-btn,body.mobile-mode .auth-modal .icon-btn{width:44px;height:44px;min-height:44px;min-width:44px;flex:0 0 auto}
       body.mobile-mode .auth-modal{width:95vw}
       /* --- Fixed bottom app tab bar: 64px + safe area, #161329 --- */
-      .mobile-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;height:calc(64px + env(safe-area-inset-bottom));z-index:110;background:#161329;border-top:1px solid var(--line);padding:4px 6px env(safe-area-inset-bottom);gap:2px;box-shadow:0 -8px 28px rgba(0,0,0,.45)}
+      .mobile-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;height:calc(62px + env(safe-area-inset-bottom));z-index:110;background:#161329;border-top:1px solid var(--line);padding:4px 6px env(safe-area-inset-bottom);gap:2px;box-shadow:0 -8px 28px rgba(0,0,0,.45)}
       body.mobile-mode .mobile-nav{display:flex}
       .mnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;border-radius:11px;color:var(--muted);font-weight:800;font-size:10.5px;min-height:48px;height:100%}
       .mnav-btn.active{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(109,93,246,.35)}
@@ -713,6 +768,10 @@
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 Settings
               </button>
+              <button id="menuAdmin" class="admin-menu-btn admin-only" role="menuitem" style="display:none">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 17l-1.2-9L8 12l4-7.5L16 12l5.2-4L20 17z"/></svg>
+                Admin Panel
+              </button>
               <div class="menu-divider"></div>
               <button id="menuSignOut" class="signout-btn" role="menuitem">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -775,6 +834,10 @@
         </button>
         <div class="side-divider"></div>
         <div class="side-label">Account</div>
+        <button class="nav-tab admin-tab admin-only" id="sideAdmin" style="display:none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 17l-1.2-9L8 12l4-7.5L16 12l5.2-4L20 17z"/></svg>
+          Admin Panel
+        </button>
         <button class="nav-tab" id="statsOpenBtn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>
           Stats &amp; Fairness
@@ -829,7 +892,19 @@
             </button>
             <button class="game-card" data-open="blackjack">
               <div class="card-art art-blackjack"><span class="live-tag">NEW</span>
-                <svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#FFE08A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="17" rx="2" transform="rotate(-8 9 13.5)" fill="rgba(255,232,138,.1)"/><path d="M12.2 3.6 18.6 2.5a2 2 0 0 1 2.3 1.6l2.2 12.4"/><path d="M8.5 9.5c-.9-1.3-2.8-.4-2.3 1 .3.9 1.4 1.3 2.3 2-.9.7-2 1.1-2.3 2-.5 1.4 1.4 2.3 2.3 1" fill="#00E701" stroke="none"/></svg>
+                <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <g transform="rotate(-10 46 62)">
+                    <rect x="16" y="22" width="60" height="84" rx="9" fill="#3B1E78" stroke="#FBBF24" stroke-width="3"/>
+                    <path d="M46 44l9 10-9 10-9-10z" fill="#FBBF24" opacity=".9"/>
+                    <path d="M30 82l6 7-6 7-6-7z M62 30l6 7-6 7-6-7z" fill="#FBBF24" opacity=".45"/>
+                  </g>
+                  <g transform="rotate(10 76 60)">
+                    <rect x="46" y="18" width="60" height="84" rx="9" fill="#F8FAFC" stroke="#FBBF24" stroke-width="3"/>
+                    <text x="56" y="42" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="24" fill="#DC2626">A</text>
+                    <path d="M76 52c7 9.5 16 15.5 16 23.5 0 5.6-4.4 9.5-9.7 9.5-2.5 0-4.8-1-6.3-2.7-1.5 1.7-3.8 2.7-6.3 2.7C64.4 85 60 81.1 60 75.5 60 67.5 69 61.5 76 52z" fill="#DC2626"/>
+                    <path d="M76 82c-.4 3.4-1.8 6.4-4.2 9h8.4c-2.4-2.6-3.8-5.6-4.2-9z" fill="#DC2626"/>
+                  </g>
+                </svg>
               </div>
               <div class="card-body"><div class="t">Blackjack</div><div class="d">Beat the dealer to 21 — naturals pay 3 to 2.</div><div class="play">PLAY →</div></div>
             </button>
@@ -1168,21 +1243,49 @@
       </div>
     </div>
 
-    <!-- ================= PROFILE MODAL ================= -->
+    <!-- ================= PROFILE MODAL (FULL-SCREEN PAGE) ================= -->
     <div class="modal-back" id="profileBack">
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle" style="width:min(620px,100%)">
-        <div class="modal-head" style="align-items:flex-start">
-          <div class="prof-avatar-big" id="profAvatarBig">S</div>
-          <div style="min-width:0">
-            <h2 id="profileTitle" style="font-family:var(--font-disp);margin:2px 0 0;font-size:23px;letter-spacing:.03em">Sooks2013</h2>
-            <span class="verified-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Verified Member</span>
-            <div class="prof-joined" id="profEmail" style="margin-top:5px"></div>
-            <div class="prof-joined" id="profJoined">Joined —</div>
-          </div>
-          <button class="icon-btn" id="profileClose" aria-label="Close">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+      <div class="modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+        <div class="profile-sticky-head">
+          <h2>Profile</h2>
+          <button class="icon-btn profile-close-btn" id="profileClose" aria-label="Close profile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
           </button>
         </div>
+        <div class="profile-fs-body">
+        <div class="modal-head" style="align-items:flex-start">
+          <div class="prof-avatar-wrap">
+            <div class="prof-avatar-big" id="profAvatarBig">S</div>
+            <button type="button" class="cam-badge" id="profPhotoBtn" aria-label="Change profile photo" title="Change photo">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
+          </div>
+          <div style="min-width:0;flex:1">
+            <h2 id="profileTitle" style="font-family:var(--font-disp);margin:2px 0 0;font-size:23px;letter-spacing:.03em">Sooks2013</h2>
+            <span class="verified-pill" id="verifiedPill" style="display:none"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span id="verifiedPillText"></span></span>
+            <div class="prof-joined" id="profEmail" style="margin-top:5px"></div>
+            <div class="prof-joined" id="profJoined">Joined —</div>
+            <div class="display-name-edit">
+              <label class="ep-label" for="displayUsernameInput">Display Username</label>
+              <div class="dne-row">
+                <div class="username-wrap">
+                  <input id="displayUsernameInput" type="text" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter username" aria-label="Display username" />
+                </div>
+                <button type="button" class="dne-save" id="displayUsernameSave">Save</button>
+              </div>
+              <div class="username-meta" style="margin-top:5px">
+                <span class="username-msg" id="displayUsernameMsg" role="status" aria-live="polite">3–16 characters — letters, numbers and underscores only.</span>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <button type="button" class="admin-entry-btn admin-only" id="profAdminBtn" style="display:none">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 17l-1.2-9L8 12l4-7.5L16 12l5.2-4L20 17z"/></svg>
+                Admin Panel
+              </button>
+            </div>
+          </div>
+        </div>
+        <input type="file" id="photoFileInput" accept="image/*" hidden />
         <h3 style="margin-top:14px">Edit Profile</h3>
         <div class="edit-profile">
           <div>
@@ -1205,6 +1308,16 @@
               </button>
               <input type="file" id="avatarFileInput" accept="image/*" hidden />
               <span class="custom-prev" id="customAvatarPreview"><span class="cp-circle"><img id="customAvatarPreviewImg" alt="Your uploaded avatar preview" /></span> Custom Image</span>
+            </div>
+            <div class="avatar-upload-row" style="margin-top:9px">
+              <button type="button" class="upload-btn" id="uploadPictureBtn" style="border-color:var(--gold);color:var(--gold)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Upload Picture
+              </button>
+              <button type="button" class="upload-btn" id="resetPhotoBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg>
+                Reset to Google Photo
+              </button>
             </div>
           </div>
           <button type="button" class="action-btn save-profile-btn" id="saveProfileBtn">Save Profile</button>
@@ -1246,6 +1359,7 @@
             <div class="sw-d" id="ghostDesc">Incognito Mode hides you from the Live Bets feed and Leaderboard.</div>
           </div>
           <button class="switch" id="ghostToggle" role="switch" aria-checked="false" aria-label="Toggle incognito mode"></button>
+        </div>
         </div>
       </div>
     </div>
@@ -1289,16 +1403,106 @@
           <button class="action-btn" id="promoRedeem" style="width:auto;min-height:44px;padding:0 24px;font-size:15px;flex:0 0 auto">Redeem</button>
         </div>
         <div class="promo-banner" id="promoBanner" role="status" aria-live="polite"></div>
-        <h3>Share with Friends</h3>
-        <div class="share-card">
-          <p>Send APEX.BET to a friend — the link opens a preview card in Discord, iMessage and social apps.</p>
-          <div class="share-row">
-            <input class="share-url" id="shareUrl" type="text" readonly value="https://sooks2030.github.io/Apexbet/" aria-label="APEX.BET link" />
-            <button class="share-btn" id="shareCopyBtn" type="button">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-              <span id="shareCopyLabel">Share / Copy Link</span>
-            </button>
+      </div>
+    </div>
+
+    <!-- ================= ADMIN PANEL MODAL (suksdorfg@gmail.com only) ================= -->
+    <div class="modal-back" id="adminBack">
+      <div class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <div class="modal-head">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 17l-1.2-9L8 12l4-7.5L16 12l5.2-4L20 17z"/></svg>
+          <h2 id="adminTitle">Admin Panel</h2>
+          <button class="icon-btn" id="adminClose" aria-label="Close admin panel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <p>Owner tools for <b style="color:var(--gold)">suksdorfg@gmail.com</b>. Hidden from every other account. Rank and verified changes save per account.</p>
+
+        <div class="admin-sec">
+          <h3>Wallet Controls — Your Account</h3>
+          <div class="admin-grid-btns">
+            <button type="button" class="admin-add-btn" data-admin-add="1000">+1,000 Coins</button>
+            <button type="button" class="admin-add-btn" data-admin-add="10000">+10,000 Coins</button>
+            <button type="button" class="admin-add-btn" data-admin-add="100000">+100,000 Coins</button>
+            <button type="button" class="admin-add-btn" data-admin-add="1000000">+1,000,000 Coins</button>
           </div>
+          <div class="admin-row" style="margin-top:10px">
+            <input class="admin-input" id="adminSetBalInput" type="number" min="0" step="0.01" placeholder="Set exact balance (Coins)" aria-label="Set exact balance" />
+            <button type="button" class="admin-gold-btn" id="adminSetBalBtn">Set Balance</button>
+            <button type="button" class="admin-danger-btn" id="adminResetBalBtn">Reset Balance to 0</button>
+          </div>
+          <div class="admin-status" id="adminWalletStatus"></div>
+        </div>
+
+        <div class="admin-sec">
+          <h3>Member &amp; Rank Manager</h3>
+          <p>Pick a member below, or type any username / email / account ID to manage them. Ranks never auto-level — Bronze is the default until you change it here.</p>
+          <div class="admin-row">
+            <input class="admin-input" id="mgrInput" type="text" placeholder="Username, email or account ID" aria-label="Member to manage" autocomplete="off" />
+            <button type="button" class="admin-gold-btn" id="mgrSelectBtn">Select Member</button>
+          </div>
+          <div id="mgrList" style="margin-top:11px;display:flex;flex-direction:column;gap:7px"></div>
+          <div id="mgrPanel" style="display:none;margin-top:13px;border-top:1px solid var(--line);padding-top:13px">
+            <div style="font-weight:800;font-size:15px">Managing: <span id="mgrName" style="color:var(--gold)"></span></div>
+            <div class="switch-row" style="margin-top:11px">
+              <div>
+                <div class="sw-t">Verified Member</div>
+                <div class="sw-d">Shows the gold ✓ VERIFIED MEMBER badge on their profile and in Live Chat.</div>
+              </div>
+              <button class="switch" id="mgrVerifiedToggle" role="switch" aria-checked="false" aria-label="Toggle verified member"></button>
+            </div>
+            <div class="admin-row">
+              <select class="admin-input" id="mgrTierSelect" aria-label="VIP tier">
+                <option>Bronze</option><option>Silver</option><option>Gold</option><option>Platinum</option><option>Diamond</option><option>Apex Royalty</option>
+              </select>
+              <button type="button" class="admin-gold-btn" id="mgrApplyBtn">Apply Rank</button>
+            </div>
+            <div class="admin-status" id="mgrStatus"></div>
+          </div>
+        </div>
+
+        <div class="admin-sec">
+          <h3>Live Chat &amp; Coin Rain</h3>
+          <div class="admin-row">
+            <input class="admin-input" id="adminRainAmt" type="number" min="1" step="1" placeholder="Rain amount (Coins)" aria-label="Coin rain amount" />
+            <button type="button" class="admin-gold-btn" id="adminRainBtn">Start Coin Rain</button>
+          </div>
+          <div class="admin-row" style="margin-top:9px">
+            <input class="admin-input" id="adminAnnounceInput" type="text" maxlength="240" placeholder="Announcement text for Live Chat" aria-label="Admin announcement" />
+            <button type="button" class="admin-gold-btn" id="adminAnnounceBtn">Send [ADMIN] Post</button>
+            <button type="button" class="admin-danger-btn" id="adminClearChatBtn">Clear Chat</button>
+          </div>
+        </div>
+
+        <div class="admin-sec">
+          <h3>Game &amp; Promo Controls</h3>
+          <div class="switch-row">
+            <div>
+              <div class="sw-t">House / Rigged Test Mode</div>
+              <div class="sw-d">When on, the overrides below apply to the next round only, then clear themselves.</div>
+            </div>
+            <button class="switch" id="adminRigToggle" role="switch" aria-checked="false" aria-label="Toggle rigged test mode"></button>
+          </div>
+          <div class="admin-row">
+            <input class="admin-input" id="adminCrashPoint" type="number" min="1" max="500" step="0.01" placeholder="Crash next bust point (e.g. 10.00)" aria-label="Crash override multiplier" />
+            <select class="admin-input" id="adminBjRank" aria-label="Blackjack next card">
+              <option value="">Blackjack next card: random</option>
+              <option>A</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>J</option><option>Q</option><option>K</option>
+            </select>
+          </div>
+          <div class="switch-row" style="margin-top:9px">
+            <div>
+              <div class="sw-t">Mines Safe Preview</div>
+              <div class="sw-d">Outlines the mine tiles in red on the next Mines board so you can test safely.</div>
+            </div>
+            <button class="switch" id="adminMinesPreviewToggle" role="switch" aria-checked="false" aria-label="Toggle mines safe preview"></button>
+          </div>
+          <div class="admin-row" style="margin-top:11px">
+            <input class="admin-input" id="adminPromoCode" type="text" maxlength="32" placeholder="New promo code" aria-label="New promo code" autocomplete="off" style="flex:1.2" />
+            <input class="admin-input" id="adminPromoAmt" type="number" min="1" step="1" placeholder="Reward (Coins)" aria-label="Promo reward amount" />
+            <button type="button" class="admin-gold-btn" id="adminPromoBtn">Create Code</button>
+          </div>
+          <div class="admin-status" id="adminPromoList"></div>
         </div>
       </div>
     </div>
@@ -1388,6 +1592,7 @@
       nonce: 0, profitSeries: [0], muted: false, rakeback: 0, ghost: false,
       faucetReadyAt: Date.now() + 5*60*1000,
       customUsername: '', customAvatar: { type:'google' },
+      customPhotoDataUrl: '', vipTier: 'Bronze', isVerified: false,
     };
     let liveFeedReady = false;
 
@@ -1447,6 +1652,9 @@
           avatar: (typeof avatarState !== 'undefined') ? avatarState : undefined,
           customUsername: S.customUsername || '',
           customAvatar: S.customAvatar || { type:'google' },
+          customPhotoDataUrl: S.customPhotoDataUrl || '',
+          vipTier: S.vipTier || 'Bronze',
+          isVerified: !!S.isVerified,
         };
         localStorage.setItem(userStorageKey(currentUser.uid), JSON.stringify(data));
       } catch(e){}
@@ -1455,6 +1663,7 @@
       S.balance = 0; S.totalWagered = 0; S.vipWagered = 0; S.net = 0; S.bets = 0; S.wins = 0;
       S.biggestWin = 0; S.biggestMult = 0; S.gameWagered = {}; S.gameCounts = {}; S.rakeback = 0; S.profitSeries = [0];
       S.customUsername = ''; S.customAvatar = { type:'google' };
+      S.customPhotoDataUrl = ''; S.vipTier = 'Bronze'; S.isVerified = false;
       try { if (typeof betHistory !== 'undefined') betHistory = []; } catch(e){}
       try {
         const raw = localStorage.getItem(userStorageKey(user.uid));
@@ -1477,6 +1686,22 @@
             if (d.avatar && typeof avatarState !== 'undefined'){ avatarState = d.avatar; try { localStorage.setItem('apex_avatar_v1', JSON.stringify(avatarState)); } catch(e){} }
             S.customUsername = (typeof d.customUsername === 'string') ? d.customUsername : '';
             S.customAvatar = (d.customAvatar && typeof d.customAvatar === 'object') ? d.customAvatar : { type:'google' };
+            S.customPhotoDataUrl = (typeof d.customPhotoDataUrl === 'string') ? d.customPhotoDataUrl : '';
+            S.vipTier = (typeof d.vipTier === 'string' && TIERS.some(t => t.name === d.vipTier)) ? d.vipTier : 'Bronze';
+            S.isVerified = !!d.isVerified;
+            /* Admin Panel overrides (rank / verified granted by the admin)
+               win over the saved record; the admin account itself is
+               verified by default. */
+            try {
+              const ov = getAdminOverrides();
+              const o = ov[user.uid] || (user.email ? ov[String(user.email).toLowerCase()] : null);
+              if (o){
+                if (o.vipTier && TIERS.some(t => t.name === o.vipTier)) S.vipTier = o.vipTier;
+                if (typeof o.isVerified === 'boolean') S.isVerified = o.isVerified;
+              } else if (isAdminUser(user)){
+                S.isVerified = true;
+              }
+            } catch(e){}
             try { localStorage.setItem('apex_custom_profile_v1', JSON.stringify({ customUsername: S.customUsername, customAvatar: S.customAvatar })); } catch(e){}
             try { localStorage.setItem('apex_ghost_mode', S.ghost ? '1' : '0'); } catch(e){}
           }
@@ -1506,6 +1731,8 @@
         if (wrap) wrap.style.display = 'none';
       }
       updateAuthAvatars();
+      try { applyAdminVisibility(); } catch(e){}
+      try { syncVerifiedBadge(); } catch(e){}
     }
     /* Push the saved custom username + avatar into every live surface:
        header pill, profile modal header, Live Bets (you) rows and the
@@ -1526,8 +1753,49 @@
       try { renderLeaderboard(); } catch(e){}
     }
     function persistCustomProfile(){
-      try { localStorage.setItem('apex_custom_profile_v1', JSON.stringify({ customUsername: S.customUsername, customAvatar: S.customAvatar })); } catch(e){}
+      try { localStorage.setItem('apex_custom_profile_v1', JSON.stringify({ customUsername: S.customUsername, customAvatar: S.customAvatar, customPhotoDataUrl: S.customPhotoDataUrl || '' })); } catch(e){}
       saveUserData();
+    }
+
+    /* ==================== ADMIN GATE & OVERRIDES ====================
+       The Admin Panel exists ONLY for suksdorfg@gmail.com. Every admin
+       button carries .admin-only and stays display:none for everyone
+       else (and for signed-out visitors); openAdminPanel() re-checks
+       the gate before opening. Rank / verified grants the admin makes
+       are stored per account inside apex_user_${uid} AND mirrored in
+       apex_admin_overrides (keyed by uid or lowercase email) so they
+       apply even before that account's next save. */
+    const ADMIN_EMAIL = 'suksdorfg@gmail.com';
+    function isAdminUser(u){ return !!(u && u.email && String(u.email).toLowerCase() === ADMIN_EMAIL); }
+    function isAdmin(){ return isAdminUser(currentUser); }
+    function effectiveVerified(){ return !!S.isVerified || isAdmin(); }
+    function getAdminOverrides(){
+      try { const o = JSON.parse(localStorage.getItem('apex_admin_overrides') || '{}'); return (o && typeof o === 'object') ? o : {}; }
+      catch(e){ return {}; }
+    }
+    function setAdminOverride(key, data){
+      if (!key) return;
+      const o = getAdminOverrides();
+      o[key] = data;
+      try { localStorage.setItem('apex_admin_overrides', JSON.stringify(o)); } catch(e){}
+    }
+    /* House / Rigged Test Mode state (admin only, session-only). */
+    const adminRig = { on:false, crashPoint:'', minesPreview:false, bjNextRank:'' };
+    /* Admin-created temporary promo codes, merged into redeem lookups. */
+    let adminPromos = {};
+    try { const ap = JSON.parse(localStorage.getItem('apex_admin_promos') || '{}'); if (ap && typeof ap === 'object') adminPromos = ap; } catch(e){}
+    function applyAdminVisibility(){
+      const show = isAdmin();
+      document.querySelectorAll('.admin-only').forEach(el => { el.style.display = show ? '' : 'none'; });
+      if (!show){ const ab = $('adminBack'); if (ab) ab.classList.remove('open'); }
+    }
+    function syncVerifiedBadge(){
+      const pill = $('verifiedPill');
+      if (!pill) return;
+      const v = effectiveVerified();
+      pill.style.display = v ? 'inline-flex' : 'none';
+      const t = $('verifiedPillText');
+      if (t) t.textContent = v ? ' Verified Member' : '';
     }
     function setCurrentUser(user){
       currentUser = user;
@@ -1543,6 +1811,7 @@
         S.balance = 0; S.totalWagered = 0; S.vipWagered = 0; S.net = 0; S.bets = 0; S.wins = 0;
         S.biggestWin = 0; S.biggestMult = 0; S.gameWagered = {}; S.gameCounts = {}; S.rakeback = 0; S.profitSeries = [0];
         S.customUsername = ''; S.customAvatar = { type:'google' };
+        S.customPhotoDataUrl = ''; S.vipTier = 'Bronze'; S.isVerified = false;
         try { betHistory = []; } catch(e){}
         applyAuthUI();
         refreshWallet();
@@ -1640,18 +1909,20 @@
       { name:'Silver',       at:10000,   color:'#C0C8CE' },
       { name:'Gold',         at:50000,   color:'#FFB800' },
       { name:'Platinum',     at:250000,  color:'#7DE8F0' },
+      { name:'Diamond',      at:500000,  color:'#A5F3FC' },
       { name:'Apex Royalty', at:1000000, color:'#9B51E0' },
     ];
     function wageredForVip(){
       return (typeof S.vipWagered === 'number' && !isNaN(S.vipWagered)) ? S.vipWagered : S.totalWagered;
     }
+    /* VIP rank is LOCKED: every player is Bronze by default and wagering
+       never auto-levels the rank. Wager totals are still tracked in stats,
+       but the displayed rank only changes when the Admin Panel manually
+       sets S.vipTier (persisted per account). */
     function tierInfo(){
-      const w = wageredForVip();
-      let cur = TIERS[0], next = null;
-      for (let i=0;i<TIERS.length;i++){
-        if (w >= TIERS[i].at){ cur = TIERS[i]; next = TIERS[i+1] || null; }
-      }
-      return { cur, next };
+      let idx = TIERS.findIndex(t => t.name === S.vipTier);
+      if (idx < 0) idx = 0;
+      return { cur: TIERS[idx], next: TIERS[idx + 1] || null };
     }
 
     /* ==================== PROFILE PERSISTENCE ==================== */
@@ -1772,6 +2043,7 @@
       if (cp){
         if (typeof cp.customUsername === 'string') S.customUsername = cp.customUsername;
         if (cp.customAvatar) S.customAvatar = normalizeCustomAvatar(cp.customAvatar);
+        if (typeof cp.customPhotoDataUrl === 'string') S.customPhotoDataUrl = cp.customPhotoDataUrl;
       }
     } catch(e){}
     function cloneAvatar(a){ const n = normalizeCustomAvatar(a); return n.type === 'custom' ? { type:'custom', dataUrl:n.dataUrl } : n.type === 'preset' ? { type:'preset', id:n.id } : { type:'google' }; }
@@ -1870,10 +2142,11 @@
       $('vipTier').textContent = cur.name;
       $('profileTier').textContent = (cur.name + ' VIP').toUpperCase();
       const dot = $('vipDot'); dot.style.background = cur.color; dot.style.color = cur.color;
+      /* Rank is locked & admin-assigned: no wager-driven progress toward
+         the next tier is shown — wagering is tracked in stats only. */
       if (next){
-        const pct = clamp((wageredForVip() - cur.at) / (next.at - cur.at) * 100, 0, 100);
-        $('vipFill').style.width = pct.toFixed(1) + '%';
-        $('vipNext').textContent = fmt(next.at - wageredForVip()) + ' to ' + next.name;
+        $('vipFill').style.width = '0%';
+        $('vipNext').textContent = 'Rank set by admin';
       } else {
         $('vipFill').style.width = '100%';
         $('vipNext').textContent = 'MAX RANK';
@@ -2124,7 +2397,7 @@
     $('modalBack').addEventListener('click', e => { if (e.target === $('modalBack')) closeModal(); });
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
-      closeModal(); closeProfileModal(); closeSettingsModal(); closeProfileMenu(); closeAuthModal();
+      closeModal(); closeProfileModal(); closeSettingsModal(); closeProfileMenu(); closeAuthModal(); closeAdminPanel();
       if (typeof closeChatDrawer === 'function') closeChatDrawer();
       if (typeof closeGamesSheet === 'function') closeGamesSheet();
     });
@@ -2175,6 +2448,7 @@
     }
     function openProfileModal(){
       applyAvatar();
+      syncVerifiedBadge();
       if (typeof initEditProfile === 'function') initEditProfile();
       const gd = $('ghostDesc'); if (gd) gd.textContent = 'Incognito Mode hides ' + myDisplayName() + ' from the Live Bets feed and Leaderboard.';
       $('profJoined').textContent = joinedLabel();
@@ -2182,10 +2456,9 @@
       $('profTierName').textContent = cur.name + ' VIP';
       const dot = $('profVipDot'); dot.style.background = cur.color; dot.style.color = cur.color;
       if (next){
-        const pct = clamp((wageredForVip() - cur.at) / (next.at - cur.at) * 100, 0, 100);
-        $('profVipFill').style.width = pct.toFixed(1) + '%';
-        $('profVipPct').textContent = pct.toFixed(1) + '%';
-        $('profVipNext').textContent = fmt(next.at - wageredForVip()) + ' Coins needed for ' + next.name + ' VIP';
+        $('profVipFill').style.width = '0%';
+        $('profVipPct').textContent = 'Locked';
+        $('profVipNext').textContent = 'VIP ranks are assigned by the APEX.BET admin — Coins wagered are tracked in your stats, but ranks never auto-level.';
       } else {
         $('profVipFill').style.width = '100%';
         $('profVipPct').textContent = '100%';
@@ -2317,11 +2590,103 @@
     function initEditProfile(){
       const inp = $('customUsernameInput');
       inp.value = S.customUsername || defaultUsername();
+      const dne = $('displayUsernameInput');
+      if (dne) dne.value = S.customUsername || defaultUsername();
+      const dm = $('displayUsernameMsg');
+      if (dm){ dm.textContent = '3–16 characters — letters, numbers and underscores only.'; dm.className = 'username-msg'; }
       pendingAvatar = cloneAvatar(S.customAvatar);
       updateUsernameMeta();
       renderAvatarPicker();
     }
     $('customUsernameInput').addEventListener('input', updateUsernameMeta);
+    /* ============ DISPLAY USERNAME (quick editor under the name) ============
+       Same validation as Edit Profile; saving commits instantly and syncs
+       header pill, this modal, Live Chat, Live Bets and Leaderboard. */
+    $('displayUsernameSave').addEventListener('click', () => {
+      const v = $('displayUsernameInput').value.trim();
+      const err = validateUsername(v);
+      const msg = $('displayUsernameMsg');
+      if (err){
+        msg.textContent = err;
+        msg.className = 'username-msg err';
+        $('displayUsernameInput').focus();
+        Sound.thud();
+        return;
+      }
+      S.customUsername = v;
+      persistCustomProfile();
+      syncCustomProfile();
+      const main = $('customUsernameInput');
+      if (main) main.value = v;
+      updateUsernameMeta();
+      msg.textContent = 'Saved — your name is updated everywhere.';
+      msg.className = 'username-msg ok';
+      Sound.coinCascade(false);
+      toast('Profile updated!', 'green');
+    });
+    $('displayUsernameInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('displayUsernameSave').click(); } });
+    /* The Display Username editor and the Edit Profile username field are
+       two views of the same value — keep them live-synced both ways so
+       they can never drift apart. */
+    $('displayUsernameInput').addEventListener('input', e => {
+      const m = $('customUsernameInput');
+      if (m && m.value !== e.target.value){ m.value = e.target.value; updateUsernameMeta(); }
+    });
+    $('customUsernameInput').addEventListener('input', e => {
+      const d = $('displayUsernameInput');
+      if (d && d.value !== e.target.value) d.value = e.target.value;
+    });
+    /* ============ CUSTOM PHOTO UPLOAD (160×160 JPEG) ============
+       Camera badge on the avatar + the Upload Picture button both open
+       the same file input. The image is centre-cropped and resized onto
+       a 160×160 canvas at JPEG 0.85 so the saved data URL stays tiny,
+       then applied across the whole app immediately and persisted as
+       customPhotoDataUrl inside apex_user_${uid}. */
+    function openPhotoPicker(){ $('photoFileInput').click(); }
+    $('profPhotoBtn').addEventListener('click', openPhotoPicker);
+    $('uploadPictureBtn').addEventListener('click', openPhotoPicker);
+    $('photoFileInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      if (file.type.indexOf('image/') !== 0){ toast('Please choose an image file.', 'red'); return; }
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 160; canvas.height = 160;
+          const ctx = canvas.getContext('2d');
+          const side = Math.min(img.naturalWidth, img.naturalHeight);
+          const sx = (img.naturalWidth - side) / 2, sy = (img.naturalHeight - side) / 2;
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, 160, 160);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          S.customPhotoDataUrl = dataUrl;
+          S.customAvatar = { type:'custom', dataUrl };
+          pendingAvatar = { type:'custom', dataUrl };
+          persistCustomProfile();
+          syncCustomProfile();
+          renderAvatarPicker();
+          Sound.pop();
+          toast('Photo updated — your new picture is live everywhere.', 'green');
+        } catch(err){ toast('That image could not be processed.', 'red'); }
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); toast('That image could not be loaded.', 'red'); };
+      img.src = url;
+    });
+    $('resetPhotoBtn').addEventListener('click', () => {
+      S.customPhotoDataUrl = '';
+      if (S.customAvatar && S.customAvatar.type === 'custom'){
+        S.customAvatar = { type:'google' };
+        pendingAvatar = { type:'google' };
+      }
+      persistCustomProfile();
+      syncCustomProfile();
+      renderAvatarPicker();
+      Sound.click();
+      toast('Back to your Google photo.', 'gold');
+    });
     $('uploadAvatarBtn').addEventListener('click', () => { $('avatarFileInput').click(); });
     $('avatarFileInput').addEventListener('change', e => {
       const file = e.target.files && e.target.files[0];
@@ -2539,7 +2904,7 @@
       if (!requireAuth()){ closeSettingsModal(); return; }
       const code = $('promoInput').value.trim().toLowerCase();
       if (!code){ showPromoBanner('Enter a promo code first.', false); return; }
-      const promo = PROMO_CODES[code];
+      const promo = PROMO_CODES[code] || adminPromos[code];
       if (!promo){ showPromoBanner('Invalid promo code', false); Sound.thud(); return; }
       const done = redeemedCodes();
       if (done.indexOf(code) !== -1){ showPromoBanner('Code already redeemed', false); return; }
@@ -2555,54 +2920,6 @@
     }
     $('promoRedeem').addEventListener('click', redeemPromo);
     $('promoInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); redeemPromo(); } });
-
-    /* ==================== SHARE / COPY LINK ==================== */
-    const SHARE_URL = 'https://sooks2030.github.io/Apexbet/';
-    let shareCopyTimer = null;
-    function shareCopyDone(){
-      const btn = $('shareCopyBtn');
-      const label = $('shareCopyLabel');
-      if (label) label.textContent = 'Copied! ✓';
-      if (btn) btn.classList.add('copied');
-      toast('Link copied! Paste it in Discord or messages to share APEX.BET.', 'green');
-      if (typeof Sound !== 'undefined' && Sound.click) Sound.click();
-      if (shareCopyTimer) clearTimeout(shareCopyTimer);
-      shareCopyTimer = setTimeout(() => {
-        if (label) label.textContent = 'Share / Copy Link';
-        if (btn) btn.classList.remove('copied');
-        shareCopyTimer = null;
-      }, 2000);
-    }
-    function shareCopyFallback(){
-      const ta = document.createElement('textarea');
-      ta.value = SHARE_URL;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      ta.style.top = '0';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      ta.setSelectionRange(0, ta.value.length);
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
-      ta.remove();
-      if (ok) shareCopyDone();
-      else {
-        const input = $('shareUrl');
-        if (input){ input.focus(); input.select(); }
-        toast('Copy this link: ' + SHARE_URL, 'gold');
-      }
-    }
-    $('shareCopyBtn').addEventListener('click', () => {
-      if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(SHARE_URL).then(shareCopyDone).catch(shareCopyFallback);
-      } else {
-        shareCopyFallback();
-      }
-    });
-    $('shareUrl').addEventListener('click', function(){ this.select(); });
 
     /* ==================== LEADERBOARD ==================== */
     const LB = [
@@ -2723,8 +3040,9 @@
         avHTML = '<div class="av" style="background:' + color + '">' + name.charAt(0).toUpperCase() + '</div>';
       }
       const safeName = String(name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const vBadge = (me && effectiveVerified()) ? '<span class="admin-tag">✓ VERIFIED</span>' : '';
       wrap.innerHTML = avHTML +
-        '<div><div class="who">' + safeName + '<span class="tm">' + timeNow() + '</span></div><div class="tx">' + html + '</div></div>';
+        '<div><div class="who">' + safeName + vBadge + '<span class="tm">' + timeNow() + '</span></div><div class="tx">' + html + '</div></div>';
       chatBox.appendChild(wrap);
       while (chatBox.children.length > 60) chatBox.firstChild.remove();
       scrollChat();
@@ -2781,6 +3099,236 @@
       Sound.click();
     });
     if (window.innerWidth <= 1180) { $('chatPanel').classList.add('hidden'); $('chatToggle').classList.remove('on'); }
+
+    /* ==================== ADMIN PANEL WIRING ====================
+       Every handler re-checks isAdmin() — the panel is owner-only even
+       if a hidden button were somehow triggered. */
+    function openAdminPanel(){
+      if (!isAdmin()){ toast('Admin Panel is restricted to the site owner account.', 'red'); return; }
+      closeProfileMenu();
+      $('adminWalletStatus').innerHTML = 'Current balance: <b>' + fmt(S.balance) + ' Coins</b> · Rank: <b>' + tierInfo().cur.name + '</b> · Verified: <b>' + (effectiveVerified() ? 'Yes' : 'No') + '</b>';
+      renderAdminPromoList();
+      renderMgrList();
+      $('adminBack').classList.add('open');
+      Sound.click();
+    }
+    function closeAdminPanel(){ $('adminBack').classList.remove('open'); }
+    $('adminClose').addEventListener('click', closeAdminPanel);
+    $('adminBack').addEventListener('click', e => { if (e.target === $('adminBack')) closeAdminPanel(); });
+    $('menuAdmin').addEventListener('click', () => { closeProfileMenu(); openAdminPanel(); });
+    $('sideAdmin').addEventListener('click', openAdminPanel);
+    $('profAdminBtn').addEventListener('click', () => { closeProfileModal(); openAdminPanel(); });
+    /* Wallet tools (own account) */
+    document.querySelectorAll('[data-admin-add]').forEach(b => b.addEventListener('click', () => {
+      if (!isAdmin()) return;
+      const amt = parseFloat(b.dataset.adminAdd) || 0;
+      S.balance += amt;
+      saveUserData();
+      refreshWallet();
+      $('adminWalletStatus').innerHTML = 'Added <b>+' + fmt(amt) + ' Coins</b> · New balance: <b>' + fmt(S.balance) + ' Coins</b>';
+      Sound.coinCascade(amt >= 100000);
+      toast('Admin: +' + fmt(amt) + ' Coins added.', 'gold');
+    }));
+    $('adminSetBalBtn').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      const v = parseFloat($('adminSetBalInput').value);
+      if (isNaN(v) || v < 0){ toast('Enter a valid balance of 0 or more.', 'red'); Sound.thud(); return; }
+      S.balance = Math.round(v * 100) / 100;
+      saveUserData();
+      refreshWallet();
+      $('adminWalletStatus').innerHTML = 'Balance set to exactly <b>' + fmt(S.balance) + ' Coins</b>.';
+      $('adminSetBalInput').value = '';
+      Sound.pop();
+      toast('Admin: balance set to ' + fmt(S.balance) + ' Coins.', 'gold');
+    });
+    $('adminResetBalBtn').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      S.balance = 0;
+      saveUserData();
+      refreshWallet();
+      $('adminWalletStatus').innerHTML = 'Balance reset to <b>0.00 Coins</b>.';
+      Sound.thud();
+      toast('Admin: balance reset to 0.', 'gold');
+    });
+    /* ---- Member & Rank Manager ---- */
+    let mgrSelected = null; /* { key, label, uid, simulated, isSelf } */
+    let mgrVerified = false;
+    function mgrMembers(){
+      const list = [];
+      if (currentUser){
+        list.push({ key: currentUser.uid, label: myDisplayName() + ' (you)', uid: currentUser.uid, simulated:false, isSelf:true,
+          vipTier: S.vipTier, isVerified: effectiveVerified(), balance: S.balance });
+      }
+      try {
+        for (let i = 0; i < localStorage.length; i++){
+          const k = localStorage.key(i);
+          if (!k || k.indexOf('apex_user_') !== 0) continue;
+          const uid = k.slice('apex_user_'.length);
+          if (currentUser && uid === currentUser.uid) continue;
+          let d = {};
+          try { d = JSON.parse(localStorage.getItem(k) || '{}'); } catch(e){}
+          const ov = getAdminOverrides()[uid];
+          list.push({ key: uid, label: (d.customUsername || 'Account ' + uid.slice(0, 8) + '…'), uid: uid, simulated:false, isSelf:false,
+            vipTier: (ov && ov.vipTier) || d.vipTier || 'Bronze',
+            isVerified: (ov && typeof ov.isVerified === 'boolean') ? ov.isVerified : !!d.isVerified,
+            balance: +d.balance || 0 });
+        }
+      } catch(e){}
+      BOT_NAMES.slice(0, 6).forEach(n => {
+        const ov = getAdminOverrides()[n];
+        list.push({ key: n, label: n + ' (simulated)', uid: null, simulated:true, isSelf:false,
+          vipTier: (ov && ov.vipTier) || 'Bronze',
+          isVerified: (ov && typeof ov.isVerified === 'boolean') ? ov.isVerified : false,
+          balance: null });
+      });
+      return list;
+    }
+    function renderMgrList(){
+      const box = $('mgrList');
+      if (!box) return;
+      box.innerHTML = '';
+      mgrMembers().forEach(m => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'rake-row';
+        row.style.cssText = 'width:100%;text-align:left;cursor:pointer;color:var(--text)';
+        row.innerHTML = '<span><b style="color:var(--text)">' + String(m.label).replace(/</g,'&lt;') + '</b>' +
+          (m.isVerified ? ' <span class="admin-tag">✓ VERIFIED</span>' : '') +
+          (m.balance !== null ? '<br /><span style="font-size:11.5px">' + fmt(m.balance) + ' Coins</span>' : '') + '</span>' +
+          '<b>' + m.vipTier + '</b>';
+        row.addEventListener('click', () => selectMgrMember(m));
+        box.appendChild(row);
+      });
+    }
+    function selectMgrMember(m){
+      mgrSelected = m;
+      mgrVerified = !!m.isVerified;
+      $('mgrPanel').style.display = '';
+      $('mgrName').textContent = m.label;
+      $('mgrVerifiedToggle').setAttribute('aria-checked', String(mgrVerified));
+      $('mgrTierSelect').value = TIERS.some(t => t.name === m.vipTier) ? m.vipTier : 'Bronze';
+      $('mgrStatus').innerHTML = m.simulated
+        ? 'Simulated player — rank &amp; verified save to admin overrides on this device.'
+        : 'Changes save into <b>apex_user_' + (m.uid || '') + '</b> and admin overrides.';
+      Sound.click();
+    }
+    $('mgrSelectBtn').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      const q = $('mgrInput').value.trim();
+      if (!q){ toast('Type a username, email or account ID first.', 'red'); return; }
+      const found = mgrMembers().find(m => m.label.toLowerCase().indexOf(q.toLowerCase()) !== -1 || m.key.toLowerCase() === q.toLowerCase());
+      if (found){ selectMgrMember(found); return; }
+      selectMgrMember({ key: q.toLowerCase(), label: q, uid: null, simulated: true, isSelf: false, vipTier: 'Bronze', isVerified: false, balance: null });
+      $('mgrStatus').innerHTML = 'No saved account matched — managing <b>' + q.replace(/</g,'&lt;') + '</b> by identifier; rank &amp; verified save to admin overrides.';
+    });
+    $('mgrVerifiedToggle').addEventListener('click', () => {
+      mgrVerified = !mgrVerified;
+      $('mgrVerifiedToggle').setAttribute('aria-checked', String(mgrVerified));
+      Sound.click();
+    });
+    $('mgrApplyBtn').addEventListener('click', () => {
+      if (!isAdmin() || !mgrSelected){ toast('Select a member first.', 'red'); return; }
+      const tier = $('mgrTierSelect').value;
+      const m = mgrSelected;
+      setAdminOverride(m.key, { vipTier: tier, isVerified: mgrVerified });
+      if (m.uid && !m.isSelf){
+        try {
+          const k = userStorageKey(m.uid);
+          const d = JSON.parse(localStorage.getItem(k) || '{}');
+          d.vipTier = tier; d.isVerified = mgrVerified;
+          localStorage.setItem(k, JSON.stringify(d));
+        } catch(e){}
+      }
+      if (m.isSelf){
+        S.vipTier = tier;
+        S.isVerified = mgrVerified;
+        persistStats();
+        saveUserData();
+        refreshWallet();
+        syncVerifiedBadge();
+        $('adminWalletStatus').innerHTML = 'Current balance: <b>' + fmt(S.balance) + ' Coins</b> · Rank: <b>' + tier + '</b> · Verified: <b>' + (mgrVerified ? 'Yes' : 'No') + '</b>';
+      }
+      m.vipTier = tier; m.isVerified = mgrVerified;
+      $('mgrStatus').innerHTML = '<b>' + String(m.label).replace(/</g,'&lt;') + '</b> is now <b>' + tier + '</b> · Verified: <b>' + (mgrVerified ? '✓ Yes' : 'No') + '</b>. Saved.';
+      renderMgrList();
+      Sound.coinCascade(false);
+      toast('Admin: ' + m.label + ' → ' + tier + (mgrVerified ? ' · Verified ✓' : ''), 'gold');
+    });
+    /* ---- Chat & rain tools ---- */
+    function addAdminAnnouncement(text){
+      const wrap = document.createElement('div');
+      wrap.className = 'msg admin-msg';
+      const safe = String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      wrap.innerHTML = '<div class="av" style="background:linear-gradient(135deg,#FFCF3D,#B97F00);color:#3A2700;font-weight:800">A</div>' +
+        '<div><div class="who">APEX ADMIN<span class="admin-tag">[ADMIN]</span><span class="tm">' + timeNow() + '</span></div><div class="tx" style="color:#FFE08A;font-weight:700">' + safe + '</div></div>';
+      chatBox.appendChild(wrap);
+      while (chatBox.children.length > 60) chatBox.firstChild.remove();
+      scrollChat();
+    }
+    $('adminRainBtn').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      const amt = Math.floor(parseFloat($('adminRainAmt').value) || 0);
+      if (!(amt > 0)){ toast('Enter a rain amount above 0.', 'red'); Sound.thud(); return; }
+      addAdminAnnouncement('Coin Rain incoming — ' + fmt(amt) + ' Coins up for grabs!');
+      addRainCard('APEX ADMIN', amt);
+      $('adminRainAmt').value = '';
+      toast('Admin Coin Rain started: ' + fmt(amt) + ' Coins.', 'gold');
+    });
+    $('adminAnnounceBtn').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      const v = $('adminAnnounceInput').value.trim();
+      if (!v){ toast('Type an announcement first.', 'red'); return; }
+      addAdminAnnouncement(v);
+      $('adminAnnounceInput').value = '';
+      Sound.pop();
+    });
+    $('adminAnnounceInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('adminAnnounceBtn').click(); } });
+    $('adminClearChatBtn').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      chatBox.innerHTML = '';
+      addAdminAnnouncement('Chat history was cleared by an admin.');
+      toast('Admin: chat history cleared.', 'gold');
+    });
+    /* ---- Rigged Test Mode ---- */
+    $('adminRigToggle').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      adminRig.on = !adminRig.on;
+      $('adminRigToggle').setAttribute('aria-checked', String(adminRig.on));
+      toast(adminRig.on ? 'Rigged Test Mode ON — next-round overrides armed.' : 'Rigged Test Mode off.', adminRig.on ? 'gold' : undefined);
+      Sound.click();
+    });
+    $('adminCrashPoint').addEventListener('input', e => { adminRig.crashPoint = e.target.value; });
+    $('adminBjRank').addEventListener('change', e => { adminRig.bjNextRank = e.target.value; });
+    $('adminMinesPreviewToggle').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      adminRig.minesPreview = !adminRig.minesPreview;
+      $('adminMinesPreviewToggle').setAttribute('aria-checked', String(adminRig.minesPreview));
+      Sound.click();
+    });
+    /* ---- Custom promo codes ---- */
+    function renderAdminPromoList(){
+      const el = $('adminPromoList');
+      if (!el) return;
+      const codes = Object.keys(adminPromos);
+      el.innerHTML = codes.length
+        ? 'Your custom codes: ' + codes.map(c => '<b>' + c.toUpperCase() + '</b> (+' + fmt(adminPromos[c].amount) + ')').join(' · ')
+        : 'No custom codes yet — create one above. Players redeem them in Settings, once each.';
+    }
+    $('adminPromoBtn').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      const code = $('adminPromoCode').value.trim().toLowerCase();
+      const amt = Math.floor(parseFloat($('adminPromoAmt').value) || 0);
+      if (!/^[a-z0-9_-]{3,32}$/.test(code)){ toast('Promo code needs 3–32 letters, numbers, - or _.', 'red'); Sound.thud(); return; }
+      if (!(amt > 0)){ toast('Enter a reward amount above 0.', 'red'); Sound.thud(); return; }
+      if (PROMO_CODES[code]){ toast('That code already exists as a built-in code.', 'red'); return; }
+      adminPromos[code] = { amount: amt, label: $('adminPromoCode').value.trim() };
+      try { localStorage.setItem('apex_admin_promos', JSON.stringify(adminPromos)); } catch(e){}
+      $('adminPromoCode').value = '';
+      $('adminPromoAmt').value = '';
+      renderAdminPromoList();
+      Sound.coinCascade(false);
+      toast('Promo code created: ' + code.toUpperCase() + ' → +' + fmt(amt) + ' Coins.', 'gold');
+    });
 
     /* ==================== CRASH ==================== */
     const crash = { running:false, bet:0, startAt:0, point:0, mult:1, raf:0, pts:[], cashed:false, hasCashedOut:false, lastTickSec:-1, state:'idle' };
@@ -2875,6 +3423,13 @@
       bet = placedCrash;
       crash.bet = bet;
       crash.point = genCrashPoint();
+      /* Admin Rigged Test Mode: one-shot Crash bust-point override. */
+      if (adminRig.on && adminRig.crashPoint){
+        const cp = parseFloat(adminRig.crashPoint);
+        if (!isNaN(cp) && cp >= 1) crash.point = Math.floor(clamp(cp, 1, 500) * 100) / 100;
+        adminRig.crashPoint = '';
+        const ci = $('adminCrashPoint'); if (ci) ci.value = '';
+      }
       crash.mult = 1; crash.pts = [{t:0,m:1}];
       crash.cashed = false; crash.hasCashedOut = false; crash.lastTickSec = -1;
       crash.running = true; crash.state = 'running';
@@ -2960,6 +3515,8 @@
       for (let i=0;i<25;i++){
         const b = document.createElement('button');
         b.className = 'tile'; b.type = 'button';
+        /* Admin Rigged Test Mode: Mines safe preview outlines mine tiles. */
+        if (adminRig.on && adminRig.minesPreview && mines.mineSet.has(i)) b.classList.add('peek-mine');
         b.setAttribute('role','gridcell');
         b.setAttribute('aria-label','Tile ' + (i+1));
         b.disabled = !mines.active || mines.over;
@@ -3476,6 +4033,14 @@
       bj.shoe = cards;
     }
     function bjDraw(){
+      /* Admin Rigged Test Mode: one-shot next-card override. */
+      if (adminRig.on && adminRig.bjNextRank){
+        const rank = adminRig.bjNextRank;
+        adminRig.bjNextRank = '';
+        const sel = $('adminBjRank'); if (sel) sel.value = '';
+        const su = pick(BJ_SUITS);
+        return { rank: rank, suit: su.s, red: su.red };
+      }
       if (bj.shoe.length < 52) bjBuildShoe();
       return bj.shoe.pop();
     }
