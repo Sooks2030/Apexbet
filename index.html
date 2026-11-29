@@ -2,13 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/x-icon" href="./favicon.ico?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=2">
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
     <link rel="manifest" href="./site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="APEX.BET">
+    <meta property="og:title" content="APEX.BET — Social Casino & Originals">
+    <meta property="og:description" content="Play Crash, Mines, Plinko, Case Unbox, and Blackjack with free virtual Coins. Climb VIP ranks and crack the Golden Vault.">
+    <meta property="og:url" content="https://sooks2030.github.io/Apexbet/">
+    <meta property="og:image" content="https://sooks2030.github.io/Apexbet/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="APEX.BET — Social Casino & Originals">
+    <meta name="twitter:description" content="Play Crash, Mines, Plinko, Case Unbox, and Blackjack with free virtual Coins.">
+    <meta name="twitter:image" content="https://sooks2030.github.io/Apexbet/android-chrome-512x512.png">
+    <meta name="theme-color" content="#7C3AED">
     <title>APEX.BET</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,8 +50,10 @@
         --font-disp:'Chakra Petch','Manrope',sans-serif;
       }
       *{box-sizing:border-box}
-      html,body{margin:0;padding:0}
-      body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.45;min-height:100vh;display:flex;flex-direction:column}
+      html,body{margin:0;padding:0;overflow-x:hidden;max-width:100vw}
+      body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.45;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+      header,.shell,main,.header-in,.game-view,.game-layout,.stage,.panel{max-width:100vw}
+      img,canvas,svg,video{max-width:100%}
       .num{font-variant-numeric:tabular-nums lining-nums}
       button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
       input{font-family:inherit;color:var(--text)}
@@ -416,6 +429,42 @@
       .prof-avatar-big{width:68px;height:68px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:30px;color:#fff;flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,184,0,.55),0 0 26px rgba(155,81,224,.65)}
       .verified-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,184,0,.14);border:1px solid rgba(255,184,0,.55);color:var(--gold);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;margin-top:5px}
       .prof-joined{font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:600}
+      /* Edit Profile — username & avatar selector */
+      .edit-profile{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:15px}
+      .edit-profile .ep-label{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+      .username-wrap{display:flex;align-items:center;background:var(--input);border:1px solid var(--input-edge);border-radius:10px;padding:0 12px;gap:8px;min-height:46px}
+      .username-wrap:focus-within{border-color:var(--violet);box-shadow:0 0 0 3px rgba(109,93,246,.25)}
+      .username-wrap input{flex:1;min-width:0;background:none;border:none;outline:none;font-size:15.5px;font-weight:700;color:var(--text)}
+      .username-meta{display:flex;align-items:flex-start;gap:10px;margin-top:6px;min-height:17px}
+      .username-count{margin-left:auto;font-size:11.5px;color:var(--muted2);font-weight:700;flex:0 0 auto}
+      .username-msg{font-size:12px;font-weight:700;line-height:1.35}
+      .username-msg.err{color:#FF8A94}
+      .username-msg.ok{color:#5CFF62}
+      .avatar-picker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+      .avatar-opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border-radius:12px;background:var(--input);border:1px solid var(--input-edge);min-height:0;transition:border-color .15s,box-shadow .15s}
+      .avatar-opt:hover{border-color:var(--violet)}
+      .avatar-opt .ao-name{font-size:10px;font-weight:800;color:var(--muted);text-align:center;line-height:1.25;letter-spacing:.02em}
+      .avatar-opt.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,184,0,.65),0 0 18px rgba(155,81,224,.55)}
+      .avatar-opt.active .ao-name{color:var(--gold)}
+      .ao-circle{width:52px;height:52px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:21px;color:#fff;flex:0 0 auto;border:2px solid rgba(255,255,255,.16)}
+      .avatar-opt.active .ao-circle{border-color:var(--gold)}
+      .ao-circle img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+      .ao-circle svg{width:62%;height:62%;display:block}
+      .avatar img{border-radius:50%}
+      .avatar svg,.prof-avatar-big svg{width:64%;height:64%;display:block}
+      .msg .av{overflow:hidden}
+      .msg .av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+      .msg .av svg{width:64%;height:64%;display:block}
+      .avatar-upload-row{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:11px}
+      .upload-btn{display:inline-flex;align-items:center;gap:8px;background:var(--input);border:1px solid var(--violet);color:#DCD4FF;font-weight:800;font-size:13px;border-radius:10px;padding:0 15px;min-height:42px}
+      .upload-btn:hover{border-color:var(--gold);color:#fff}
+      .custom-prev{display:none;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted)}
+      .custom-prev.show{display:inline-flex}
+      .custom-prev .cp-circle{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:0 0 auto;border:2px solid var(--input-edge)}
+      .custom-prev.active .cp-circle{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,184,0,.6),0 0 14px rgba(155,81,224,.5)}
+      .custom-prev .cp-circle img{width:100%;height:100%;object-fit:cover;display:block}
+      .save-profile-btn{width:100%;min-height:48px;font-size:15.5px}
+      @media (max-width:520px){.avatar-picker-grid{grid-template-columns:repeat(4,1fr);gap:7px}.ao-circle{width:44px;height:44px}.avatar-opt .ao-name{font-size:9px}}
       .swatches{display:flex;gap:9px;flex-wrap:wrap}
       .swatch{width:36px;height:36px;border-radius:50%;border:2px solid var(--input-edge);padding:0;min-height:36px;flex:0 0 auto;transition:transform .12s,border-color .12s}
       .swatch:hover{transform:scale(1.08)}
@@ -443,6 +492,15 @@
       .promo-banner.show{display:block}
       .promo-banner.ok{background:rgba(0,231,1,.12);border:1px solid rgba(0,231,1,.5);color:#5CFF62}
       .promo-banner.err{background:rgba(255,77,94,.1);border:1px solid rgba(255,77,94,.45);color:#FF8A94}
+      .share-card{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:13px 14px}
+      .share-card p{margin:0 0 11px}
+      .share-row{display:flex;gap:8px;flex-wrap:wrap}
+      .share-url{flex:1;min-width:200px;background:#120E26;border:1px solid #322A5C;border-radius:10px;padding:0 12px;min-height:44px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:600;color:#CFC8F5;outline:none}
+      .share-url:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(109,93,246,.25)}
+      .share-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(120deg,#6D5DF6,#9B51E0);color:#fff;font-weight:800;font-size:14px;border-radius:10px;padding:0 20px;min-height:44px;border:1px solid rgba(255,184,0,.55);box-shadow:0 0 16px rgba(155,81,224,.55),0 0 8px rgba(255,184,0,.28);transition:filter .15s,transform .08s;white-space:nowrap}
+      .share-btn:hover{filter:brightness(1.12)}
+      .share-btn:active{transform:translateY(1px)}
+      .share-btn.copied{background:linear-gradient(120deg,#7C3AED,#9B51E0);border-color:var(--gold);box-shadow:0 0 20px rgba(255,184,0,.5),0 0 16px rgba(155,81,224,.6)}
       body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none !important;transition:none !important}
 
       /* ============ RESPONSIVE ============ */
@@ -479,57 +537,122 @@
         *{transition-duration:.01ms !important}
       }
 
-      /* ============ MOBILE MODE (Settings toggle) ============ */
+      /* ============ MOBILE LAYOUT & TOUCH (auto <=900px + Settings toggle) ============ */
       .mobile-nav{display:none}
-      body.mobile-mode{padding-bottom:78px}
+      .games-sheet-back{display:none}
+      /* Viewport lock helpers: nothing may ever scroll sideways */
+      body.mobile-mode{overflow-x:hidden;max-width:100vw;padding-bottom:calc(64px + env(safe-area-inset-bottom) + 14px)}
       body.mobile-mode .shell,body.mobile-mode .header-in{max-width:430px}
-      body.mobile-mode .shell{margin:0 auto;width:100%}
-      body.mobile-mode header .header-in{flex-wrap:nowrap;gap:8px;padding:8px 10px}
+      body.mobile-mode .shell{margin:0 auto;width:100%;overflow-x:hidden}
+      /* --- Slim sticky top bar: exactly 56px, one row, no wrapping --- */
+      body.mobile-mode header{position:sticky;top:0;z-index:80}
+      body.mobile-mode header .header-in{flex-wrap:nowrap;gap:8px;padding:0 10px;height:56px;min-height:56px;max-height:56px;overflow:hidden}
       body.mobile-mode .logo-tag{display:none}
       body.mobile-mode .logo-word{display:none}
-      body.mobile-mode .logo{flex:0 0 auto}
-      body.mobile-mode .logo svg{width:28px;height:28px}
+      body.mobile-mode .logo{flex:0 0 auto;gap:0}
+      body.mobile-mode .logo svg{width:30px;height:30px}
       body.mobile-mode .header-mid{min-width:0;flex:1 1 auto;order:0}
-      body.mobile-mode .wallet{width:100%;justify-content:space-between;min-width:0}
+      body.mobile-mode .wallet{width:100%;justify-content:space-between;min-width:0;flex-wrap:nowrap}
       body.mobile-mode .wallet-bal{padding:4px 2px 4px 7px;gap:4px;min-width:0}
       body.mobile-mode .wallet .coin-ic{width:17px;height:17px}
       body.mobile-mode .wallet-amt{font-size:13.5px;white-space:nowrap}
       body.mobile-mode .wallet-amt small{display:none}
-      body.mobile-mode .reload-btn{padding:6px 8px;font-size:11px;min-height:44px;flex:0 1 auto}
-      body.mobile-mode .header-right{margin-left:0;flex:0 0 auto;gap:6px}
+      body.mobile-mode .reload-btn{padding:6px 9px;font-size:11px;min-height:40px;flex:0 0 auto;white-space:nowrap}
+      body.mobile-mode .header-right{margin-left:0;flex:0 0 auto;gap:6px;flex-wrap:nowrap}
       body.mobile-mode .profile-wrap{flex:0 0 auto}
       body.mobile-mode table.bets{min-width:0;font-size:12px}
       body.mobile-mode table.bets th{padding:9px 6px 6px}
       body.mobile-mode table.bets td{padding:7px 6px;white-space:normal;word-break:break-word}
+      body.mobile-mode .bets-scroll{overflow-x:hidden}
       body.mobile-mode .vip{display:none}
       body.mobile-mode #chatToggle,body.mobile-mode #muteBtn{display:none}
-      body.mobile-mode .profile{padding:4px}
+      body.mobile-mode .profile{padding:4px;min-height:40px}
       body.mobile-mode .profile-name,body.mobile-mode .profile-sub{display:none}
       body.mobile-mode .profile .chev{display:none}
-      body.mobile-mode .sidebar{display:none}
-      body.mobile-mode main{padding:14px 12px 26px;width:100%}
+      body.mobile-mode .auth-btns{flex-wrap:nowrap}
+      body.mobile-mode .register-btn{display:none}
+      body.mobile-mode .signin-btn{min-height:40px;padding:8px 13px;font-size:12.5px}
+      body.mobile-mode .wallet-bal{flex:0 0 auto}
+      body.mobile-mode .wallet-amt{flex:0 0 auto;min-width:44px}
+      /* --- Desktop sidebar + chat column fully hidden: games get 100% width --- */
+      body.mobile-mode .sidebar{display:none !important}
+      body.mobile-mode main{padding:14px 12px 26px;width:100%;min-width:0;overflow-x:hidden}
       body.mobile-mode .games-grid{grid-template-columns:repeat(2,1fr);gap:10px}
       body.mobile-mode .card-art{height:96px}
       body.mobile-mode .lobby-cols{grid-template-columns:1fr}
       body.mobile-mode .hero{padding:20px 16px}
-      body.mobile-mode .game-layout{display:flex;flex-direction:column;gap:12px}
-      body.mobile-mode .game-layout .stage{order:1;width:100%}
-      body.mobile-mode .game-layout .panel{order:2;width:100%}
+      body.mobile-mode .hero h1{font-size:30px}
+      /* --- Single-column game stack: board on top (compact), controls below --- */
+      body.mobile-mode .game-layout{display:flex;flex-direction:column;gap:12px;width:100%}
+      body.mobile-mode .game-layout .stage{order:1;width:100%;min-height:0;overflow:hidden}
+      body.mobile-mode .game-layout .panel{order:2;width:100%;padding:16px 14px}
+      body.mobile-mode #crashCanvas{height:240px;max-height:260px}
+      body.mobile-mode .crash-history{padding:10px 10px 0}
+      body.mobile-mode .crash-mult{font-size:44px}
+      body.mobile-mode #plinkoCanvas{max-height:290px}
+      body.mobile-mode .plinko-wrap{padding:6px 4px 10px}
+      body.mobile-mode .mines-wrap{padding:12px 10px}
+      body.mobile-mode .mines-grid{width:min(100%,340px);gap:8px;margin:0 auto}
+      body.mobile-mode .tile{min-height:48px}
+      body.mobile-mode .bj-table{min-height:0;max-height:300px;overflow-y:auto;padding:14px 12px 16px}
+      body.mobile-mode .bj-hand-zone{min-height:0}
+      body.mobile-mode .bj-cards{min-height:0}
+      body.mobile-mode .reel-window{margin:0 8px;height:150px}
       body.mobile-mode .case-pick{grid-template-columns:1fr}
-      body.mobile-mode button,body.mobile-mode .qbtn,body.mobile-mode .action-btn,body.mobile-mode .seg button,body.mobile-mode .plain-input,body.mobile-mode .bet-input-wrap{min-height:44px}
-      body.mobile-mode .action-btn{min-height:52px}
-      body.mobile-mode .toast-zone{bottom:88px}
+      body.mobile-mode .contents-grid .reel-item{width:calc(50% - 4px);height:100px}
+      /* --- Thumb-friendly controls: >=46px targets, 16px inputs (no iOS zoom) --- */
+      body.mobile-mode input,body.mobile-mode select,body.mobile-mode textarea{font-size:16px !important}
+      body.mobile-mode button,body.mobile-mode .qbtn,body.mobile-mode .seg button,body.mobile-mode .plain-input,body.mobile-mode .bet-input-wrap,body.mobile-mode .bj-act,body.mobile-mode .back-btn,body.mobile-mode .bets-tab,body.mobile-mode .ghost-btn,body.mobile-mode .share-btn,body.mobile-mode .share-url,body.mobile-mode .chat-form input{min-height:46px}
+      body.mobile-mode .action-btn{min-height:54px;font-size:17px;padding:12px}
+      body.mobile-mode .bet-row{flex-wrap:wrap}
+      body.mobile-mode .bet-input-wrap{flex:1 1 100%;padding:0 12px}
+      body.mobile-mode .bet-input-wrap input{font-size:16px !important}
+      body.mobile-mode .quick-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;flex:1 1 100%}
+      body.mobile-mode .qbtn{padding:12px 8px;font-size:14px;width:100%}
+      body.mobile-mode .seg button{padding:10px 6px}
+      body.mobile-mode .bj-actions{gap:8px}
+      body.mobile-mode .bj-act{padding:12px 8px}
+      body.mobile-mode .case-card{padding:14px 12px}
+      body.mobile-mode .nav-tab{min-height:48px}
+      body.mobile-mode .toast-zone{bottom:calc(64px + env(safe-area-inset-bottom) + 16px)}
+      /* --- Chat as a slide-up drawer, never squeezed into the layout --- */
       body.mobile-mode .chat{display:none}
-      body.mobile-mode .chat.mobile-open{display:flex;position:fixed;inset:0;top:0;width:100%;height:100dvh;z-index:120;border-left:none;box-shadow:none;animation:chatUp .22s ease}
+      body.mobile-mode .chat.mobile-open{display:flex;position:fixed;inset:0;top:0;width:100%;max-width:100vw;height:100dvh;z-index:120;border-left:none;box-shadow:none;animation:chatUp .22s ease}
       @keyframes chatUp{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
-      body.mobile-mode .chat.mobile-open #chatDrawerClose{display:flex !important}
-      .mobile-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:110;background:rgba(22,19,41,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px}
+      body.mobile-mode .chat.mobile-open #chatDrawerClose{display:flex !important;width:44px !important;height:44px !important;min-height:44px !important;flex:0 0 auto}
+      body.mobile-mode .chat-form input{font-size:16px !important}
+      body.mobile-mode .chat-send{min-height:46px;width:48px}
+      /* --- Modals become full-width bottom sheets with a 44px close button --- */
+      body.mobile-mode .modal-back{align-items:flex-end;justify-content:center;padding:0}
+      body.mobile-mode .modal{width:95vw;max-width:95vw;max-height:85vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));margin:0 auto}
+      body.mobile-mode .modal .icon-btn,body.mobile-mode .auth-modal .icon-btn{width:44px;height:44px;min-height:44px;min-width:44px;flex:0 0 auto}
+      body.mobile-mode .auth-modal{width:95vw}
+      /* --- Fixed bottom app tab bar: 64px + safe area, #161329 --- */
+      .mobile-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;height:calc(64px + env(safe-area-inset-bottom));z-index:110;background:#161329;border-top:1px solid var(--line);padding:4px 6px env(safe-area-inset-bottom);gap:2px;box-shadow:0 -8px 28px rgba(0,0,0,.45)}
       body.mobile-mode .mobile-nav{display:flex}
-      .mnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border-radius:11px;color:var(--muted);font-weight:800;font-size:10.5px;min-height:52px}
+      .mnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;border-radius:11px;color:var(--muted);font-weight:800;font-size:10.5px;min-height:48px;height:100%}
       .mnav-btn.active{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(109,93,246,.35)}
-      @media (max-width:480px){
+      /* --- Games bottom-sheet drawer (2-column game picker) --- */
+      .games-sheet-back{position:fixed;inset:0;background:rgba(6,4,16,.74);backdrop-filter:blur(4px);z-index:115;align-items:flex-end;justify-content:center}
+      .games-sheet-back.open{display:flex}
+      .games-sheet{background:#161329;border:1px solid var(--line);border-bottom:none;border-radius:18px 18px 0 0;width:100%;max-width:430px;max-height:85vh;overflow-y:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));animation:chatUp .22s ease}
+      .games-sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+      .games-sheet-head h2{font-family:var(--font-disp);margin:0;font-size:18px;letter-spacing:.03em}
+      .games-sheet-head .icon-btn{margin-left:auto;width:44px;height:44px;min-height:44px;min-width:44px}
+      .games-sheet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+      .gsheet-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--input);border:1px solid var(--input-edge);border-radius:14px;padding:14px 12px;min-height:86px;color:var(--text)}
+      .gsheet-card .gt{font-family:var(--font-disp);font-weight:700;font-size:16px}
+      .gsheet-card .gd{color:var(--muted);font-size:11.5px;line-height:1.35}
+      .gsheet-card .gp{color:var(--green);font-weight:800;font-size:11.5px;letter-spacing:.05em;margin-top:2px}
+      .gsheet-card:active{border-color:var(--violet)}
+      @media (max-width:900px){
         body.mobile-mode .shell,body.mobile-mode .header-in{max-width:100%}
         .mobile-nav{max-width:100%}
+        .games-sheet{max-width:100%}
+        input,select,textarea{font-size:16px}
+      }
+      @media (min-width:901px){
+        .games-sheet{border-left:1px solid var(--line);border-right:1px solid var(--line)}
       }
     </style>
   </head>
@@ -1060,8 +1183,34 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
           </button>
         </div>
+        <h3 style="margin-top:14px">Edit Profile</h3>
+        <div class="edit-profile">
+          <div>
+            <label class="ep-label" for="customUsernameInput">Username</label>
+            <div class="username-wrap">
+              <input id="customUsernameInput" type="text" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter username" aria-label="Custom username" aria-describedby="usernameMsg usernameCount" />
+            </div>
+            <div class="username-meta">
+              <span class="username-msg" id="usernameMsg" role="status" aria-live="polite">3–16 characters — letters, numbers and underscores only.</span>
+              <span class="username-count num" id="usernameCount">0 / 16</span>
+            </div>
+          </div>
+          <div>
+            <span class="ep-label" id="avatarPickerLabel">Profile Avatar</span>
+            <div class="avatar-picker-grid" id="avatarPickerGrid" role="group" aria-labelledby="avatarPickerLabel"></div>
+            <div class="avatar-upload-row">
+              <button type="button" class="upload-btn" id="uploadAvatarBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Upload Custom Image
+              </button>
+              <input type="file" id="avatarFileInput" accept="image/*" hidden />
+              <span class="custom-prev" id="customAvatarPreview"><span class="cp-circle"><img id="customAvatarPreviewImg" alt="Your uploaded avatar preview" /></span> Custom Image</span>
+            </div>
+          </div>
+          <button type="button" class="action-btn save-profile-btn" id="saveProfileBtn">Save Profile</button>
+        </div>
         <h3>Avatar Color / Icon</h3>
-        <div class="seed-label" style="margin-top:0">Color</div>
+        <div class="seed-label" style="margin-top:0">Color — styles your letter badge</div>
         <div class="swatches" id="avatarSwatches" role="group" aria-label="Avatar color"></div>
         <div class="seed-label">Icon</div>
         <div class="icon-opts" id="avatarIcons" role="group" aria-label="Avatar icon"></div>
@@ -1094,7 +1243,7 @@
         <div class="switch-row" style="margin-bottom:0">
           <div>
             <div class="sw-t" id="ghostLabel">Public Profile</div>
-            <div class="sw-d">Incognito Mode hides Sooks2013 from the Live Bets feed and Leaderboard.</div>
+            <div class="sw-d" id="ghostDesc">Incognito Mode hides you from the Live Bets feed and Leaderboard.</div>
           </div>
           <button class="switch" id="ghostToggle" role="switch" aria-checked="false" aria-label="Toggle incognito mode"></button>
         </div>
@@ -1140,6 +1289,17 @@
           <button class="action-btn" id="promoRedeem" style="width:auto;min-height:44px;padding:0 24px;font-size:15px;flex:0 0 auto">Redeem</button>
         </div>
         <div class="promo-banner" id="promoBanner" role="status" aria-live="polite"></div>
+        <h3>Share with Friends</h3>
+        <div class="share-card">
+          <p>Send APEX.BET to a friend — the link opens a preview card in Discord, iMessage and social apps.</p>
+          <div class="share-row">
+            <input class="share-url" id="shareUrl" type="text" readonly value="https://sooks2030.github.io/Apexbet/" aria-label="APEX.BET link" />
+            <button class="share-btn" id="shareCopyBtn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span id="shareCopyLabel">Share / Copy Link</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1179,19 +1339,38 @@
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
         <span>Games</span>
       </button>
-      <button class="mnav-btn" data-mnav="rewards">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-        <span>Rewards</span>
-      </button>
       <button class="mnav-btn" data-mnav="chat">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span>Chat</span>
+      </button>
+      <button class="mnav-btn" data-mnav="rewards">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        <span>Rewards</span>
       </button>
       <button class="mnav-btn" data-mnav="profile">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span>Profile</span>
       </button>
     </nav>
+
+    <!-- ================= GAMES BOTTOM SHEET (Mobile) ================= -->
+    <div class="games-sheet-back" id="gamesSheetBack">
+      <div class="games-sheet" role="dialog" aria-modal="true" aria-labelledby="gamesSheetTitle">
+        <div class="games-sheet-head">
+          <h2 id="gamesSheetTitle">Apex Originals</h2>
+          <button class="icon-btn" id="gamesSheetClose" aria-label="Close games">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <div class="games-sheet-grid">
+          <button class="gsheet-card" data-sheet-game="crash"><span class="gt">Crash</span><span class="gd">Ride the curve, bail before it busts.</span><span class="gp">PLAY →</span></button>
+          <button class="gsheet-card" data-sheet-game="mines"><span class="gt">Mines</span><span class="gd">Flip tiles for gems — dodge the bombs.</span><span class="gp">PLAY →</span></button>
+          <button class="gsheet-card" data-sheet-game="plinko"><span class="gt">Plinko</span><span class="gd">Drop the ball — edges pay up to 130×.</span><span class="gp">PLAY →</span></button>
+          <button class="gsheet-card" data-sheet-game="cases"><span class="gt">Case Unbox</span><span class="gd">Spin the reel for Gold Legendary loot.</span><span class="gp">PLAY →</span></button>
+          <button class="gsheet-card" data-sheet-game="blackjack"><span class="gt">Blackjack</span><span class="gd">Beat the dealer — naturals pay 3 to 2.</span><span class="gp">PLAY →</span></button>
+        </div>
+      </div>
+    </div>
 
     <div class="toast-zone" id="toastZone"></div>
     <script>
@@ -1208,6 +1387,7 @@
       biggestMult: 0, gameWagered: {}, gameCounts: {}, animations: true,
       nonce: 0, profitSeries: [0], muted: false, rakeback: 0, ghost: false,
       faucetReadyAt: Date.now() + 5*60*1000,
+      customUsername: '', customAvatar: { type:'google' },
     };
     let liveFeedReady = false;
 
@@ -1236,7 +1416,11 @@
     let isDemoAuth = false;
     const DEMO_UID = 'demo_google_user';
     function userStorageKey(uid){ return 'apex_user_' + uid; }
-    function myDisplayName(){ return (currentUser && currentUser.displayName) ? currentUser.displayName : 'Sooks2013'; }
+    function myDisplayName(){
+      if (S.customUsername) return S.customUsername;
+      return (currentUser && currentUser.displayName) ? currentUser.displayName : 'Player';
+    }
+    function defaultUsername(){ return (currentUser && currentUser.displayName) ? currentUser.displayName : 'Player'; }
     function openAuthModal(){ const b = $('authBack'); if (b) b.classList.add('open'); }
     function closeAuthModal(){ const b = $('authBack'); if (b) b.classList.remove('open'); }
     function requireAuth(){
@@ -1261,6 +1445,8 @@
           betHistory: (typeof betHistory !== 'undefined' && Array.isArray(betHistory)) ? betHistory : [],
           redeemedCodes: redeemed,
           avatar: (typeof avatarState !== 'undefined') ? avatarState : undefined,
+          customUsername: S.customUsername || '',
+          customAvatar: S.customAvatar || { type:'google' },
         };
         localStorage.setItem(userStorageKey(currentUser.uid), JSON.stringify(data));
       } catch(e){}
@@ -1268,6 +1454,7 @@
     function loadUserData(user){
       S.balance = 0; S.totalWagered = 0; S.vipWagered = 0; S.net = 0; S.bets = 0; S.wins = 0;
       S.biggestWin = 0; S.biggestMult = 0; S.gameWagered = {}; S.gameCounts = {}; S.rakeback = 0; S.profitSeries = [0];
+      S.customUsername = ''; S.customAvatar = { type:'google' };
       try { if (typeof betHistory !== 'undefined') betHistory = []; } catch(e){}
       try {
         const raw = localStorage.getItem(userStorageKey(user.uid));
@@ -1288,6 +1475,9 @@
             if (Array.isArray(d.betHistory)) { try { betHistory = d.betHistory.slice(0, 30); localStorage.setItem('apex_bet_history_v1', JSON.stringify(betHistory)); } catch(e){} }
             if (Array.isArray(d.redeemedCodes)) { try { localStorage.setItem('apex_redeemed_codes', JSON.stringify(d.redeemedCodes)); } catch(e){} }
             if (d.avatar && typeof avatarState !== 'undefined'){ avatarState = d.avatar; try { localStorage.setItem('apex_avatar_v1', JSON.stringify(avatarState)); } catch(e){} }
+            S.customUsername = (typeof d.customUsername === 'string') ? d.customUsername : '';
+            S.customAvatar = (d.customAvatar && typeof d.customAvatar === 'object') ? d.customAvatar : { type:'google' };
+            try { localStorage.setItem('apex_custom_profile_v1', JSON.stringify({ customUsername: S.customUsername, customAvatar: S.customAvatar })); } catch(e){}
             try { localStorage.setItem('apex_ghost_mode', S.ghost ? '1' : '0'); } catch(e){}
           }
         } else {
@@ -1301,33 +1491,43 @@
       if (S.net !== 0) S.profitSeries = [0, S.net];
     }
     function updateAuthAvatars(){
-      const ha = $('headerAvatar'), big = $('profAvatarBig');
-      if (currentUser && currentUser.photoURL){
-        const img = '<img src="' + currentUser.photoURL + '" alt="" referrerpolicy="no-referrer" />';
-        if (ha) ha.innerHTML = img;
-        if (big) big.innerHTML = img;
-      } else if (typeof applyAvatar === 'function'){
-        try { applyAvatar(); } catch(e){}
-        if (currentUser && currentUser.displayName){
-          const initial = currentUser.displayName.trim().charAt(0).toUpperCase() || 'S';
-          if (ha && !ha.querySelector('img') && typeof avatarState !== 'undefined' && avatarState.icon === 'S') ha.textContent = initial;
-          if (big && !big.querySelector('img') && typeof avatarState !== 'undefined' && avatarState.icon === 'S') big.textContent = initial;
-        }
-      }
+      if (typeof applyAvatar === 'function'){ try { applyAvatar(); } catch(e){} }
     }
     function applyAuthUI(){
       const authBtns = $('authButtons'), wrap = $('profileWrap');
       if (currentUser){
         if (authBtns) authBtns.style.display = 'none';
         if (wrap) wrap.style.display = '';
-        const hn = $('headerUserName'); if (hn) hn.textContent = currentUser.displayName || 'Player';
-        const pt = $('profileTitle'); if (pt) pt.textContent = currentUser.displayName || 'Player';
+        const hn = $('headerUserName'); if (hn) hn.textContent = myDisplayName();
+        const pt = $('profileTitle'); if (pt) pt.textContent = myDisplayName();
         const pe = $('profEmail'); if (pe) pe.textContent = currentUser.email || '';
       } else {
         if (authBtns) authBtns.style.display = 'flex';
         if (wrap) wrap.style.display = 'none';
       }
       updateAuthAvatars();
+    }
+    /* Push the saved custom username + avatar into every live surface:
+       header pill, profile modal header, Live Bets (you) rows and the
+       Leaderboard (you) row. Chat picks the values up on the next
+       message the user sends (see addChatMsg). */
+    function syncCustomProfile(){
+      const name = myDisplayName();
+      const hn = $('headerUserName'); if (hn) hn.textContent = name;
+      const pt = $('profileTitle'); if (pt) pt.textContent = name;
+      const gd = $('ghostDesc'); if (gd) gd.textContent = 'Incognito Mode hides ' + name + ' from the Live Bets feed and Leaderboard.';
+      if (typeof applyAvatar === 'function'){ try { applyAvatar(); } catch(e){} }
+      try {
+        if (typeof liveBets !== 'undefined' && Array.isArray(liveBets)){
+          liveBets.forEach(b => { if (b.you) b.user = name; });
+          renderBets(false);
+        }
+      } catch(e){}
+      try { renderLeaderboard(); } catch(e){}
+    }
+    function persistCustomProfile(){
+      try { localStorage.setItem('apex_custom_profile_v1', JSON.stringify({ customUsername: S.customUsername, customAvatar: S.customAvatar })); } catch(e){}
+      saveUserData();
     }
     function setCurrentUser(user){
       currentUser = user;
@@ -1342,6 +1542,7 @@
       } else {
         S.balance = 0; S.totalWagered = 0; S.vipWagered = 0; S.net = 0; S.bets = 0; S.wins = 0;
         S.biggestWin = 0; S.biggestMult = 0; S.gameWagered = {}; S.gameCounts = {}; S.rakeback = 0; S.profitSeries = [0];
+        S.customUsername = ''; S.customAvatar = { type:'google' };
         try { betHistory = []; } catch(e){}
         applyAuthUI();
         refreshWallet();
@@ -1526,20 +1727,79 @@
       }
     } catch(e){}
     function avatarColorObj(){ return AVATAR_COLORS.find(c => c.id === avatarState.color) || AVATAR_COLORS[0]; }
-    function currentAvatarSolid(){ return avatarColorObj().solid; }
-    function currentAvatarIcon(){ return avatarState.icon; }
-    function applyAvatar(){
-      const c = avatarColorObj();
-      const ha = $('headerAvatar');
-      const big = $('profAvatarBig');
-      if (currentUser && currentUser.photoURL){
-        const img = '<img src="' + currentUser.photoURL + '" alt="" referrerpolicy="no-referrer" />';
-        if (ha){ ha.style.background = c.css; ha.innerHTML = img; }
-        if (big){ big.style.background = c.css; big.innerHTML = img; }
-      } else {
-        if (ha){ ha.style.background = c.css; ha.textContent = avatarState.icon; }
-        if (big){ big.style.background = c.css; big.textContent = avatarState.icon; }
+    function currentAvatarSolid(){
+      const p = AVATAR_PRESETS.find(x => S.customAvatar && S.customAvatar.type === 'preset' && x.id === S.customAvatar.id);
+      return p ? p.solid : avatarColorObj().solid;
+    }
+    function currentAvatarIcon(){
+      const n = myDisplayName();
+      return n ? n.charAt(0).toUpperCase() : avatarState.icon;
+    }
+    /* ============ CUSTOM USERNAME & AVATAR (Edit Profile) ============
+       S.customUsername / S.customAvatar are the saved identity. They
+       persist inside apex_user_${uid} via saveUserData()/loadUserData()
+       (plus a device-level apex_custom_profile_v1 mirror so the picker
+       can pre-fill before sign-in completes). customAvatar shapes:
+         { type:'google' }                    — Google photo / initial badge
+         { type:'preset', id:'crown'|... }    — one of the 7 built-ins
+         { type:'custom', dataUrl:'data:…' }  — 128×128 JPEG upload */
+    const CUSTOM_PROFILE_KEY = 'apex_custom_profile_v1';
+    const AVATAR_PRESETS = [
+      { id:'crown', label:'Golden Crown', bg:'linear-gradient(145deg,#4A3200,#241B38)', solid:'#B97F00',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M4 17l-1.2-9L8 12l4-7.5L16 12l5.2-4L20 17z" fill="rgba(255,184,0,.28)"/></svg>' },
+      { id:'diamond', label:'Apex Diamond', bg:'linear-gradient(145deg,#0E3A5C,#3B1D78)', solid:'#00A8CC',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="rgba(155,81,224,.35)"/><path d="M2 9h20M12 21 8 9l2.5-6L14 9l-2 12"/></svg>' },
+      { id:'spade', label:'Royal Spade', bg:'linear-gradient(145deg,#17131F,#000000)', solid:'#3A3454',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.8 3.6 7 6.4 7 10a4.6 4.6 0 0 1-7.6 3.4c.2 1.6.9 3 2 4.1H10.6c1.1-1.1 1.8-2.5 2-4.1A4.6 4.6 0 0 1 5 13c0-3.6 4.2-6.4 7-10z" fill="rgba(255,184,0,.22)"/></svg>' },
+      { id:'wolf', label:'Cyber Wolf', bg:'linear-gradient(145deg,#2A1660,#12082E)', solid:'#6D5DF6',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l4 3h6l4-3-1 7-6 9-6-9z" fill="rgba(109,93,246,.3)"/><path d="M9 12h.01M15 12h.01" stroke="#FFB800" stroke-width="2.6"/><path d="M10.5 16h3l-1.5 1.8z" fill="#FFB800" stroke="none"/></svg>' },
+      { id:'rocket', label:'Rocket Multiplier', bg:'linear-gradient(145deg,#33155E,#0D0B1A)', solid:'#9B51E0',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#E4DCFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c3 2.3 4.5 5.8 4.5 9.8l-4.5 4.2-4.5-4.2c0-4 1.5-7.5 4.5-9.8z" fill="rgba(155,81,224,.3)"/><circle cx="12" cy="9" r="1.9" fill="#FFB800" stroke="none"/><path d="M7.5 13.5 5 18l3-.8M16.5 13.5 19 18l-3-.8M12 16.5c0 2-.7 3.4-1.8 4.7 1.5.4 2.1.4 3.6 0C12.7 19.9 12 18.5 12 16.5z" /></svg>' },
+      { id:'vault', label:'Golden Vault', bg:'linear-gradient(145deg,#3A2A05,#171106)', solid:'#8a5c00',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="rgba(255,184,0,.14)"/><circle cx="12" cy="12" r="4.6"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M12 9.8v2.2l1.6 1"/></svg>' },
+      { id:'flame', label:'VIP Flame', bg:'linear-gradient(145deg,#3B1042,#1B0B2E)', solid:'#D84F8E',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8c.6 3.8-1.2 5.6-2.8 7.4C7.7 11.9 6.8 13.4 6.8 15.2A5.2 5.2 0 0 0 12 20.4a5.2 5.2 0 0 0 5.2-5.2c0-1.4-.6-2.6-1.3-3.8-.4 1-.9 1.6-1.7 2.1.4-3.7-.4-7.9-2.2-10.7z" fill="rgba(155,81,224,.4)"/></svg>' },
+    ];
+    function normalizeCustomAvatar(a){
+      if (!a || typeof a !== 'object') return { type:'google' };
+      if (a.type === 'preset' && AVATAR_PRESETS.some(p => p.id === a.id)) return { type:'preset', id:a.id };
+      if (a.type === 'custom' && typeof a.dataUrl === 'string' && a.dataUrl.indexOf('data:image/') === 0) return { type:'custom', dataUrl:a.dataUrl };
+      return { type:'google' };
+    }
+    S.customAvatar = normalizeCustomAvatar(S.customAvatar);
+    try {
+      const cp = JSON.parse(lsGet(CUSTOM_PROFILE_KEY) || 'null');
+      if (cp){
+        if (typeof cp.customUsername === 'string') S.customUsername = cp.customUsername;
+        if (cp.customAvatar) S.customAvatar = normalizeCustomAvatar(cp.customAvatar);
       }
+    } catch(e){}
+    function cloneAvatar(a){ const n = normalizeCustomAvatar(a); return n.type === 'custom' ? { type:'custom', dataUrl:n.dataUrl } : n.type === 'preset' ? { type:'preset', id:n.id } : { type:'google' }; }
+    function avatarKey(a){ const n = normalizeCustomAvatar(a); return n.type === 'preset' ? 'preset:' + n.id : n.type; }
+    /* Render descriptor -> { bg, html } for any circular avatar slot. */
+    function avatarRender(av){
+      const n = normalizeCustomAvatar(av);
+      const c = avatarColorObj();
+      if (n.type === 'custom') return { bg:'var(--input)', html:'<img src="' + n.dataUrl + '" alt="" />' };
+      if (n.type === 'preset'){
+        const p = AVATAR_PRESETS.find(x => x.id === n.id);
+        return { bg:p.bg, html:p.svg };
+      }
+      /* Google: real photo when signed in, else a crisp initial badge */
+      if (currentUser && currentUser.photoURL) return { bg:c.css, html:'<img src="' + currentUser.photoURL + '" alt="" referrerpolicy="no-referrer" />' };
+      const initial = (myDisplayName().trim().charAt(0) || 'P').toUpperCase();
+      return { bg:c.css, html:'', text:initial };
+    }
+    function paintAvatarEl(el, av){
+      if (!el) return;
+      const r = avatarRender(av);
+      el.style.background = r.bg;
+      if (r.text !== undefined){ el.textContent = r.text; }
+      else { el.innerHTML = r.html; }
+    }
+    function applyAvatar(){
+      paintAvatarEl($('headerAvatar'), S.customAvatar);
+      paintAvatarEl($('profAvatarBig'), S.customAvatar);
       document.querySelectorAll('#avatarSwatches .swatch').forEach(s => s.classList.toggle('active', s.dataset.color === avatarState.color));
       document.querySelectorAll('#avatarIcons .icon-opt').forEach(s => s.classList.toggle('active', s.dataset.icon === avatarState.icon));
     }
@@ -1733,13 +1993,16 @@
     function updateFaucetBtn(){
       const rb = $('reloadBtn');
       const msLeft = S.faucetReadyAt - Date.now();
+      /* Mobile top bar is tight: the faucet button shortens to "+ Vault"
+         so the full balance amount always stays readable beside it. */
+      const shortLabel = document.body.classList.contains('mobile-mode');
       if (S.balance < 100){
         rb.disabled = false;
-        rb.textContent = '+ Vault / Free Reload';
+        rb.textContent = shortLabel ? '+ Vault' : '+ Vault / Free Reload';
         rb.title = 'Your balance is below 100 — claim +2,500 free Coins now';
       } else if (msLeft <= 0){
         rb.disabled = false;
-        rb.textContent = '+ Vault / Free Reload';
+        rb.textContent = shortLabel ? '+ Vault' : '+ Vault / Free Reload';
         rb.title = 'Faucet ready — claim +2,500 free Coins';
       } else {
         rb.disabled = true;
@@ -1863,6 +2126,7 @@
       if (e.key !== 'Escape') return;
       closeModal(); closeProfileModal(); closeSettingsModal(); closeProfileMenu(); closeAuthModal();
       if (typeof closeChatDrawer === 'function') closeChatDrawer();
+      if (typeof closeGamesSheet === 'function') closeGamesSheet();
     });
 
     /* ==================== PROFILE DROPDOWN ==================== */
@@ -1911,6 +2175,8 @@
     }
     function openProfileModal(){
       applyAvatar();
+      if (typeof initEditProfile === 'function') initEditProfile();
+      const gd = $('ghostDesc'); if (gd) gd.textContent = 'Incognito Mode hides ' + myDisplayName() + ' from the Live Bets feed and Leaderboard.';
       $('profJoined').textContent = joinedLabel();
       const { cur, next } = tierInfo();
       $('profTierName').textContent = cur.name + ' VIP';
@@ -1983,7 +2249,132 @@
       });
       applyAvatar();
     })();
-    /* Ghost / Private mode: hides Sooks2013 from Live Bets + Leaderboard */
+    /* ============ EDIT PROFILE — username + avatar selector ============
+       The picker edits a PENDING copy; nothing goes live until Save.
+       Save validates the username (3–16 chars, [a-zA-Z0-9_]), commits
+       username + avatar to S, persists them inside apex_user_${uid}
+       (via persistCustomProfile -> saveUserData) and syncs every
+       surface at once: header pill, this modal's header, Live Bets
+       (you) rows, the Leaderboard (you) row, and — via myDisplayName()
+       + avatarRender() — the next chat message the user sends. */
+    let pendingAvatar = { type:'google' };
+    const USERNAME_RE = /^[a-zA-Z0-9_]{3,16}$/;
+    function validateUsername(v){
+      if (!v) return 'Username is required — enter 3–16 characters.';
+      if (v.length < 3) return 'Too short — usernames need at least 3 characters.';
+      if (v.length > 16) return 'Too long — usernames can be at most 16 characters.';
+      if (!USERNAME_RE.test(v)) return 'Invalid — only letters, numbers and underscores (_) are allowed.';
+      return '';
+    }
+    function updateUsernameMeta(){
+      const inp = $('customUsernameInput');
+      const v = inp.value;
+      $('usernameCount').textContent = v.length + ' / 16';
+      const err = validateUsername(v.trim());
+      const msg = $('usernameMsg');
+      if (!v){ msg.textContent = '3–16 characters — letters, numbers and underscores only.'; msg.className = 'username-msg'; }
+      else if (err){ msg.textContent = err; msg.className = 'username-msg err'; }
+      else { msg.textContent = 'Looks good — this name is available to use.'; msg.className = 'username-msg ok'; }
+      return !validateUsername(v.trim());
+    }
+    function renderAvatarPicker(){
+      const grid = $('avatarPickerGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const options = [{ type:'google', label:'Google Photo' }].concat(AVATAR_PRESETS.map(p => ({ type:'preset', id:p.id, label:p.label })));
+      options.forEach(opt => {
+        const av = opt.type === 'google' ? { type:'google' } : { type:'preset', id:opt.id };
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'avatar-opt' + (avatarKey(pendingAvatar) === avatarKey(av) ? ' active' : '');
+        b.setAttribute('aria-label', 'Avatar: ' + opt.label);
+        b.setAttribute('aria-pressed', String(avatarKey(pendingAvatar) === avatarKey(av)));
+        const r = avatarRender(av);
+        const circle = document.createElement('span');
+        circle.className = 'ao-circle';
+        circle.style.background = r.bg;
+        if (r.text !== undefined) circle.textContent = r.text; else circle.innerHTML = r.html;
+        const name = document.createElement('span');
+        name.className = 'ao-name';
+        name.textContent = opt.label;
+        b.appendChild(circle); b.appendChild(name);
+        b.addEventListener('click', () => { pendingAvatar = cloneAvatar(av); renderAvatarPicker(); Sound.click(); });
+        grid.appendChild(b);
+      });
+      /* Uploaded custom image preview / active state */
+      const prev = $('customAvatarPreview');
+      const customAv = pendingAvatar.type === 'custom' ? pendingAvatar : (S.customAvatar && S.customAvatar.type === 'custom' ? S.customAvatar : null);
+      if (customAv){
+        prev.classList.add('show');
+        prev.classList.toggle('active', pendingAvatar.type === 'custom');
+        $('customAvatarPreviewImg').src = customAv.dataUrl;
+        prev.onclick = () => { pendingAvatar = cloneAvatar(customAv); renderAvatarPicker(); Sound.click(); };
+      } else {
+        prev.classList.remove('show','active');
+        prev.onclick = null;
+      }
+    }
+    function initEditProfile(){
+      const inp = $('customUsernameInput');
+      inp.value = S.customUsername || defaultUsername();
+      pendingAvatar = cloneAvatar(S.customAvatar);
+      updateUsernameMeta();
+      renderAvatarPicker();
+    }
+    $('customUsernameInput').addEventListener('input', updateUsernameMeta);
+    $('uploadAvatarBtn').addEventListener('click', () => { $('avatarFileInput').click(); });
+    $('avatarFileInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      if (file.type.indexOf('image/') !== 0){ toast('Please choose an image file.', 'red'); return; }
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          /* Centre-crop to a square, resize onto a 128×128 offscreen
+             canvas and store as a lightweight JPEG data URL so the
+             saved avatar stays tiny in localStorage. */
+          const canvas = document.createElement('canvas');
+          canvas.width = 128; canvas.height = 128;
+          const ctx = canvas.getContext('2d');
+          const side = Math.min(img.naturalWidth, img.naturalHeight);
+          const sx = (img.naturalWidth - side) / 2, sy = (img.naturalHeight - side) / 2;
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, 128, 128);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          pendingAvatar = { type:'custom', dataUrl };
+          renderAvatarPicker();
+          toast('Custom image ready — hit Save Profile to use it.', 'green');
+          Sound.pop();
+        } catch(err){ toast('That image could not be processed.', 'red'); }
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); toast('That image could not be loaded.', 'red'); };
+      img.src = url;
+    });
+    $('saveProfileBtn').addEventListener('click', () => {
+      const v = $('customUsernameInput').value.trim();
+      const err = validateUsername(v);
+      const msg = $('usernameMsg');
+      if (err){
+        msg.textContent = err;
+        msg.className = 'username-msg err';
+        $('usernameCount').textContent = $('customUsernameInput').value.length + ' / 16';
+        $('customUsernameInput').focus();
+        Sound.thud();
+        return;
+      }
+      S.customUsername = v;
+      S.customAvatar = cloneAvatar(pendingAvatar);
+      persistCustomProfile();
+      syncCustomProfile();
+      msg.textContent = 'Saved — your new identity is live everywhere.';
+      msg.className = 'username-msg ok';
+      Sound.coinCascade(false);
+      toast('Profile updated!', 'green');
+    });
+
+    /* Ghost / Private mode: hides you from Live Bets + Leaderboard */
     $('ghostToggle').addEventListener('click', () => {
       S.ghost = !S.ghost;
       lsSet(GHOST_KEY, S.ghost ? '1' : '0');
@@ -2018,33 +2409,59 @@
       Sound.click();
     });
 
-    /* ==================== MOBILE MODE ==================== */
+    /* ==================== MOBILE MODE ====================
+       Two ways in, either one turns the phone layout on:
+       1. AUTO — any viewport <= 900px wide (a real phone, or a narrow
+          window) always gets the mobile layout, no Settings hunt needed.
+       2. MANUAL — the Settings "Mobile Mode" toggle (persisted in
+          localStorage as apex_mobile_mode) forces it on at any width,
+          e.g. previewing the 430px phone frame on a desktop.
+       Turning the toggle off on a <=900px screen keeps the auto layout
+       (the width rule wins) until the screen gets wider. */
     const MOBILE_KEY = 'apex_mobile_mode';
+    const MOBILE_BREAKPOINT = 900;
     let mobileMode = false;
-    function applyMobileMode(on, silent){
-      mobileMode = !!on;
+    let mobileManual = false;
+    function isNarrowScreen(){ return window.innerWidth <= MOBILE_BREAKPOINT; }
+    function effectiveMobile(){ return mobileManual || isNarrowScreen(); }
+    function applyMobileMode(silent){
+      const on = effectiveMobile();
+      const changed = on !== mobileMode;
+      mobileMode = on;
       document.body.classList.toggle('mobile-mode', mobileMode);
+      if (typeof updateFaucetBtn === 'function'){ try { updateFaucetBtn(); } catch(e){} }
       const t = $('mobileModeToggle');
       if (t) t.setAttribute('aria-checked', String(mobileMode));
-      if (!mobileMode){ $('chatPanel').classList.remove('mobile-open'); $('chatDrawerClose').style.display = 'none'; }
-      if (!silent) toast(mobileMode ? 'Mobile Mode on — phone layout active.' : 'Mobile Mode off — desktop layout restored.', mobileMode ? 'green' : undefined);
-      if (mobileMode) requestAnimationFrame(() => { drawPlinko(); drawCrashIdle(); });
+      if (!mobileMode){
+        $('chatPanel').classList.remove('mobile-open');
+        $('chatDrawerClose').style.display = 'none';
+        if (typeof closeGamesSheet === 'function') closeGamesSheet();
+      }
+      if (!silent && changed) toast(mobileMode ? 'Mobile Mode on — phone layout active.' : 'Mobile Mode off — desktop layout restored.', mobileMode ? 'green' : undefined);
+      if (mobileMode && changed) requestAnimationFrame(() => { drawPlinko(); drawCrashIdle(); });
     }
     (function initMobileMode(){
-      const stored = lsGet(MOBILE_KEY);
-      if (stored === null){
-        /* First load ever: auto-enable on phone-sized screens and save it,
-           so the choice sticks until the user toggles it themselves. */
-        const auto = window.innerWidth <= 768;
-        lsSet(MOBILE_KEY, auto ? '1' : '0');
-        applyMobileMode(auto, true);
-      } else {
-        applyMobileMode(stored === '1', true);
-      }
+      mobileManual = lsGet(MOBILE_KEY) === '1';
+      applyMobileMode(true);
     })();
+    /* Re-check the width rule on resize / rotation so rotating a phone
+       or resizing the window flips the layout live. */
+    let _mobileResizeT = null;
+    window.addEventListener('resize', () => {
+      if (_mobileResizeT) clearTimeout(_mobileResizeT);
+      _mobileResizeT = setTimeout(() => { applyMobileMode(true); }, 120);
+    });
     $('mobileModeToggle').addEventListener('click', () => {
-      lsSet(MOBILE_KEY, mobileMode ? '0' : '1');
-      applyMobileMode(!mobileMode);
+      mobileManual = !mobileManual;
+      lsSet(MOBILE_KEY, mobileManual ? '1' : '0');
+      const wasOn = mobileMode;
+      applyMobileMode(true);
+      if (isNarrowScreen() && !mobileManual){
+        toast('Mobile layout stays on at this screen width — it switches off automatically on wider screens.', 'gold');
+      } else {
+        toast(mobileMode ? 'Mobile Mode on — phone layout active.' : 'Mobile Mode off — desktop layout restored.', mobileMode ? 'green' : undefined);
+      }
+      if (mobileMode !== wasOn && mobileMode) requestAnimationFrame(() => { drawPlinko(); drawCrashIdle(); });
       Sound.click();
     });
     /* Bottom tab bar (Mobile Mode) */
@@ -2067,18 +2484,38 @@
       if (document.body.classList.contains('mobile-mode')) setMobileTab('lobby');
     }
     $('chatDrawerClose').addEventListener('click', () => { Sound.click(); closeChatDrawer(); });
+    /* Games bottom-sheet drawer: a clean 2-column picker for all 5 games */
+    function openGamesSheet(){
+      const b = $('gamesSheetBack');
+      if (b) b.classList.add('open');
+      setMobileTab('games');
+    }
+    function closeGamesSheet(){
+      const b = $('gamesSheetBack');
+      if (b) b.classList.remove('open');
+    }
+    $('gamesSheetClose').addEventListener('click', () => { Sound.click(); closeGamesSheet(); });
+    $('gamesSheetBack').addEventListener('click', e => { if (e.target === $('gamesSheetBack')) closeGamesSheet(); });
+    document.querySelectorAll('[data-sheet-game]').forEach(b => {
+      b.addEventListener('click', () => {
+        Sound.click();
+        closeGamesSheet();
+        closeChatDrawer();
+        showView(b.dataset.sheetGame);
+      });
+    });
     document.querySelectorAll('.mnav-btn').forEach(b => {
       b.addEventListener('click', () => {
         Sound.click();
         const tab = b.dataset.mnav;
-        if (tab === 'chat'){ setMobileTab('chat'); openChatDrawer(); return; }
+        if (tab === 'games'){ closeChatDrawer(); openGamesSheet(); return; }
+        if (tab === 'chat'){ closeGamesSheet(); setMobileTab('chat'); openChatDrawer(); return; }
+        closeGamesSheet();
         closeChatDrawer();
         if (tab === 'profile'){ setMobileTab('profile'); if (!currentUser){ openAuthModal(); } else { openProfileModal(); } return; }
         setMobileTab(tab);
         showView('lobby');
-        if (tab === 'games'){
-          setTimeout(() => { const el = $('originals'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60);
-        } else if (tab === 'rewards'){
+        if (tab === 'rewards'){
           setTimeout(() => { const el = $('rewards'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60);
         }
       });
@@ -2119,6 +2556,54 @@
     $('promoRedeem').addEventListener('click', redeemPromo);
     $('promoInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); redeemPromo(); } });
 
+    /* ==================== SHARE / COPY LINK ==================== */
+    const SHARE_URL = 'https://sooks2030.github.io/Apexbet/';
+    let shareCopyTimer = null;
+    function shareCopyDone(){
+      const btn = $('shareCopyBtn');
+      const label = $('shareCopyLabel');
+      if (label) label.textContent = 'Copied! ✓';
+      if (btn) btn.classList.add('copied');
+      toast('Link copied! Paste it in Discord or messages to share APEX.BET.', 'green');
+      if (typeof Sound !== 'undefined' && Sound.click) Sound.click();
+      if (shareCopyTimer) clearTimeout(shareCopyTimer);
+      shareCopyTimer = setTimeout(() => {
+        if (label) label.textContent = 'Share / Copy Link';
+        if (btn) btn.classList.remove('copied');
+        shareCopyTimer = null;
+      }, 2000);
+    }
+    function shareCopyFallback(){
+      const ta = document.createElement('textarea');
+      ta.value = SHARE_URL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+      ta.remove();
+      if (ok) shareCopyDone();
+      else {
+        const input = $('shareUrl');
+        if (input){ input.focus(); input.select(); }
+        toast('Copy this link: ' + SHARE_URL, 'gold');
+      }
+    }
+    $('shareCopyBtn').addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(SHARE_URL).then(shareCopyDone).catch(shareCopyFallback);
+      } else {
+        shareCopyFallback();
+      }
+    });
+    $('shareUrl').addEventListener('click', function(){ this.select(); });
+
     /* ==================== LEADERBOARD ==================== */
     const LB = [
       { name:'GoldRush_G', tier:'Apex Royalty', wag:4820500 },
@@ -2138,8 +2623,9 @@
         }
         const wag = p.you ? S.totalWagered : p.wag;
         const tier = p.you ? tierInfo().cur.name : p.tier;
+        const displayName = p.you ? myDisplayName() : p.name;
         return '<div class="lb-row"><span class="lb-rank' + (i<3 ? ' top' : '') + '">' + (i+1) + '</span>' +
-          '<span><span class="lb-name">' + p.name + (p.you ? ' (you)' : '') + '</span><br /><span class="lb-tier">' + tier + '</span></span>' +
+          '<span><span class="lb-name">' + displayName + (p.you ? ' (you)' : '') + '</span><br /><span class="lb-tier">' + tier + '</span></span>' +
           '<span class="lb-wag"><b class="num">' + fmt(wag) + '</b> wagered</span></div>';
       }).join('');
     }
@@ -2226,9 +2712,19 @@
     function addChatMsg(name, html, me){
       const wrap = document.createElement('div');
       wrap.className = 'msg' + (me ? ' me' : '');
-      const color = me ? currentAvatarSolid() : AV_COLORS[Math.abs(name.split('').reduce((a,c) => a + c.charCodeAt(0), 0)) % AV_COLORS.length];
-      wrap.innerHTML = '<div class="av" style="background:' + color + '">' + (me ? currentAvatarIcon() : name.charAt(0).toUpperCase()) + '</div>' +
-        '<div><div class="who">' + name + '<span class="tm">' + timeNow() + '</span></div><div class="tx">' + html + '</div></div>';
+      let avHTML;
+      if (me){
+        /* Own messages carry the saved custom avatar + username. */
+        name = myDisplayName();
+        const r = avatarRender(S.customAvatar);
+        avHTML = '<div class="av" style="background:' + r.bg + '">' + (r.text !== undefined ? r.text : r.html) + '</div>';
+      } else {
+        const color = AV_COLORS[Math.abs(name.split('').reduce((a,c) => a + c.charCodeAt(0), 0)) % AV_COLORS.length];
+        avHTML = '<div class="av" style="background:' + color + '">' + name.charAt(0).toUpperCase() + '</div>';
+      }
+      const safeName = String(name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      wrap.innerHTML = avHTML +
+        '<div><div class="who">' + safeName + '<span class="tm">' + timeNow() + '</span></div><div class="tx">' + html + '</div></div>';
       chatBox.appendChild(wrap);
       while (chatBox.children.length > 60) chatBox.firstChild.remove();
       scrollChat();
