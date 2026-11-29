@@ -364,7 +364,10 @@
       .bj-chip:hover:not(:disabled){transform:translateY(-4px)}
       .bj-chip:active:not(:disabled){transform:translateY(-1px) scale(.96)}
       .bj-chip.sel{border:3px solid #FBBF24;box-shadow:0 0 14px rgba(251,191,36,.85),0 5px 12px rgba(0,0,0,.55);transform:translateY(-4px)}
+      .bj-chip:not(:disabled){opacity:1;filter:none}
       .bj-chip:disabled{opacity:.3;filter:grayscale(.65);cursor:not-allowed}
+      .bj-spot.clickable{cursor:pointer}
+      .bj-spot.clickable:hover{box-shadow:0 0 34px rgba(251,191,36,.7),inset 0 0 30px rgba(251,191,36,.24)}
       .bj-ctl{background:none;border:none;padding:0;cursor:pointer;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;-webkit-tap-highlight-color:transparent}
       .bj-ctl .ctl-ic{width:48px;height:48px;border-radius:50%;background:rgba(30,27,46,.75);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(3px);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.45);transition:transform .13s ease,border-color .15s ease}
       .bj-ctl .ctl-lb{font-size:8.5px;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.66)}
@@ -1210,7 +1213,7 @@
           <div class="game-layout">
             <div class="panel">
               <div class="fld" id="bjBetFld">
-                <label>Staged Bet — tap chips on the table to build it</label>
+                <label>Staged Bet — tap a chip or the betting circle to build it</label>
                 <div class="bj-stage-amt num" id="bjStageAmt">0 Coins</div>
                 <div class="bj-util-row">
                   <button class="qbtn" id="bjUndoBtn" type="button">↩ Undo</button>
@@ -2523,6 +2526,9 @@
       $('rakeBadge').textContent = S.rakeback >= 1 ? fmt(S.rakeback) : '0';
       $('rakeClaim').disabled = S.rakeback < 0.01;
       updateFaucetBtn();
+      /* Keep Blackjack chip affordability / DEAL state in sync whenever
+         the wallet changes (faucet, rain, admin, payouts). */
+      try { if (typeof bjSyncChips === 'function') bjSyncChips(); } catch(e){}
     }
     /* ============ BET VALIDATION (all games) — SINGLE SOURCE OF TRUTH ============
        Every Bet click (Crash, Mines, Plinko, Case Unbox) funnels through
@@ -4537,9 +4543,10 @@
         '" style="bottom:' + (i * 6) + 'px;--chip:' + bjChipColor(v) + '"></div>').join('');
     }
     function bjSpotHTML(tag, values, total, fresh){
+      const clickable = bj.phase === 'idle' ? ' clickable' : '';
       return '<div class="bj-spot-wrap' + (fresh ? ' slide-in' : '') + '">' +
         (tag ? '<div class="spot-tag">' + tag + '</div>' : '<div class="spot-tag">&nbsp;</div>') +
-        '<div class="bj-spot">' + (values.length ? '' : '<span class="bj-spot-txt">PLACE YOUR BET</span>') +
+        '<div class="bj-spot' + clickable + '" role="button" title="Tap to add another ' + fmt(bj.selected) + ' Coin chip">' + (values.length ? '' : '<span class="bj-spot-txt">PLACE YOUR BET</span>') +
         '<div class="bj-stack">' + bjStackHTML(values) + '</div></div>' +
         (total > 0 ? '<div class="bj-spot-total num">' + fmtCoins(total) + '</div>' : '') +
         '</div>';
@@ -4670,21 +4677,44 @@
     function bjSyncChips(){
       const betting = bj.phase === 'idle' && !bj.busy;
       const staged = bjStagedTotal();
+      const remaining = S.balance - staged;
       document.querySelectorAll('.bj-chip').forEach(btn => {
         const v = parseInt(btn.dataset.val, 10);
         btn.classList.toggle('sel', bj.selected === v);
-        btn.disabled = !betting || (staged + v > S.balance);
+        /* Affordable chips (value <= balance - stagedBet) are NEVER
+           disabled or dimmed — they render in crisp, full vibrant color.
+           Only a chip that would push the staged bet past the wallet
+           (or any chip while a hand is live / busy) is disabled. */
+        const affordable = v <= remaining;
+        if (betting && affordable){
+          btn.disabled = false;
+          btn.removeAttribute('disabled');
+          btn.style.opacity = '1';
+          btn.style.filter = 'none';
+        } else {
+          btn.disabled = true;
+          btn.style.opacity = '';
+          btn.style.filter = '';
+        }
       });
       const undo = $('bjUndo'); if (undo) undo.disabled = !betting || !bj.staged.length;
       const rep = $('bjRepeat'); if (rep) rep.disabled = !betting || !bj.lastCombo.length;
       const ub = $('bjUndoBtn'); if (ub) ub.disabled = !betting || !bj.staged.length;
       const cb = $('bjClearBtn'); if (cb) cb.disabled = !betting || !bj.staged.length;
       const db = $('bjDoubleBetBtn'); if (db) db.disabled = !betting || !staged || staged * 2 > S.balance;
+      /* Instant sync #1: left-panel STAGED BET counter. */
       const sa = $('bjStageAmt'); if (sa) sa.textContent = fmtCoins(staged);
       const bar = $('bjChipBar');
       if (bar) bar.classList.toggle('off', bj.phase !== 'idle');
+      /* Instant sync #3: DEAL is disabled at 0 and becomes active /
+         clickable the moment stagedBet > 0 (no error toast needed). */
       const deal = $('bjDeal');
-      if (deal) deal.textContent = staged > 0 ? 'DEAL — ' + fmtCoins(staged) : 'DEAL';
+      if (deal){
+        deal.textContent = staged > 0 ? 'DEAL — ' + fmtCoins(staged) : 'DEAL';
+        deal.disabled = !betting || staged <= 0;
+        if (betting && staged > 0) deal.removeAttribute('disabled');
+        deal.classList.toggle('ready', betting && staged > 0);
+      }
     }
     function bjBuildShoe(){
       const cards = [];
@@ -4784,7 +4814,7 @@
         $('bjDouble').disabled = lock || !two || S.balance < h.bet;
         $('bjSplit').disabled = lock || !two || bj.hands.length > 1 || h.cards[0].rank !== h.cards[1].rank || S.balance < h.bet;
       }
-      $('bjDeal').disabled = bj.busy;
+      $('bjDeal').disabled = bj.busy || bj.phase !== 'idle' || bjStagedTotal() <= 0;
       $('bjRebet').disabled = bj.busy;
     }
     function bjBanner(html, cls){
@@ -5017,14 +5047,24 @@
     $('bjUndoBtn').addEventListener('click', bjUndoChip);
     $('bjClearBtn').addEventListener('click', bjClearStaged);
     $('bjDoubleBetBtn').addEventListener('click', bjDoubleStaged);
+    /* Clicking the PLACE YOUR BET circle itself stacks another chip of
+       the currently selected denomination — same instant place + sync
+       as tapping the chip directly. Delegated on #bjSpots because the
+       spot markup is re-rendered on every staged-bet change. */
+    $('bjSpots').addEventListener('click', (e) => {
+      if (bj.phase !== 'idle' || bj.busy) return;
+      const spot = e.target && e.target.closest ? e.target.closest('.bj-spot') : null;
+      if (!spot) return;
+      const srcBtn = document.querySelector('.bj-chip[data-val="' + bj.selected + '"]');
+      bjAddChip(bj.selected || 100, srcBtn || spot);
+    });
     $('bjDeal').addEventListener('click', () => {
       if (bj.phase !== 'idle' || bj.busy) return;
       const total = bjStagedTotal();
-      if (!(total > 0)){
-        toast('Place a chip on the betting spot first — tap the chips to build your bet.', 'gold');
-        Sound.thud();
-        return;
-      }
+      /* DEAL stays disabled while stagedBet is 0, so there is no error
+         toast here — clicking any chip (or the betting circle) instantly
+         stages a bet and activates DEAL. */
+      if (!(total > 0)) return;
       Sound.click();
       /* placeBet() inside bjStartRound re-validates total <= walletBalance
          and deducts synchronously on this click. */
