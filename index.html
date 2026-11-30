@@ -2840,6 +2840,22 @@
     let dbOnValue = null, dbQuery = null, dbLimitToLast = null, dbOnDisconnect = null, dbServerTimestamp = null, dbRunTransaction = null;
     let rtdbStarted = false;
     let allUsersMap = {};
+    /* ============ UNIFIED PRESENCE STATE ============
+       Single source of truth for who is online: /users/{uid}
+       (online + lastSeen + username) mirrored at /presence/{uid}.
+       presenceMap is fed by its own live listener in
+       startRtdbListeners(); serverTimeOffsetMs comes from
+       /.info/serverTimeOffset so device clock differences never
+       hide an active user. isUserOnline() below is the ONLY helper
+       the header pill, leaderboard rows and admin lists consult. */
+    let presenceMap = {};
+    let serverTimeOffsetMs = 0;
+    let presenceHeartbeatTimer = null;
+    let presenceExpiryTimer = null;
+    let presenceEventsBound = false;
+    let presenceDisconnectArmedUid = null;
+    let usersDisconnectArmedUid = null;
+    let lastPresenceWriteAt = 0;
     let myUserUnsub = null;
     let lastDbSyncAt = 0;
     let suppressMySyncUntil = 0;
@@ -3007,7 +3023,8 @@
         biggestMultiplier: +S.biggestMult || 0,
         favoriteGame: favoriteGameCalc(),
         isPublic: !S.ghost,
-        online: true
+        online: true,
+        lastSeen: dbServerTimestamp ? dbServerTimestamp() : Date.now()
       };
     }
     function syncUserToDb(){
@@ -3025,6 +3042,9 @@
         suppressMySyncUntil = Date.now() + 1200;
         dbUpdate(dbRef(db, 'users/' + currentUser.uid), buildDbProfile()).catch(function(){});
       } catch(e){}
+      /* A successful profile sync means bootstrap is done — make
+         sure the /users onDisconnect offline arm is in place. */
+      try { armPresenceDisconnect(currentUser.uid); } catch(e){}
     }
     let pendingSyncTimer = null;
     function syncUserToDbThrottled(){
@@ -3040,11 +3060,61 @@
       lastDbSyncAt = now;
       syncUserToDb();
     }
+    /* ============ PRESENCE — SINGLE SOURCE OF TRUTH ============
+       A user is online iff their record says online === true AND
+       their lastSeen heartbeat is fresh (< 60s old, measured against
+       server time: Date.now() + /.info/serverTimeOffset). The
+       /presence/{uid} record, when present, overrides the /users
+       copy — both are written together by writePresenceOnline().
+       The header pill, the chat-head counter, every leaderboard
+       "● online" dot and the admin member lists ALL derive from
+       this one helper plus the same two live listeners, so they
+       can never disagree with each other. */
+    function serverNow(){ return Date.now() + (serverTimeOffsetMs || 0); }
+    function isUserOnline(userRecord){
+      if (!userRecord || typeof userRecord !== 'object') return false;
+      /* Candidates: the record handed in (from /users) plus the
+         /presence/{uid} mirror when we have it. The user is online
+         if ANY candidate passes — both locations are written and
+         disconnected together, so this only guards against one of
+         the two writes landing a moment before the other. */
+      const candidates = [userRecord];
+      try {
+        const uid = userRecord.uid || userRecord.key || null;
+        if (uid && presenceMap && presenceMap[uid] && presenceMap[uid] !== userRecord) candidates.push(presenceMap[uid]);
+      } catch(e){}
+      for (let i = 0; i < candidates.length; i++){
+        const rec = candidates[i];
+        if (!rec || rec.online !== true) continue;
+        const ls = (typeof rec.lastSeen === 'number') ? rec.lastSeen : null;
+        /* Legacy rows written before lastSeen existed: trust the flag
+           until their next heartbeat lands (seconds after load). */
+        if (ls === null) return true;
+        /* A lastSeen slightly in the future (clock skew the offset did
+           not fully absorb) yields a negative diff — still online. */
+        if ((serverNow() - ls) < 60000) return true;
+      }
+      return false;
+    }
+    function getActiveOnlineUsers(){
+      /* Unique active UIDs across BOTH /users and /presence. */
+      const seen = {};
+      const active = [];
+      const consider = function(uid, rec){
+        if (!uid || seen[uid]) return;
+        seen[uid] = true;
+        const merged = { uid: uid, online: !!(rec && rec.online), lastSeen: (rec && typeof rec.lastSeen === 'number') ? rec.lastSeen : undefined };
+        if (isUserOnline(merged)) active.push(uid);
+      };
+      try { Object.keys(allUsersMap || {}).forEach(uid => consider(uid, allUsersMap[uid])); } catch(e){}
+      try { Object.keys(presenceMap || {}).forEach(uid => consider(uid, presenceMap[uid])); } catch(e){}
+      return active;
+    }
     function updateOnlineCounters(){
-      let n = 0;
-      try { Object.keys(allUsersMap || {}).forEach(k => { if (allUsersMap[k] && allUsersMap[k].online) n++; }); } catch(e){}
-      /* If RTDB has not delivered yet but we are signed in, count ourselves. */
-      if (n === 0 && currentUser && !currentUser.isDemo) n = 1;
+      const activeUsers = getActiveOnlineUsers();
+      /* Never undercount: a signed-in player counts themselves even
+         before their own RTDB echo comes back. */
+      const n = Math.max(activeUsers.length, currentUser ? 1 : 0);
       const label = n.toLocaleString('en-US') + ' online';
       const a = $('onlineCount'); if (a) a.textContent = label;
       const b = $('headerOnlineCount'); if (b) b.textContent = label;
@@ -3097,15 +3167,108 @@
         });
       } catch(e){}
     }
+    function armPresenceDisconnect(uid){
+      if (!db || !dbRef || !dbOnDisconnect || !uid) return;
+      const offPayload = { online: false, lastSeen: dbServerTimestamp ? dbServerTimestamp() : Date.now() };
+      if (presenceDisconnectArmedUid !== uid){
+        presenceDisconnectArmedUid = uid;
+        try { dbOnDisconnect(dbRef(db, 'presence/' + uid)).update(offPayload); } catch(e){
+          try { dbOnDisconnect(dbRef(db, 'presence/' + uid + '/online')).set(false); } catch(e2){}
+        }
+      }
+      /* The /users onDisconnect arm waits for the sign-up bonus
+         bootstrap ('done'), for the same reason writePresenceOnline
+         defers its /users write — an onDisconnect update would
+         otherwise create the record if the tab closed mid-check.
+         Heartbeats re-call this, so the arm lands within seconds
+         of bootstrap completing. */
+      const bst = dbBootstrapState[uid];
+      if (usersDisconnectArmedUid !== uid && (!bst || bst === 'done')){
+        usersDisconnectArmedUid = uid;
+        try { dbOnDisconnect(dbRef(db, 'users/' + uid)).update(offPayload); } catch(e){
+          try { dbOnDisconnect(dbRef(db, 'users/' + uid + '/online')).set(false); } catch(e2){}
+        }
+      }
+    }
+    function writePresenceOnline(force){
+      if (!db || !dbRef || !dbUpdate || !currentUser || !currentUser.uid || currentUser.isDemo) return;
+      const nowMs = Date.now();
+      if (!force && nowMs - lastPresenceWriteAt < 15000) return;
+      lastPresenceWriteAt = nowMs;
+      const uid = currentUser.uid;
+      const payload = { online: true, lastSeen: dbServerTimestamp ? dbServerTimestamp() : Date.now(), username: myDisplayName() };
+      /* Sign-up bonus gate (same rule as syncUserToDb): never create
+         the /users/{uid} record before bootstrapDbProfile() has read
+         it, or a brand-new player's existence check would eat their
+         one-time bonus. The /presence/{uid} mirror is a separate
+         node and is always safe to write immediately; once bootstrap
+         is 'done', syncUserToDb() lands online+lastSeen on /users
+         too and heartbeats keep both fresh from then on. */
+      const bst = dbBootstrapState[uid];
+      if (!bst || bst === 'done'){
+        try { dbUpdate(dbRef(db, 'users/' + uid), payload).catch(function(){}); } catch(e){}
+      }
+      try { dbUpdate(dbRef(db, 'presence/' + uid), payload).catch(function(){}); } catch(e){}
+      try { armPresenceDisconnect(uid); } catch(e){}
+      /* Optimistic local mirror: our own row/dot is correct instantly,
+         before the RTDB echo returns. */
+      try {
+        if (!allUsersMap[uid]) allUsersMap[uid] = {};
+        allUsersMap[uid].online = true; allUsersMap[uid].lastSeen = serverNow();
+        if (!presenceMap[uid]) presenceMap[uid] = {};
+        presenceMap[uid].online = true; presenceMap[uid].lastSeen = serverNow(); presenceMap[uid].username = payload.username;
+        updateOnlineCounters();
+      } catch(e){}
+    }
+    function bindPresenceEvents(){
+      if (presenceEventsBound) return;
+      presenceEventsBound = true;
+      /* visibilitychange / focus refresh presence immediately. */
+      try { document.addEventListener('visibilitychange', function(){ if (!document.hidden) writePresenceOnline(true); }); } catch(e){}
+      try { window.addEventListener('focus', function(){ writePresenceOnline(true); }); } catch(e){}
+      /* Ordinary interaction also refreshes (throttled inside). */
+      try { window.addEventListener('pointerdown', function(){ writePresenceOnline(false); }, { passive: true }); } catch(e){}
+      try { window.addEventListener('keydown', function(){ writePresenceOnline(false); }); } catch(e){}
+      /* Best-effort offline mark when the tab closes. */
+      try { window.addEventListener('pagehide', function(){ if (currentUser && !currentUser.isDemo) markOfflineInDb(currentUser.uid); }); } catch(e){}
+    }
     function setupPresence(){
       if (!db || !dbRef || !dbOnDisconnect || !currentUser || !currentUser.uid || currentUser.isDemo) return;
-      try {
-        dbOnDisconnect(dbRef(db, 'users/' + currentUser.uid + '/online')).set(false);
-      } catch(e){}
+      bindPresenceEvents();
+      /* Immediate presence write on load / sign-in. */
+      writePresenceOnline(true);
+      /* Lightweight heartbeat every 20 seconds while the tab is open. */
+      if (!presenceHeartbeatTimer){
+        presenceHeartbeatTimer = setInterval(function(){ writePresenceOnline(true); }, 20000);
+      }
+      /* Expiry ticker: a player whose heartbeats stopped must drop
+         off the counter and lose their dot within the 60s window
+         even if no new RTDB snapshot arrives. */
+      if (!presenceExpiryTimer){
+        presenceExpiryTimer = setInterval(function(){
+          try { updateOnlineCounters(); } catch(e){}
+          try { renderLeaderboard(); } catch(e){}
+        }, 15000);
+      }
+    }
+    function stopPresenceLoops(){
+      if (presenceHeartbeatTimer){ clearInterval(presenceHeartbeatTimer); presenceHeartbeatTimer = null; }
+      presenceDisconnectArmedUid = null;
+      usersDisconnectArmedUid = null;
     }
     function markOfflineInDb(uid){
       if (!db || !dbRef || !dbUpdate || !uid) return;
-      try { dbUpdate(dbRef(db, 'users/' + uid), { online: false }).catch(function(){}); } catch(e){}
+      const offPayload = { online: false, lastSeen: dbServerTimestamp ? dbServerTimestamp() : Date.now() };
+      try { dbUpdate(dbRef(db, 'users/' + uid), offPayload).catch(function(){}); } catch(e){}
+      try { dbUpdate(dbRef(db, 'presence/' + uid), offPayload).catch(function(){}); } catch(e){}
+      try { if (dbOnDisconnect){ dbOnDisconnect(dbRef(db, 'users/' + uid)).cancel(); dbOnDisconnect(dbRef(db, 'presence/' + uid)).cancel(); } } catch(e){}
+      if (presenceDisconnectArmedUid === uid) presenceDisconnectArmedUid = null;
+      if (usersDisconnectArmedUid === uid) usersDisconnectArmedUid = null;
+      try {
+        if (allUsersMap[uid]) allUsersMap[uid].online = false;
+        if (presenceMap[uid]) presenceMap[uid].online = false;
+        updateOnlineCounters();
+      } catch(e){}
     }
     /* ============ ONE-TIME SIGN-UP BONUS — 1,000 Coins, Firebase-locked ============
        On Google Sign-In the source of truth is Firebase, checked FIRST:
@@ -3262,6 +3425,38 @@
           try { renderLeaderboard(); } catch(e){}
           try { if (typeof renderMgrList === 'function' && isAdmin()) renderMgrList(); } catch(e){}
           try { if (typeof renderRstList === 'function' && isAdmin()) renderRstList(); } catch(e){}
+        });
+      } catch(e){}
+      /* Presence mirror — the SAME live data the /users listener
+         feeds, so the header pill and every "● online" dot are
+         derived from one unified presence picture. */
+      try {
+        dbOnValue(dbRef(db, 'presence'), function(snap){
+          presenceMap = snap.val() || {};
+          updateOnlineCounters();
+          try { renderLeaderboard(); } catch(e){}
+          try { if (typeof renderMgrList === 'function' && isAdmin()) renderMgrList(); } catch(e){}
+          try { if (typeof renderRstList === 'function' && isAdmin()) renderRstList(); } catch(e){}
+        });
+      } catch(e){}
+      /* Server clock offset — compensates device clock differences
+         in isUserOnline()'s 60-second freshness window. */
+      try {
+        dbOnValue(dbRef(db, '.info/serverTimeOffset'), function(snap){
+          const v = snap.val();
+          serverTimeOffsetMs = (typeof v === 'number' && !isNaN(v)) ? v : 0;
+          updateOnlineCounters();
+        });
+      } catch(e){}
+      /* On (re)connect, re-arm onDisconnect and refresh presence at
+         once — a dropped socket must never strand a player offline. */
+      try {
+        dbOnValue(dbRef(db, '.info/connected'), function(snap){
+          if (snap.val() === true && currentUser && !currentUser.isDemo){
+            presenceDisconnectArmedUid = null;
+            usersDisconnectArmedUid = null;
+            writePresenceOnline(true);
+          }
         });
       } catch(e){}
       try {
@@ -3603,6 +3798,7 @@
            onDisconnect offline flag, and listen for admin changes. */
         try { lastDbSyncAt = 0; setupPresence(); listenToMyUser(); startRtdbListeners(); updateOnlineCounters(); bootstrapDbProfile(user); } catch(e){}
       } else {
+        try { stopPresenceLoops(); } catch(e){}
         S.balance = 0; S.totalWagered = 0; S.vipWagered = 0; S.net = 0; S.bets = 0; S.wins = 0;
         S.biggestWin = 0; S.biggestMult = 0; S.gameWagered = {}; S.gameCounts = {}; S.rakeback = 0; S.profitSeries = [0];
         S.customUsername = ''; S.customAvatar = { type:'google' };
@@ -4706,7 +4902,7 @@
             vipTier: u.vipTier || 'Bronze',
             isVerified: !!u.isVerified,
             totalWagered: +u.totalWagered || 0,
-            online: !!u.online,
+            online: isUserOnline({ uid: uid, online: u.online, lastSeen: u.lastSeen }),
             you: !!(currentUser && uid === currentUser.uid)
           });
         });
@@ -4825,7 +5021,8 @@
        Every message is a real Firebase record written by a signed-in
        player: { uid, username, photoUrl, vipTier, isVerified, text,
        isAdmin, timestamp }. No bot lines, no fake rain, no fake
-       online count — the counter counts /users with online:true. */
+       online count — the counter and every "● online" dot come from
+       isUserOnline() over the live /users + /presence listeners. */
     const chatBox = $('chatMsgs');
     function timeNow(){
       const d = new Date();
@@ -5232,7 +5429,7 @@
             totalBets: +u.totalBets || 0,
             biggestMultiplier: +u.biggestMultiplier || 0,
             favoriteGame: u.favoriteGame || '-',
-            online: !!u.online });
+            online: isUserOnline({ uid: uid, online: u.online, lastSeen: u.lastSeen }) });
         });
       } catch(e){}
       /* Own account before its first RTDB echo — still real (this session). */
