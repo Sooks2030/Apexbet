@@ -168,6 +168,8 @@
       .art-cases{background:linear-gradient(150deg,#3A2A05,#8a5c00 60%,#FFB800 130%)}
       .art-blackjack{background:linear-gradient(135deg,#2D1B69 0%,#5B21B6 55%,#B45309 100%)}
       .art-baccarat{background:linear-gradient(135deg,#1E3A8A 0%,#4C1D95 52%,#7F1D2D 100%)}
+      .art-roulette{background:linear-gradient(150deg,#2A1660 0%,#5B21B6 52%,#7F1D2D 118%)}
+      .art-chicken{background:linear-gradient(150deg,#2A1660 0%,#6D5DF6 55%,#B45309 125%)}
       .card-art .live-tag{position:absolute;top:9px;left:9px;background:rgba(13,11,26,.65);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.12em;padding:3px 7px;border-radius:99px}
       .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
       .card-body .t{font-family:var(--font-disp);font-weight:700;font-size:16.5px}
@@ -539,6 +541,157 @@
         .bac-ctl .ctl-ic{width:38px;height:38px;font-size:17px}
         .bac-chiprow{gap:3.5px}
         .bac-spot{width:76px;height:76px}
+      }
+
+      /* ============ ROULETTE — EUROPEAN SINGLE-ZERO WHEEL ============
+         Royal-purple stage: a Recent Numbers strip on top, a camera
+         viewport holding the SVG wheel (the camera scales 1.55x on
+         desktop / 1.45x on mobile with cubic-bezier easing while the
+         betting board below dims), and a 14-column betting grid
+         (green 0 + 12 number columns + 2-to-1 column bets, dozens and
+         even-money rows underneath). Winning pockets glow gold. */
+      .roulette-stage{padding:18px;min-height:0}
+      .roulette-history{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:12px;position:relative;z-index:2;min-height:32px}
+      .roulette-history .hlabel{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+      .roulette-history .hempty{color:var(--muted2);font-size:12.5px}
+      .rnum{width:31px;height:31px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:13.5px;color:#fff;border:1.5px solid rgba(255,255,255,.35);flex:0 0 auto;animation:fadeIn .25s ease}
+      .rnum.red{background:linear-gradient(150deg,#E0344C,#8F1226);box-shadow:0 0 8px rgba(224,52,76,.45)}
+      .rnum.black{background:linear-gradient(150deg,#2E2A3E,#0B0A12);box-shadow:0 0 8px rgba(0,0,0,.5)}
+      .rnum.green{background:linear-gradient(150deg,#12B76A,#046C3E);box-shadow:0 0 8px rgba(18,183,106,.5)}
+      .rnum.latest{border-color:var(--gold);box-shadow:0 0 13px rgba(255,184,0,.85)}
+      .roulette-cam-viewport{position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse 95% 105% at 50% 0%,#241657 0%,#170F38 58%,#120B2A 100%);border:1.5px solid rgba(255,184,0,.35);display:flex;align-items:center;justify-content:center;padding:20px 10px 16px;min-height:352px}
+      .roulette-cam{transition:transform 1.15s cubic-bezier(.22,.9,.26,1);will-change:transform;position:relative;z-index:1}
+      .roulette-cam-viewport.zoomed .roulette-cam{transform:scale(1.55)}
+      .roulette-wheel-wrap{position:relative;width:min(322px,76vw);aspect-ratio:1/1}
+      #rouWheelSvg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 28px rgba(0,0,0,.55))}
+      .rou-pocket{stroke:rgba(255,211,77,.4);stroke-width:.7}
+      .rou-pocket.win{fill:#FFB800;filter:drop-shadow(0 0 8px rgba(255,184,0,.95));animation:rouPocketPulse .8s ease-in-out infinite alternate}
+      @keyframes rouPocketPulse{from{filter:drop-shadow(0 0 5px rgba(255,184,0,.75))}to{filter:drop-shadow(0 0 13px rgba(255,184,0,1))}}
+      .rou-pocket-num{font-family:var(--font-disp);font-weight:700;font-size:12.5px;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+      .rou-pocket-num.win{fill:#3A2700}
+      .roulette-pointer{position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:16px solid var(--gold);filter:drop-shadow(0 2px 6px rgba(255,184,0,.8));z-index:3}
+      .roulette-winbadge{position:absolute;left:50%;bottom:14px;transform:translate(-50%,16px) scale(.92);z-index:5;display:flex;align-items:center;gap:11px;background:rgba(13,11,26,.94);border:1.5px solid var(--gold);border-radius:99px;padding:7px 18px 7px 8px;box-shadow:0 14px 38px rgba(0,0,0,.65),0 0 26px rgba(255,184,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:94%}
+      .roulette-winbadge.show{opacity:1;transform:translate(-50%,0) scale(1)}
+      .roulette-winbadge .wb-num{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:19px;color:#fff;border:2px solid rgba(255,255,255,.5);flex:0 0 auto}
+      .roulette-winbadge .wb-num.red{background:linear-gradient(150deg,#E0344C,#8F1226)}
+      .roulette-winbadge .wb-num.black{background:linear-gradient(150deg,#2E2A3E,#0B0A12)}
+      .roulette-winbadge .wb-num.green{background:linear-gradient(150deg,#12B76A,#046C3E)}
+      .roulette-winbadge .wb-txt{font-family:var(--font-disp);font-weight:700;font-size:15px;letter-spacing:.05em;white-space:nowrap}
+      .roulette-winbadge .wb-txt small{display:block;font-family:var(--font-body);font-size:12px;font-weight:800;color:var(--green);letter-spacing:0}
+      .roulette-winbadge .wb-txt small.neg{color:#FF8A94}
+      .roulette-banner{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.92);z-index:6;background:rgba(13,11,26,.93);border:1.5px solid var(--gold);border-radius:14px;padding:14px 24px;text-align:center;font-family:var(--font-disp);font-weight:700;font-size:clamp(18px,3vw,25px);letter-spacing:.04em;box-shadow:0 16px 44px rgba(0,0,0,.65),0 0 26px rgba(255,184,0,.25);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;white-space:nowrap;max-width:94%}
+      .roulette-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+      .roulette-banner .sub{display:block;font-family:var(--font-body);font-size:13.5px;font-weight:700;color:var(--green);margin-top:3px;letter-spacing:0;white-space:normal}
+      .roulette-banner .sub.neg{color:#FF8A94}
+      .roulette-board{display:grid;grid-template-columns:.72fr repeat(12,1fr) .88fr;gap:5px;margin-top:14px;position:relative;z-index:2;transition:opacity .6s ease,filter .6s ease}
+      .roulette-board.dim{opacity:.3;filter:saturate(.5) brightness(.62);pointer-events:none}
+      .rou-cell{position:relative;border:1.5px solid rgba(255,255,255,.17);background:rgba(13,11,26,.5);border-radius:9px;min-height:52px;display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:15px;color:#fff;cursor:pointer;padding:2px;transition:border-color .15s,box-shadow .15s,filter .15s;-webkit-tap-highlight-color:transparent;text-align:center;line-height:1.15}
+      .rou-cell.red{background:radial-gradient(circle at 50% 32%,#D92640,#8F1226 78%)}
+      .rou-cell.black{background:radial-gradient(circle at 50% 32%,#2B2739,#0D0B16 78%)}
+      .rou-cell.zero{background:radial-gradient(circle at 50% 32%,#12B76A,#046C3E 78%);font-size:21px}
+      .rou-cell.outside{font-size:11px;letter-spacing:.05em;text-transform:uppercase;min-height:44px;color:#E7E2FF;background:rgba(30,25,56,.75)}
+      .rou-cell.outside .diamond{font-size:15px;margin-right:3px}
+      .rou-cell:hover:not(:disabled){border-color:var(--gold);box-shadow:0 0 12px rgba(255,184,0,.4);filter:brightness(1.18)}
+      .rou-cell:disabled{cursor:default}
+      .rou-cell.win-flash{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,184,0,.75),0 0 22px rgba(255,184,0,.85);animation:rouPocketPulse .8s ease-in-out infinite alternate}
+      .rou-cell .cell-chip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:30px;height:30px;border-radius:50%;background:repeating-conic-gradient(from 2deg,#F8FAFC 0deg 18deg,var(--gold-dark) 18deg 45deg);box-shadow:0 3px 9px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;pointer-events:none;animation:fadeIn .18s ease}
+      .rou-cell .cell-chip i{font-style:normal;background:linear-gradient(150deg,#F59E0B,#B45309);color:#fff;border-radius:50%;min-width:23px;height:23px;display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:9.5px;padding:0 2px;border:1.5px dashed rgba(255,255,255,.6)}
+      .rou-chiprow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+      .rou-chip{--chip:#111827;width:52px;height:52px;border-radius:50%;border:3px solid transparent;padding:0;position:relative;cursor:pointer;flex:0 0 auto;background:repeating-conic-gradient(from 2deg,#F8FAFC 0deg 15deg,var(--chip) 15deg 45deg);box-shadow:0 5px 12px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.28);transition:transform .13s ease,box-shadow .15s ease,opacity .15s ease,filter .15s ease;-webkit-tap-highlight-color:transparent}
+      .rou-chip span{position:absolute;inset:7px;border-radius:50%;background:var(--chip);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:12.5px;border:2px dashed rgba(255,255,255,.55);pointer-events:none}
+      .rou-chip:hover:not(:disabled){transform:translateY(-4px)}
+      .rou-chip:active:not(:disabled){transform:translateY(-1px) scale(.96)}
+      .rou-chip.sel{border:3px solid #FBBF24;box-shadow:0 0 0 2px rgba(255,184,0,.55),0 0 18px rgba(251,191,36,.95),0 8px 14px rgba(0,0,0,.55);transform:translateY(-4px);z-index:2}
+      .rou-chip:disabled{opacity:.3;filter:grayscale(.65);cursor:not-allowed}
+      .rou-remove-toggle.on{border-color:var(--red);color:#FF8A94;box-shadow:0 0 12px rgba(255,77,94,.4)}
+      .roulette-total{background:var(--surface2);border:1px solid rgba(255,184,0,.55);border-radius:10px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+      .roulette-total b{color:var(--gold);font-family:var(--font-disp);font-size:17px}
+      @media (max-width:820px){
+        .roulette-cam-viewport.zoomed .roulette-cam{transform:scale(1.45)}
+        .roulette-cam-viewport{min-height:300px;padding:16px 6px 12px}
+        .roulette-wheel-wrap{width:min(272px,74vw)}
+        .rou-cell{min-height:44px;font-size:12px;border-radius:7px}
+        .rou-cell.zero{font-size:17px}
+        .rou-cell.outside{font-size:8.5px;min-height:38px;letter-spacing:.02em}
+        .rou-cell .cell-chip{min-width:24px;height:24px}
+        .rou-cell .cell-chip i{min-width:18px;height:18px;font-size:8px}
+        .roulette-board{gap:3.5px}
+        .rou-chip{width:46px;height:46px}
+        body.mobile-mode .rou-chip{min-height:46px}
+        .rou-chip span{inset:6px;font-size:11px}
+      }
+      @media (max-width:400px){
+        .rou-cell{min-height:38px;font-size:10.5px}
+        .rou-cell.outside{font-size:7.5px;min-height:34px}
+        .roulette-board{gap:2.5px}
+        .rou-chip{width:42px;height:42px}
+        body.mobile-mode .rou-chip{min-height:42px}
+      }
+
+      /* ============ CHICKEN — HIGHWAY CROSSING ============
+         Horizontal multi-lane asphalt highway: a scrolling world strip
+         (start curb, one column per lane, finish sidewalk) inside an
+         overflow:hidden viewport; the camera pans so the chicken stays
+         centred as it hops lane to lane. Manhole markers carry the exact
+         multiplier for each step. */
+      .chicken-stage{padding:18px;min-height:0}
+      .chick-diff-info{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+      .chick-diff-info b{color:var(--gold)}
+      .chick-cash-btn{width:100%;min-height:52px;border-radius:12px;background:linear-gradient(135deg,#F59E0B,#FFB800 55%,#FFD34D);color:#2A1800;font-family:var(--font-disp);font-weight:700;font-size:15.5px;letter-spacing:.03em;box-shadow:0 6px 24px rgba(255,184,0,.4),0 0 18px rgba(255,184,0,.35),inset 0 -3px 0 rgba(0,0,0,.18);transition:filter .15s,transform .08s;margin-top:10px}
+      .chick-cash-btn:hover:not(:disabled){filter:brightness(1.07)}
+      .chick-cash-btn:active:not(:disabled){transform:translateY(1px)}
+      .chick-cash-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+      .chick-viewport{position:relative;overflow:hidden;border-radius:16px;border:1.5px solid rgba(255,184,0,.32);background:linear-gradient(180deg,#1D1445 0%,#150E33 100%);height:348px}
+      .chick-world{position:absolute;top:0;left:0;height:100%;display:flex;transition:transform .55s cubic-bezier(.3,.8,.3,1);will-change:transform}
+      .chick-curb{flex:0 0 auto;width:104px;height:100%;background:repeating-linear-gradient(135deg,#3A3358 0 18px,#332C4F 18px 36px);border-right:4px solid #FFD34D;position:relative}
+      .chick-curb .curb-label{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.16em;color:#CFC8F5}
+      .chick-finish{flex:0 0 auto;width:104px;height:100%;background:repeating-conic-gradient(#3A3358 0% 25%,#2C2650 0% 50%) 0 0/28px 28px;border-left:4px solid var(--green);position:relative}
+      .chick-finish .curb-label{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.16em;color:#7CF7A4;white-space:nowrap}
+      .chick-lane{flex:0 0 auto;width:88px;height:100%;position:relative;background:linear-gradient(180deg,#2B2739 0%,#211D30 55%,#272336 100%);border-right:3px dashed rgba(255,255,255,.34);cursor:default}
+      .chick-lane.next{cursor:pointer;background:linear-gradient(180deg,#33294F 0%,#282040 55%,#312750 100%)}
+      .chick-lane.next::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(255,184,0,.55),inset 0 0 26px rgba(255,184,0,.16);animation:chickNextPulse 1.15s ease-in-out infinite alternate;pointer-events:none}
+      @keyframes chickNextPulse{from{opacity:.45}to{opacity:1}}
+      .chick-lane.cleared{background:linear-gradient(180deg,#1E2B26 0%,#182720 55%,#1C2B24 100%)}
+      .chick-lane.bust{background:linear-gradient(180deg,#5A1620 0%,#43101A 55%,#52141F 100%);animation:chickBustFlash .5s ease}
+      @keyframes chickBustFlash{0%{filter:brightness(2.1)}100%{filter:brightness(1)}}
+      .chick-lane.revealed-hazard{background:linear-gradient(180deg,#3D1B26 0%,#2E1520 55%,#371A24 100%)}
+      .chick-manhole{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#4A4368,#241F3D 72%);border:2px solid rgba(255,255,255,.22);box-shadow:inset 0 0 0 4px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:12.5px;color:#FFE9A8;text-align:center;line-height:1.15;padding:2px}
+      .chick-lane.cleared .chick-manhole{border-color:rgba(0,231,1,.6);color:#B9FFC4}
+      .chick-stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4);width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4ADE80,#00B340 70%);border:2px solid #B9FFC4;box-shadow:0 0 18px rgba(0,231,1,.75);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;z-index:4}
+      .chick-stamp.on{opacity:1;transform:translate(-50%,-50%) scale(1);transition:transform .22s cubic-bezier(.2,1.6,.4,1),opacity .15s}
+      .chick-hazmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(13,11,26,.72);border:2px solid rgba(255,77,94,.8);display:none;align-items:center;justify-content:center;z-index:4}
+      .chick-lane.revealed-hazard .chick-hazmark,.chick-lane.bust .chick-hazmark{display:flex}
+      .chick-car{position:absolute;left:50%;top:0;width:52px;height:96px;margin-left:-26px;z-index:6;pointer-events:none;transform:translateY(-120px)}
+      .chick-car.zoom-down{animation:chickCarDown .48s linear forwards}
+      .chick-car.zoom-up{animation:chickCarUp .48s linear forwards}
+      @keyframes chickCarDown{from{transform:translateY(-120px)}to{transform:translateY(380px)}}
+      @keyframes chickCarUp{from{transform:translateY(380px)}to{transform:translateY(-120px)}}
+      .chick-char{position:absolute;bottom:52px;width:72px;height:72px;margin-left:-36px;z-index:7;transition:left .5s cubic-bezier(.3,.9,.3,1);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+      .chick-char .chick-bob{animation:chickBob 1.5s ease-in-out infinite}
+      @keyframes chickBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+      .chick-char.hop .chick-bob{animation:chickHop .5s cubic-bezier(.3,.7,.4,1)}
+      @keyframes chickHop{0%{transform:translateY(0) rotate(0deg)}38%{transform:translateY(-26px) rotate(-7deg)}72%{transform:translateY(1px) rotate(2deg)}100%{transform:translateY(0) rotate(0deg)}}
+      .chick-char.ko{transition:left .5s cubic-bezier(.3,.9,.3,1),transform .45s ease,opacity .5s ease;transform:rotate(96deg) translateY(10px);opacity:.25}
+      .chick-feather{position:absolute;width:15px;height:15px;z-index:8;pointer-events:none;opacity:0}
+      .chick-feather.fly{animation:chickFeatherFly .85s ease-out forwards}
+      @keyframes chickFeatherFly{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}100%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.65)}}
+      .chick-banner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.92);z-index:9;background:rgba(13,11,26,.93);border:1.5px solid var(--gold);border-radius:14px;padding:14px 24px;text-align:center;font-family:var(--font-disp);font-weight:700;font-size:clamp(18px,3vw,25px);letter-spacing:.04em;box-shadow:0 16px 44px rgba(0,0,0,.65),0 0 26px rgba(255,184,0,.25);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;white-space:nowrap;max-width:94%}
+      .chick-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+      .chick-banner .sub{display:block;font-family:var(--font-body);font-size:13.5px;font-weight:700;color:var(--green);margin-top:3px;letter-spacing:0;white-space:normal}
+      .chick-banner .sub.neg{color:#FF8A94}
+      .chick-progress{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:12px;min-height:32px}
+      .chick-progress .hlabel{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+      .chick-progress .pstep{width:13px;height:13px;border-radius:50%;background:var(--input);border:1.5px solid var(--input-edge);flex:0 0 auto}
+      .chick-progress .pstep.done{background:var(--green);border-color:#B9FFC4;box-shadow:0 0 8px rgba(0,231,1,.6)}
+      .chick-progress .pstep.dead{background:var(--red);border-color:#FF8A94}
+      .chick-progress .pstep.haz{background:rgba(255,77,94,.35);border-color:rgba(255,77,94,.6)}
+      @media (max-width:820px){
+        .chick-viewport{height:308px}
+        .chick-lane{width:74px}
+        .chick-curb,.chick-finish{width:86px}
+        .chick-manhole{width:54px;height:54px;font-size:11px}
+        .chick-char{width:62px;height:62px;margin-left:-31px;bottom:44px}
+        .chick-car{width:44px;height:82px;margin-left:-22px}
       }
 
       /* ============ APEX OLYMPUS — 16:9 WIDESCREEN CASCADE SLOT ============
@@ -915,13 +1068,7 @@
       .admin-tag{background:linear-gradient(180deg,#FFCF3D,var(--gold));color:#3A2700;font-size:9.5px;font-weight:800;letter-spacing:.06em;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:1px}
       .tile.peek-mine{box-shadow:inset 0 0 0 3px rgba(255,77,94,.9),inset 0 0 14px rgba(255,77,94,.45)}
       @media (max-width:520px){.avatar-picker-grid{grid-template-columns:repeat(4,1fr);gap:7px}.ao-circle{width:44px;height:44px}.avatar-opt .ao-name{font-size:9px}}
-      .swatches{display:flex;gap:9px;flex-wrap:wrap}
-      .swatch{width:36px;height:36px;border-radius:50%;border:2px solid var(--input-edge);padding:0;min-height:36px;flex:0 0 auto;transition:transform .12s,border-color .12s}
-      .swatch:hover{transform:scale(1.08)}
-      .swatch.active{border-color:#fff;box-shadow:0 0 0 3px rgba(109,93,246,.55)}
-      .icon-opts{display:flex;gap:8px;flex-wrap:wrap}
-      .icon-opt{width:42px;height:42px;border-radius:11px;background:var(--input);border:1px solid var(--input-edge);font-family:var(--font-disp);font-weight:700;font-size:17px;color:var(--text);min-height:42px;padding:0}
-      .icon-opt.active{border-color:var(--violet);background:rgba(109,93,246,.22);box-shadow:0 0 12px rgba(109,93,246,.35)}
+      /* Avatar badges use the default purple gradient — no color/icon picker. */
       .s-card .sub{font-size:12px;color:var(--muted);margin-top:3px;font-weight:600}
       .s-card .sub b{color:var(--text)}
       .hist-wrap{max-height:232px;overflow-y:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}
@@ -1246,6 +1393,14 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="17" rx="2" transform="rotate(-8 9 13.5)"/><rect x="9" y="3" width="13" height="17" rx="2" transform="rotate(7 15.5 11.5)"/><path d="M14.5 8.5c.8 1.6 2.6 1.6 3.4 0 .8 1.6 2.6 1.6 3.4 0"/></svg>
           Baccarat <span class="newb">NEW</span>
         </button>
+        <button class="nav-tab" data-game="roulette">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3.4M12 17.6V21M3 12h3.4M17.6 12H21M5.6 5.6l2.4 2.4M16 16l2.4 2.4M18.4 5.6 16 8M8 16l-2.4 2.4"/></svg>
+          Roulette <span class="newb">NEW</span>
+        </button>
+        <button class="nav-tab" data-game="chicken">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.8" cy="5.4" r="2.2"/><path d="M18.9 5.2 21.4 4.2l-1 2.4"/><path d="M15.3 7.1C11.6 7.9 8.9 10.8 8.9 14.3c0 .9.2 1.8.6 2.6H6.2l2.3 2.4M9.5 16.9c1 1.5 2.8 2.4 4.9 2.4 3.2 0 5.7-2.3 5.7-5.3 0-1.1-.3-2.2-.9-3"/><path d="M2 22h20" stroke-dasharray="3.5 3"/></svg>
+          Chicken <span class="newb">NEW</span>
+        </button>
         <div class="side-divider"></div>
         <div class="side-label">Account</div>
         <button class="nav-tab admin-tab admin-only" id="sideAdmin" style="display:none">
@@ -1264,8 +1419,8 @@
         <section class="game-view active" id="view-lobby">
           <div class="hero">
             <div class="hero-kicker">Apex Originals</div>
-            <h1>Seven originals.<br />One golden vault.</h1>
-            <p>Crash, Mines, Plinko, Case Unbox, Blackjack, Apex Olympus and Baccarat — all running on free virtual Coins. Ride the curve, dodge the bombs, crack the Royal Case, beat the dealer, climb the temple reels, and call Player or Banker.</p>
+            <h1>Nine originals.<br />One golden vault.</h1>
+            <p>Crash, Mines, Plinko, Case Unbox, Blackjack, Apex Olympus, Baccarat, Roulette and Chicken — all running on free virtual Coins. Ride the curve, dodge the bombs, crack the Royal Case, beat the dealer, climb the temple reels, call Player or Banker, spin the wheel, and guide the chicken across the highway.</p>
             <div class="hero-row">
               <button class="hero-play" id="heroPlay">PLAY NOW</button>
               <div class="rain-timer">
@@ -1353,6 +1508,48 @@
                 </svg>
               </div>
               <div class="card-body"><div class="t">Baccarat</div><div class="d">Player, Banker or Tie — bet all three spots, closest to 9 wins. Tie pays 9.00×.</div><div class="play">PLAY →</div></div>
+            </button>
+            <button class="game-card" data-open="roulette">
+              <div class="card-art art-roulette"><span class="live-tag">NEW</span>
+                <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <circle cx="60" cy="60" r="46" fill="rgba(13,11,26,.45)" stroke="#FFB800" stroke-width="3"/>
+                  <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+                  <g stroke-width="7">
+                    <path d="M60 17a43 43 0 0 1 30 13" stroke="#DC2626" fill="none"/>
+                    <path d="M90 30a43 43 0 0 1 13 30" stroke="#17141F" fill="none"/>
+                    <path d="M103 60a43 43 0 0 1-13 30" stroke="#DC2626" fill="none"/>
+                    <path d="M90 90a43 43 0 0 1-30 13" stroke="#17141F" fill="none"/>
+                    <path d="M60 103a43 43 0 0 1-30-13" stroke="#0A8A44" fill="none"/>
+                    <path d="M30 90a43 43 0 0 1-13-30" stroke="#DC2626" fill="none"/>
+                    <path d="M17 60a43 43 0 0 1 13-30" stroke="#17141F" fill="none"/>
+                    <path d="M30 30a43 43 0 0 1 30-13" stroke="#DC2626" fill="none"/>
+                  </g>
+                  <path d="M60 40v40M40 60h40" stroke="#FFD34D" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="60" cy="60" r="11" fill="#FFB800" stroke="#FFE9A8" stroke-width="2.5"/>
+                  <circle cx="88" cy="26" r="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="card-body"><div class="t">Roulette</div><div class="d">Pick your numbers, colors, or dozens — spin the wheel for up to 36x.</div><div class="play">PLAY →</div></div>
+            </button>
+            <button class="game-card" data-open="chicken">
+              <div class="card-art art-chicken"><span class="live-tag">NEW</span>
+                <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <polygon points="26,112 51,52 69,52 94,112" fill="rgba(13,11,26,.5)"/>
+                  <path d="M60 56v10M60 76v10M60 96v9" stroke="#FFD34D" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M38 112 54 52M82 112 66 52" stroke="rgba(255,255,255,.4)" stroke-width="2"/>
+                  <g transform="rotate(-6 58 36)">
+                    <ellipse cx="56" cy="38" rx="19" ry="14.5" fill="#FFF7E0" stroke="#FFB800" stroke-width="2.5"/>
+                    <path d="M44 30c-4-4.5-9.5-5.5-13-4 2.5 1.8 3.8 3.8 4.4 6.2C38 31 41 30.4 44 30z" fill="#E4DCFF"/>
+                    <path d="M50 46c3.5 2.5 9 2.5 12.5 0-1.8 3.4-5 5-8 5s-3.8-1.4-4.5-5z" fill="#E4DCFF" opacity=".8"/>
+                    <circle cx="72" cy="27" r="9" fill="#FFF7E0" stroke="#FFB800" stroke-width="2.5"/>
+                    <circle cx="67" cy="17.5" r="3" fill="#FF4D5E"/><circle cx="72.5" cy="15.5" r="3.4" fill="#FF4D5E"/><circle cx="77.5" cy="17.5" r="2.8" fill="#FF4D5E"/>
+                    <path d="M80.5 25.5 88 28l-7.5 3.4z" fill="#F59E0B"/>
+                    <circle cx="74.5" cy="26" r="1.7" fill="#17141F"/>
+                    <path d="M52 52v5M63 52v5" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="card-body"><div class="t">Chicken</div><div class="d">Guide the chicken across traffic lane by lane — cash out before getting hit.</div><div class="play">PLAY →</div></div>
             </button>
           </div>
 
@@ -1704,6 +1901,122 @@
           </div>
         </section>
 
+        <!-- ========== ROULETTE ========== -->
+        <section class="game-view" id="view-roulette">
+          <button class="back-btn" data-open="lobby">← Back to Lobby</button>
+          <div class="game-head">
+            <h1>Roulette</h1><span class="orig">Apex Original</span>
+            <p>European single-zero wheel. Straight numbers pay 36x, dozens &amp; columns 3x, red/black, even/odd &amp; high/low 2x.</p>
+          </div>
+          <div class="game-layout">
+            <div class="panel">
+              <div class="fld">
+                <label>Chip — pick a value, then tap the board</label>
+                <div class="rou-chiprow" id="rouChipRow"></div>
+              </div>
+              <div class="fld">
+                <label>Bet Controls</label>
+                <div class="bac-util-row">
+                  <button class="qbtn" id="rouClearBtn" type="button">Clear Bets</button>
+                  <button class="qbtn" id="rouUndoBtn" type="button">↩ Undo Last</button>
+                  <button class="qbtn" id="rouRebetBtn" type="button">↻ Rebet</button>
+                  <button class="qbtn rou-remove-toggle" id="rouRemoveBtn" type="button" aria-pressed="false">Remove: Off</button>
+                </div>
+                <p style="color:var(--muted2);font-size:12px;margin:8px 0 0">Right-click a spot (or turn Remove on) to take a chip back off it.</p>
+              </div>
+              <div class="fld">
+                <label>Total Wager</label>
+                <div class="roulette-total"><span>Total bet</span><b class="num" id="rouTotalOut">0 Coins</b></div>
+                <button class="action-btn" id="rouSpinBtn" disabled>SPIN</button>
+              </div>
+              <div class="stat-rows">
+                <div class="stat-row"><span>Straight number pays</span><b class="gd">36x</b></div>
+                <div class="stat-row"><span>Dozens &amp; columns pay</span><b class="gd">3x</b></div>
+                <div class="stat-row"><span>Even-money bets pay</span><b class="gd">2x</b></div>
+                <div class="stat-row"><span>Wheel</span><b>European · single 0</b></div>
+                <div class="stat-row"><span>Last result</span><b class="num" id="rouLastOut">—</b></div>
+              </div>
+            </div>
+            <div class="stage roulette-stage" id="rouletteStage">
+              <div class="roulette-history" id="rouHistory">
+                <span class="hlabel">Recent Numbers</span>
+                <span class="hempty">No spins yet — your last 15 results land here.</span>
+              </div>
+              <div class="roulette-cam-viewport" id="rouCamViewport">
+                <div class="roulette-cam" id="rouCam">
+                  <div class="roulette-wheel-wrap">
+                    <svg id="rouWheelSvg" viewBox="-170 -170 340 340" role="img" aria-label="European roulette wheel"></svg>
+                    <div class="roulette-pointer" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="roulette-banner" id="rouBanner" role="status"></div>
+                <div class="roulette-winbadge" id="rouWinBadge" role="status"></div>
+              </div>
+              <div class="roulette-board" id="rouBoard" aria-label="Roulette betting board"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== CHICKEN ========== -->
+        <section class="game-view" id="view-chicken">
+          <button class="back-btn" data-open="lobby">← Back to Lobby</button>
+          <div class="game-head">
+            <h1>Chicken</h1><span class="orig">Apex Original</span>
+            <p>Guide the chicken across the highway one lane at a time. Every safe lane raises your multiplier — cash out before traffic ends the run. Hazard lanes are locked in before the round starts.</p>
+          </div>
+          <div class="game-layout">
+            <div class="panel">
+              <div class="fld">
+                <label for="chickBet">Bet Amount</label>
+                <div class="bet-row">
+                  <div class="bet-input-wrap">
+                    <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFB800"/><path d="M12 7.4 L14.1 15.2 L9.9 15.2 Z" fill="#8a5c00"/></svg>
+                    <input id="chickBet" class="num" type="number" min="0" step="10" value="100" inputmode="decimal" />
+                    <span class="cur">COINS</span>
+                  </div>
+                  <div class="quick-btns">
+                    <button class="qbtn" data-qb="chickBet" data-op="half">½</button>
+                    <button class="qbtn" data-qb="chickBet" data-op="double">2×</button>
+                    <button class="qbtn" data-qb="chickBet" data-op="max">Max</button>
+                  </div>
+                </div>
+              </div>
+              <div class="fld">
+                <label>Difficulty</label>
+                <div class="seg" id="chickDiffSeg" role="group" aria-label="Chicken difficulty">
+                  <button type="button" data-chick-diff="easy" class="active">Easy</button>
+                  <button type="button" data-chick-diff="medium">Medium</button>
+                  <button type="button" data-chick-diff="hard">Hard</button>
+                  <button type="button" data-chick-diff="expert">Expert</button>
+                </div>
+                <p class="chick-diff-info" id="chickDiffInfo"></p>
+              </div>
+              <div class="fld" style="margin:0">
+                <button class="action-btn" id="chickPlayBtn">PLAY</button>
+                <div id="chickRoundBtns" style="display:none">
+                  <button class="action-btn" id="chickNextBtn">NEXT LANE →</button>
+                  <button class="chick-cash-btn" id="chickCashBtn" disabled>CASH OUT</button>
+                </div>
+              </div>
+              <div class="stat-rows">
+                <div class="stat-row"><span>Lanes cleared</span><b class="cy num" id="chickLanesOut">0 / 24</b></div>
+                <div class="stat-row"><span>Current multiplier</span><b class="num" id="chickMultOut">1.00×</b></div>
+                <div class="stat-row"><span>Next lane pays</span><b class="gr num" id="chickNextOut">—</b></div>
+                <div class="stat-row"><span>Full crossing pays</span><b class="gd num" id="chickMaxOut">24.00×</b></div>
+                <div class="stat-row"><span>Last run</span><b class="num" id="chickLastOut">—</b></div>
+              </div>
+            </div>
+            <div class="stage chicken-stage" id="chickenStage">
+              <div class="chick-progress" id="chickProgress"><span class="hlabel">Crossing</span><span class="hempty" style="color:var(--muted2);font-size:12.5px">Pick a difficulty and hit PLAY — or tap the glowing next lane to hop.</span></div>
+              <div class="chick-viewport" id="chickViewport">
+                <div class="chick-world" id="chickWorld"></div>
+                <div class="chick-banner" id="chickBanner" role="status"></div>
+              </div>
+              <p style="color:var(--muted2);font-size:12.5px;margin:12px 2px 0" id="chickHint">Easy: 24 lanes up to 24× · Medium: 22 lanes up to 2,200× · Hard: 20 lanes up to 50,000× · Expert: 15 lanes up to 180,000×.</p>
+            </div>
+          </div>
+        </section>
+
         <!-- ========== APEX OLYMPUS ========== -->
         <section class="game-view" id="view-olympus">
           <button class="back-btn" data-open="lobby">← Back to Lobby</button>
@@ -1959,11 +2272,6 @@
           </div>
           <button type="button" class="action-btn save-profile-btn" id="saveProfileBtn">Save Profile</button>
         </div>
-        <h3>Avatar Color / Icon</h3>
-        <div class="seed-label" style="margin-top:0">Color — styles your letter badge</div>
-        <div class="swatches" id="avatarSwatches" role="group" aria-label="Avatar color"></div>
-        <div class="seed-label">Icon</div>
-        <div class="icon-opts" id="avatarIcons" role="group" aria-label="Avatar icon"></div>
         <h3>VIP Progress</h3>
         <div class="prof-vip">
           <div class="vip-top">
@@ -2300,6 +2608,8 @@
           <button class="gsheet-card" data-sheet-game="blackjack"><span class="gt">Blackjack</span><span class="gd">Beat the dealer — naturals pay 3 to 2.</span><span class="gp">PLAY →</span></button>
           <button class="gsheet-card" data-sheet-game="olympus"><span class="gt">Apex Olympus</span><span class="gd">16:9 widescreen slot — 6×5 pay-anywhere tumbles, 15 Free Spins.</span><span class="gp">PLAY →</span></button>
           <button class="gsheet-card" data-sheet-game="baccarat"><span class="gt">Baccarat</span><span class="gd">Player, Banker or Tie — closest to 9 wins.</span><span class="gp">PLAY →</span></button>
+          <button class="gsheet-card" data-sheet-game="roulette"><span class="gt">Roulette</span><span class="gd">Numbers, colors or dozens — spin for up to 36x.</span><span class="gp">PLAY →</span></button>
+          <button class="gsheet-card" data-sheet-game="chicken"><span class="gt">Chicken</span><span class="gd">Cross the highway lane by lane — cash out before traffic hits.</span><span class="gp">PLAY →</span></button>
         </div>
       </div>
     </div>
@@ -2316,6 +2626,15 @@
        localStorage under apex_updates_seen). Admin-added entries are
        stored on top of this list under apex_custom_updates. */
     const SITE_UPDATES = [
+      { version: '1.9.0', date: '2026-11-29', category: 'NEW', title: 'Chicken — New Game', changes: [
+        'Chicken joins the lobby as the 9th Apex Original: guide the chicken across a multi-lane highway, hopping lane by lane while the camera tracks the crossing — cash out before traffic ends the run.',
+        'Four difficulties: Easy (24 lanes, 1.03x up to 24x), Medium (22 lanes, 1.12x up to 2,200x), Hard (20 lanes, 1.28x up to 50,000x) and Expert (15 lanes, 1.60x up to 180,000x).',
+        'Hazard lanes are locked in before every round starts, the next lane glows so you can tap it directly, and a bust reveals every hazard on the road.'
+      ]},
+      { version: '1.8.0', date: '2026-11-29', category: 'NEW', title: 'Roulette — 8th Apex Original', changes: [
+        'European Roulette joins the lobby: single-zero wheel, a full betting board (straight numbers pay 36x, dozens and columns 3x, red/black, even/odd and high/low 2x), chip stacks, Undo, Rebet and a recent-numbers strip.',
+        'Cinematic spin camera: the view zooms in on the wheel, tracks the ball into the winning pocket with a gold glow highlight, then zooms back out to the board for your next bet.'
+      ]},
       { version: '1.7.0', date: '2026-11-29', category: 'NEW', title: 'Username & Chat Moderation + Updates Bell', changes: [
         'Strict username filter: slurs, hate speech, explicit terms and staff-impersonation names can no longer be used as usernames — including leetspeak, spacing and repeated-letter bypass attempts.',
         'The same filter now guards Live Chat, so blocked language cannot be sent in chat either.',
@@ -2958,7 +3277,6 @@
           joinedAt: (function(){ try { return localStorage.getItem('apex_joined_at') || new Date().toISOString(); } catch(e){ return new Date().toISOString(); } })(),
           betHistory: (typeof betHistory !== 'undefined' && Array.isArray(betHistory)) ? betHistory : [],
           redeemedCodes: redeemed,
-          avatar: (typeof avatarState !== 'undefined') ? avatarState : undefined,
           customUsername: S.customUsername || '',
           customAvatar: S.customAvatar || { type:'google' },
           customPhotoDataUrl: S.customPhotoDataUrl || '',
@@ -2994,7 +3312,10 @@
             if (d.joinedAt) { try { localStorage.setItem('apex_joined_at', d.joinedAt); } catch(e){} }
             if (Array.isArray(d.betHistory)) { try { betHistory = d.betHistory.slice(0, 30); localStorage.setItem('apex_bet_history_v1', JSON.stringify(betHistory)); } catch(e){} }
             if (Array.isArray(d.redeemedCodes)) { try { localStorage.setItem('apex_redeemed_codes', JSON.stringify(d.redeemedCodes)); } catch(e){} }
-            if (d.avatar && typeof avatarState !== 'undefined'){ avatarState = d.avatar; try { localStorage.setItem('apex_avatar_v1', JSON.stringify(avatarState)); } catch(e){} }
+            /* Legacy avatarColor / avatarIcon / avatar fields from older
+               profiles are intentionally ignored — badges always use the
+               default purple styling and the username initial (or Google
+               photo), so stale data can never break rendering. */
             S.customUsername = (typeof d.customUsername === 'string') ? d.customUsername : '';
             S.customAvatar = (d.customAvatar && typeof d.customAvatar === 'object') ? d.customAvatar : { type:'google' };
             S.customPhotoDataUrl = (typeof d.customPhotoDataUrl === 'string') ? d.customPhotoDataUrl : '';
@@ -3304,7 +3625,6 @@
     /* ==================== PROFILE PERSISTENCE ==================== */
     const STATS_KEY = 'apex_profile_stats_v1';
     const HIST_KEY = 'apex_bet_history_v1';
-    const AVATAR_KEY = 'apex_avatar_v1';
     const GHOST_KEY = 'apex_ghost_mode';
     const JOINED_KEY = 'apex_joined_at';
     function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
@@ -3355,32 +3675,15 @@
       betHistory = betHistory.slice(0, 30);
       lsSet(HIST_KEY, JSON.stringify(betHistory));
     }
-    /* Avatar picker state */
-    const AVATAR_COLORS = [
-      { id:'violet',  css:'linear-gradient(120deg,#6D5DF6,#9B51E0)', solid:'#7B5CE0' },
-      { id:'gold',    css:'linear-gradient(120deg,#FFB800,#FF7A00)', solid:'#E79B00' },
-      { id:'emerald', css:'linear-gradient(120deg,#00C853,#00E701)', solid:'#00B248' },
-      { id:'crimson', css:'linear-gradient(120deg,#FF4D5E,#C81E3A)', solid:'#E0334A' },
-      { id:'cyan',    css:'linear-gradient(120deg,#00B8D9,#00D4FF)', solid:'#00A8CC' },
-      { id:'rose',    css:'linear-gradient(120deg,#EC407A,#9B51E0)', solid:'#D84F8E' },
-    ];
-    const AVATAR_ICONS = ['S', 'A', '★', '♦', '♠', '♥'];
-    let avatarState = { color:'violet', icon:'S' };
-    try {
-      const a = JSON.parse(lsGet(AVATAR_KEY) || 'null');
-      if (a){
-        if (AVATAR_COLORS.some(c => c.id === a.color)) avatarState.color = a.color;
-        if (AVATAR_ICONS.indexOf(a.icon) !== -1) avatarState.icon = a.icon;
-      }
-    } catch(e){}
-    function avatarColorObj(){ return AVATAR_COLORS.find(c => c.id === avatarState.color) || AVATAR_COLORS[0]; }
-    function currentAvatarSolid(){
-      const p = AVATAR_PRESETS.find(x => S.customAvatar && S.customAvatar.type === 'preset' && x.id === S.customAvatar.id);
-      return p ? p.solid : avatarColorObj().solid;
-    }
+    /* Avatar badges always use APEX.BET's default purple gradient.
+       The letter shown is the first letter of the username (or the
+       Google profile photo when signed in with Google). Any legacy
+       avatarColor / avatarIcon values stored on old profiles are
+       ignored, so they can never break rendering. */
+    const DEFAULT_AVATAR_BG = 'linear-gradient(120deg,#6D5DF6,#9B51E0)';
     function currentAvatarIcon(){
       const n = myDisplayName();
-      return n ? n.charAt(0).toUpperCase() : avatarState.icon;
+      return n ? n.charAt(0).toUpperCase() : 'P';
     }
     /* ============ CUSTOM USERNAME & AVATAR (Edit Profile) ============
        S.customUsername / S.customAvatar are the saved identity. They
@@ -3427,16 +3730,16 @@
     /* Render descriptor -> { bg, html } for any circular avatar slot. */
     function avatarRender(av){
       const n = normalizeCustomAvatar(av);
-      const c = avatarColorObj();
       if (n.type === 'custom') return { bg:'var(--input)', html:'<img src="' + n.dataUrl + '" alt="" />' };
       if (n.type === 'preset'){
         const p = AVATAR_PRESETS.find(x => x.id === n.id);
         return { bg:p.bg, html:p.svg };
       }
-      /* Google: real photo when signed in, else a crisp initial badge */
-      if (currentUser && currentUser.photoURL) return { bg:c.css, html:'<img src="' + currentUser.photoURL + '" alt="" referrerpolicy="no-referrer" />' };
+      /* Google: real photo when signed in, else a crisp initial badge
+         on the default purple gradient. */
+      if (currentUser && currentUser.photoURL) return { bg:DEFAULT_AVATAR_BG, html:'<img src="' + currentUser.photoURL + '" alt="" referrerpolicy="no-referrer" />' };
       const initial = (myDisplayName().trim().charAt(0) || 'P').toUpperCase();
-      return { bg:c.css, html:'', text:initial };
+      return { bg:DEFAULT_AVATAR_BG, html:'', text:initial };
     }
     function paintAvatarEl(el, av){
       if (!el) return;
@@ -3448,8 +3751,6 @@
     function applyAvatar(){
       paintAvatarEl($('headerAvatar'), S.customAvatar);
       paintAvatarEl($('profAvatarBig'), S.customAvatar);
-      document.querySelectorAll('#avatarSwatches .swatch').forEach(s => s.classList.toggle('active', s.dataset.color === avatarState.color));
-      document.querySelectorAll('#avatarIcons .icon-opt').forEach(s => s.classList.toggle('active', s.dataset.icon === avatarState.icon));
     }
 
     /* ==================== SOUND ENGINE ==================== */
@@ -3556,6 +3857,7 @@
          the wallet changes (rain, admin, payouts). */
       try { if (typeof bjSyncChips === 'function') bjSyncChips(); } catch(e){}
       try { if (typeof bacSyncChips === 'function') bacSyncChips(); } catch(e){}
+      try { if (typeof rouSyncControls === 'function') rouSyncControls(); } catch(e){}
       try { if (typeof olySyncControls === 'function') olySyncControls(); } catch(e){}
     }
     /* ============ BET VALIDATION (all games) — SINGLE SOURCE OF TRUTH ============
@@ -3855,38 +4157,7 @@
     function closeProfileModal(){ $('profileBack').classList.remove('open'); }
     $('profileClose').addEventListener('click', closeProfileModal);
     $('profileBack').addEventListener('click', e => { if (e.target === $('profileBack')) closeProfileModal(); });
-    /* Avatar picker wiring */
-    (function buildAvatarPicker(){
-      const sw = $('avatarSwatches');
-      AVATAR_COLORS.forEach(c => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'swatch'; b.dataset.color = c.id;
-        b.style.background = c.css;
-        b.setAttribute('aria-label', 'Avatar color ' + c.id);
-        b.addEventListener('click', () => {
-          avatarState.color = c.id;
-          lsSet(AVATAR_KEY, JSON.stringify(avatarState));
-          saveUserData();
-          applyAvatar(); Sound.click();
-        });
-        sw.appendChild(b);
-      });
-      const io = $('avatarIcons');
-      AVATAR_ICONS.forEach(ic => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'icon-opt'; b.dataset.icon = ic;
-        b.textContent = ic;
-        b.setAttribute('aria-label', 'Avatar icon ' + ic);
-        b.addEventListener('click', () => {
-          avatarState.icon = ic;
-          lsSet(AVATAR_KEY, JSON.stringify(avatarState));
-          saveUserData();
-          applyAvatar(); Sound.click();
-        });
-        io.appendChild(b);
-      });
-      applyAvatar();
-    })();
+    applyAvatar();
     /* ============ EDIT PROFILE — username + avatar selector ============
        The picker edits a PENDING copy; nothing goes live until Save.
        Save validates the username (3–16 chars, [a-zA-Z0-9_]), commits
@@ -6977,6 +7248,693 @@
     bacRenderFastToggle();
     bacBuildShoe();
     bacRender();
+
+    /* ==================== ROULETTE — EUROPEAN SINGLE-ZERO ====================
+       Apex Original wheel game on the standard European layout
+       (ROU_ORDER is the real clockwise pocket sequence, single green
+       0). Betting board: straight numbers 0-36 pay 36x total return,
+       dozens and 2-to-1 columns pay 3x, red/black, even/odd and
+       1-18/19-36 pay 2x. Chips 1 / 5 / 25 / 100 / 500 / MAX are
+       selected in the panel, then tapped onto any board spot (stacks
+       accumulate per spot); right-click or Remove mode takes the last
+       chip off a spot, Undo Last / Clear Bets / Rebet mirror the
+       other table games. SPIN funnels the total wager through
+       placeBet() — auth gate, strict balance check, synchronous
+       deduct — before the wheel moves, and settle() runs exactly
+       once when the ball lands (credits the payout, records stats
+       and history, pushes the round to Firebase /liveBets).
+       Camera: on SPIN the wheel viewport zooms to scale(1.55)
+       (1.45 on mobile) with cubic-bezier easing inside an
+       overflow:hidden frame while the board dims; during the ball's
+       deceleration the camera's transform-origin tracks the winning
+       pocket's live screen position, the pocket flashes with a gold
+       glow ring, a floating badge shows the winning number and
+       color, and after a ~1.9s hold on the payout the camera zooms
+       back out to the full table. rou.spinning locks every control
+       from SPIN until the zoom-out completes. */
+    const ROU_ORDER = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+    const ROU_REDS = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+    function rouColorOf(n){ return n === 0 ? 'green' : ROU_REDS.has(n) ? 'red' : 'black'; }
+    const ROU_CHIPS = [
+      { v:1,     label:'1',   color:'#64748B' },
+      { v:5,     label:'5',   color:'#DC2626' },
+      { v:25,    label:'25',  color:'#059669' },
+      { v:100,   label:'100', color:'#111827' },
+      { v:500,   label:'500', color:'#7C3AED' },
+      { v:'MAX', label:'MAX', color:'#B45309' }
+    ];
+    const ROU_SPOTS = {};
+    (function(){
+      const range = (a, b) => { const o = []; for (let i = a; i <= b; i++) o.push(i); return o; };
+      for (let n = 0; n <= 36; n++) ROU_SPOTS['n' + n] = { mult:36, nums:[n] };
+      ROU_SPOTS.colTop  = { mult:3, nums: range(1,36).filter(n => n % 3 === 0) };
+      ROU_SPOTS.colMid  = { mult:3, nums: range(1,36).filter(n => n % 3 === 2) };
+      ROU_SPOTS.colBot  = { mult:3, nums: range(1,36).filter(n => n % 3 === 1) };
+      ROU_SPOTS.dozen1  = { mult:3, nums: range(1,12) };
+      ROU_SPOTS.dozen2  = { mult:3, nums: range(13,24) };
+      ROU_SPOTS.dozen3  = { mult:3, nums: range(25,36) };
+      ROU_SPOTS.red     = { mult:2, nums: Array.from(ROU_REDS) };
+      ROU_SPOTS.black   = { mult:2, nums: range(1,36).filter(n => !ROU_REDS.has(n)) };
+      ROU_SPOTS.even    = { mult:2, nums: range(1,36).filter(n => n % 2 === 0) };
+      ROU_SPOTS.odd     = { mult:2, nums: range(1,36).filter(n => n % 2 === 1) };
+      ROU_SPOTS.low     = { mult:2, nums: range(1,18) };
+      ROU_SPOTS.high    = { mult:2, nums: range(19,36) };
+      Object.keys(ROU_SPOTS).forEach(k => { ROU_SPOTS[k].set = new Set(ROU_SPOTS[k].nums); });
+    })();
+    const rou = {
+      bets: {}, order: [], selected: 100, spinning: false,
+      history: [], lastBets: null, removeMode: false,
+      wheelAngle: 0, ballAngle: 0
+    };
+    function rouBetTotal(){ let t = 0; for (const k in rou.bets) rou.bets[k].forEach(v => { t += v; }); return t; }
+    function rouSpotTotal(k){ return (rou.bets[k] || []).reduce((a, v) => a + v, 0); }
+    function rouShort(v){ return v >= 1000 ? (Math.round(v / 100) / 10) + 'k' : String(v); }
+    function rouCellHTML(key, label, aria, cls, col, row, rowSpan){
+      return '<button type="button" class="rou-cell ' + cls + '" data-key="' + key + '" style="grid-column:' + col + ';grid-row:' + row + (rowSpan ? ' / span ' + rowSpan : '') + '" aria-label="Bet on ' + aria + '">' + label + '<span class="cell-chip" style="display:none"><i></i></span></button>';
+    }
+    function rouBuildBoard(){
+      let h = rouCellHTML('n0', '0', '0', 'zero', 1, 1, 3);
+      for (let n = 1; n <= 36; n++){
+        const j = Math.ceil(n / 3);
+        const row = n % 3 === 0 ? 1 : (n % 3 === 2 ? 2 : 3);
+        h += rouCellHTML('n' + n, String(n), String(n), rouColorOf(n), j + 1, row, 0);
+      }
+      h += rouCellHTML('colTop', '2 to 1', 'top column, pays 3x', 'outside', 14, 1, 0);
+      h += rouCellHTML('colMid', '2 to 1', 'middle column, pays 3x', 'outside', 14, 2, 0);
+      h += rouCellHTML('colBot', '2 to 1', 'bottom column, pays 3x', 'outside', 14, 3, 0);
+      h += rouCellHTML('dozen1', '1st 12', 'first dozen, pays 3x', 'outside', '2 / span 4', 4, 0);
+      h += rouCellHTML('dozen2', '2nd 12', 'second dozen, pays 3x', 'outside', '6 / span 4', 4, 0);
+      h += rouCellHTML('dozen3', '3rd 12', 'third dozen, pays 3x', 'outside', '10 / span 4', 4, 0);
+      h += rouCellHTML('low', '1–18', 'low 1 to 18, pays 2x', 'outside', '2 / span 2', 5, 0);
+      h += rouCellHTML('even', 'Even', 'even, pays 2x', 'outside', '4 / span 2', 5, 0);
+      h += rouCellHTML('red', '<span class="diamond" style="color:#FF5B74">◆</span>Red', 'red, pays 2x', 'outside', '6 / span 2', 5, 0);
+      h += rouCellHTML('black', '<span class="diamond" style="color:#B9B4D0">◆</span>Black', 'black, pays 2x', 'outside', '8 / span 2', 5, 0);
+      h += rouCellHTML('odd', 'Odd', 'odd, pays 2x', 'outside', '10 / span 2', 5, 0);
+      h += rouCellHTML('high', '19–36', 'high 19 to 36, pays 2x', 'outside', '12 / span 2', 5, 0);
+      $('rouBoard').innerHTML = h;
+    }
+    function rouPt(r, aDeg){ const a = aDeg * Math.PI / 180; return [r * Math.sin(a), -r * Math.cos(a)]; }
+    function rouWedge(rO, rI, a0, a1){
+      const p0 = rouPt(rO, a0), p1 = rouPt(rO, a1), p2 = rouPt(rI, a1), p3 = rouPt(rI, a0);
+      const f = p => p[0].toFixed(2) + ' ' + p[1].toFixed(2);
+      return 'M' + f(p0) + ' A' + rO + ' ' + rO + ' 0 0 1 ' + f(p1) + ' L' + f(p2) + ' A' + rI + ' ' + rI + ' 0 0 0 ' + f(p3) + ' Z';
+    }
+    function rouBuildWheel(){
+      const seg = 360 / 37;
+      let h = '<defs>'
+        + '<radialGradient id="rouHub" cx="38%" cy="32%" r="80%"><stop offset="0%" stop-color="#3B2A6E"/><stop offset="60%" stop-color="#241657"/><stop offset="100%" stop-color="#150D33"/></radialGradient>'
+        + '<linearGradient id="rouGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE9A8"/><stop offset="50%" stop-color="#FFB800"/><stop offset="100%" stop-color="#B45309"/></linearGradient>'
+        + '<radialGradient id="rouBallG" cx="35%" cy="30%" r="85%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#CBD5E1"/></radialGradient>'
+        + '</defs>';
+      h += '<circle r="167" fill="#120B2A" stroke="url(#rouGold)" stroke-width="7"/>';
+      h += '<circle r="158" fill="none" stroke="rgba(255,211,77,.35)" stroke-width="1.5"/>';
+      h += '<circle r="150" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="13"/>';
+      h += '<g id="rouWheelG">';
+      ROU_ORDER.forEach((n, i) => {
+        const a0 = i * seg, a1 = (i + 1) * seg, c = (i + .5) * seg;
+        const col = rouColorOf(n);
+        const fill = col === 'green' ? '#0A8A44' : col === 'red' ? '#C0273B' : '#17141F';
+        const tp = rouPt(130, c);
+        h += '<path class="rou-pocket" data-pocket="' + i + '" fill="' + fill + '" d="' + rouWedge(149, 110, a0 + .35, a1 - .35) + '"/>';
+        h += '<text class="rou-pocket-num" data-pocket-num="' + i + '" x="' + tp[0].toFixed(2) + '" y="' + tp[1].toFixed(2) + '" transform="rotate(' + c.toFixed(2) + ' ' + tp[0].toFixed(2) + ' ' + tp[1].toFixed(2) + ')">' + n + '</text>';
+      });
+      h += '<circle r="106" fill="url(#rouHub)" stroke="url(#rouGold)" stroke-width="3"/>';
+      h += '<g stroke="#FFD34D" stroke-width="9" stroke-linecap="round" opacity=".9"><line x1="0" y1="-88" x2="0" y2="88"/><line x1="-88" y1="0" x2="88" y2="0"/></g>';
+      h += '<circle r="30" fill="url(#rouGold)" stroke="#FFE9A8" stroke-width="2"/>';
+      h += '<text y="1" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="12" fill="#3A2700" text-anchor="middle" dominant-baseline="central">APEX</text>';
+      h += '</g>';
+      [45, 135, 225, 315].forEach(a => { const p = rouPt(158, a); h += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="#FFD34D" stroke="#B45309" stroke-width="1"/>'; });
+      /* The ball group is appended LAST in the SVG, so it paints above
+         the wheel slices, hub and rim graphics and can never hide
+         behind them. 12-unit diameter (≈12px at full size), bright
+         white with a dark drop shadow + soft white halo so it reads
+         clearly against red, black and green pockets alike. */
+      h += '<g id="rouBallG"><circle id="rouBall" cx="0" cy="-150" r="6" fill="url(#rouBallG)" stroke="#334155" stroke-width="1" style="filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.9)) drop-shadow(0 0 3px rgba(255,255,255,.85))"/></g>';
+      $('rouWheelSvg').innerHTML = h;
+    }
+    function rouRenderHistory(){
+      const el = $('rouHistory');
+      if (!el) return;
+      if (!rou.history.length){
+        el.innerHTML = '<span class="hlabel">Recent Numbers</span><span class="hempty">No spins yet — your last 15 results land here.</span>';
+        return;
+      }
+      el.innerHTML = '<span class="hlabel">Recent Numbers</span>' + rou.history.map((n, i) =>
+        '<span class="rnum ' + rouColorOf(n) + (i === 0 ? ' latest' : '') + '">' + n + '</span>').join('');
+    }
+    function rouHideResult(){
+      const b = $('rouBanner'); if (b) b.className = 'roulette-banner';
+      const wb = $('rouWinBadge'); if (wb) wb.className = 'roulette-winbadge';
+      document.querySelectorAll('#rouBoard .rou-cell.win-flash').forEach(c => c.classList.remove('win-flash'));
+      document.querySelectorAll('.rou-pocket.win, .rou-pocket-num.win').forEach(el => el.classList.remove('win'));
+    }
+    function rouSyncBoard(){
+      document.querySelectorAll('#rouBoard .rou-cell').forEach(cell => {
+        const t = rouSpotTotal(cell.dataset.key);
+        const chip = cell.querySelector('.cell-chip');
+        if (chip){
+          if (t > 0){ chip.style.display = 'flex'; chip.querySelector('i').textContent = rouShort(t); }
+          else chip.style.display = 'none';
+        }
+        cell.disabled = rou.spinning;
+      });
+    }
+    function rouSyncControls(){
+      const total = rouBetTotal();
+      const out = $('rouTotalOut'); if (out) out.textContent = fmtCoins(total);
+      const spin = $('rouSpinBtn'); if (spin) spin.disabled = rou.spinning || total <= 0;
+      const remaining = S.balance - total;
+      document.querySelectorAll('.rou-chip').forEach(btn => {
+        const raw = btn.dataset.val;
+        btn.classList.toggle('sel', String(rou.selected) === raw);
+        const v = raw === 'MAX' ? null : parseInt(raw, 10);
+        btn.disabled = rou.spinning || (v === null ? remaining <= 0 : v > remaining);
+      });
+      const ub = $('rouUndoBtn'); if (ub) ub.disabled = rou.spinning || !rou.order.length;
+      const cb = $('rouClearBtn'); if (cb) cb.disabled = rou.spinning || total <= 0;
+      const rb = $('rouRebetBtn'); if (rb) rb.disabled = rou.spinning || !rou.lastBets;
+      const rm = $('rouRemoveBtn'); if (rm) rm.disabled = rou.spinning;
+      rouSyncBoard();
+    }
+    function rouPlace(key){
+      if (rou.spinning) return;
+      let v = rou.selected;
+      if (v === 'MAX'){
+        v = Math.floor(S.balance - rouBetTotal());
+        if (!(v > 0)){ toast('Insufficient Coins — nothing left to stake.', 'red'); Sound.thud(); return; }
+      }
+      if (rouBetTotal() + v > S.balance){
+        toast('Insufficient Coins — that chip would take your bet past your ' + fmt(S.balance) + ' Coin balance.', 'red');
+        Sound.thud();
+        return;
+      }
+      (rou.bets[key] = rou.bets[key] || []).push(v);
+      rou.order.push({ key: key, v: v });
+      Sound.chipClink();
+      rouHideResult();
+      rouSyncControls();
+    }
+    function rouRemove(key){
+      if (rou.spinning) return;
+      const arr = rou.bets[key];
+      if (!arr || !arr.length) return;
+      const v = arr.pop();
+      for (let i = rou.order.length - 1; i >= 0; i--){
+        if (rou.order[i].key === key && rou.order[i].v === v){ rou.order.splice(i, 1); break; }
+      }
+      Sound.chipClink();
+      rouSyncControls();
+    }
+    function rouUndo(){
+      if (rou.spinning) return;
+      const last = rou.order.pop();
+      if (!last) return;
+      const arr = rou.bets[last.key];
+      if (arr){ const ix = arr.lastIndexOf(last.v); if (ix >= 0) arr.splice(ix, 1); }
+      Sound.chipClink();
+      rouSyncControls();
+    }
+    function rouClear(){
+      if (rou.spinning) return;
+      if (!rouBetTotal()) return;
+      rou.bets = {}; rou.order = [];
+      Sound.chipClink();
+      rouSyncControls();
+    }
+    function rouRebet(){
+      if (rou.spinning) return;
+      if (!rou.lastBets){ toast('No previous Roulette bet to repeat yet.', 'gold'); return; }
+      let t = 0; for (const k in rou.lastBets) rou.lastBets[k].forEach(v => { t += v; });
+      if (t > S.balance){
+        toast('Insufficient Coins — repeating that bet needs ' + fmtCoins(t) + '.', 'red');
+        Sound.thud();
+        return;
+      }
+      rou.bets = {}; rou.order = [];
+      for (const k in rou.lastBets){
+        rou.bets[k] = rou.lastBets[k].slice();
+        rou.lastBets[k].forEach(v => rou.order.push({ key: k, v: v }));
+      }
+      Sound.chipClink();
+      setTimeout(() => Sound.chipClink(), 110);
+      rouHideResult();
+      rouSyncControls();
+    }
+    function rouSpin(){
+      if (rou.spinning) return;
+      const total = rouBetTotal();
+      if (!(total > 0)){ toast('Place a chip on the board first.', 'gold'); return; }
+      const placed = placeBet(total, 'Roulette', null);
+      if (placed === false) return;
+      const snap = {};
+      for (const k in rou.bets) snap[k] = rou.bets[k].slice();
+      rou.lastBets = snap;
+      rou.spinning = true;
+      rouHideResult();
+      rouSyncControls();
+      const seg = 360 / 37;
+      const winIdx = Math.floor(Math.random() * 37);
+      const winNum = ROU_ORDER[winIdx];
+      const viewport = $('rouCamViewport'), cam = $('rouCam'), board = $('rouBoard');
+      cam.style.transformOrigin = '50% 50%';
+      viewport.classList.add('zoomed');
+      board.classList.add('dim');
+      Sound.tone(150, .55, 'triangle', .06, 0, 80);
+      Sound.tone(900, .3, 'sine', .04, .05, 300);
+      const wheelG = $('rouWheelG'), ballG = $('rouBallG'), ball = $('rouBall');
+      const center = (winIdx + .5) * seg;
+      const wStart = rou.wheelAngle;
+      const wDelta = (((-center - wStart) % 360) + 360) % 360;
+      const wFinal = wStart + 360 * 3 + wDelta;
+      const bStart = rou.ballAngle;
+      const bMod = ((bStart % 360) + 360) % 360;
+      const bFinal = bStart - 360 * 5 - bMod;
+      const dur = S.animations ? 4600 : 800;
+      const t0 = performance.now();
+      let lastTick = null;
+      function frame(now){
+        const p = Math.min(1, (now - t0) / dur);
+        const ew = 1 - Math.pow(1 - p, 3);
+        const eb = 1 - Math.pow(1 - p, 4);
+        const wA = wStart + (wFinal - wStart) * ew;
+        const bA = bStart + (bFinal - bStart) * eb;
+        wheelG.setAttribute('transform', 'rotate(' + wA.toFixed(2) + ')');
+        ballG.setAttribute('transform', 'rotate(' + bA.toFixed(2) + ')');
+        /* Ball orbit: it races around the outer rim (r=150) in the
+           opposite direction to the wheel for the first ~45% of the
+           spin (~2s at full duration), then spirals inward with a
+           decaying bounce until it locks onto the winning pocket's
+           centre radius (r=130) at the exact top-pointer angle. */
+        const rp = p < .45 ? 0 : (p - .45) / .55;
+        const rEase = 1 - Math.pow(1 - rp, 2);
+        let r = 150 - 20 * rEase;
+        if (rp > 0 && rp < 1) r += Math.sin(rp * Math.PI * 3) * 2.2 * (1 - rp);
+        ball.setAttribute('cy', (-r).toFixed(2));
+        const ti = Math.floor(bA / seg);
+        if (ti !== lastTick){ lastTick = ti; if (p < .97) Sound.spinTick(); }
+        if (p >= .3){
+          const ps = (center + wA) * Math.PI / 180;
+          cam.style.transformOrigin = (50 + 36 * Math.sin(ps)).toFixed(1) + '% ' + (50 - 36 * Math.cos(ps)).toFixed(1) + '%';
+        }
+        if (p < 1) requestAnimationFrame(frame);
+        else rouFinishSpin(winIdx, winNum, snap, placed, wFinal, bFinal);
+      }
+      requestAnimationFrame(frame);
+    }
+    function rouFinishSpin(winIdx, winNum, snap, totalBet, wFinal, bFinal){
+      /* Store angles normalized to [0,360) — visually identical to the
+         raw finals (all rotations are mod 360), keeps values bounded
+         across hundreds of spins. */
+      rou.wheelAngle = ((wFinal % 360) + 360) % 360;
+      rou.ballAngle = ((bFinal % 360) + 360) % 360;
+      const col = rouColorOf(winNum);
+      let payout = 0;
+      for (const k in snap){
+        const def = ROU_SPOTS[k];
+        if (def && def.set.has(winNum)) payout += snap[k].reduce((a, v) => a + v, 0) * def.mult;
+      }
+      payout = Math.round(payout * 100) / 100;
+      const pk = document.querySelector('.rou-pocket[data-pocket="' + winIdx + '"]');
+      const pn = document.querySelector('.rou-pocket-num[data-pocket-num="' + winIdx + '"]');
+      if (pk) pk.classList.add('win');
+      if (pn) pn.classList.add('win');
+      const cell = document.querySelector('#rouBoard .rou-cell[data-key="n' + winNum + '"]');
+      if (cell) cell.classList.add('win-flash');
+      Sound.thud();
+      setTimeout(() => Sound.chipClink(), 90);
+      rou.history.unshift(winNum);
+      if (rou.history.length > 15) rou.history.length = 15;
+      rouRenderHistory();
+      settle(payout, totalBet, 'Roulette');
+      const net = Math.round((payout - totalBet) * 100) / 100;
+      const colName = col === 'green' ? 'GREEN' : col === 'red' ? 'RED' : 'BLACK';
+      let sub;
+      if (net > 0) sub = '+' + fmt(net) + ' Coins';
+      else if (net < 0) sub = '−' + fmt(Math.abs(net)) + ' Coins';
+      else sub = 'Bet returned';
+      const b = $('rouBanner');
+      b.innerHTML = winNum + ' ' + colName + '<span class="sub' + (net < 0 ? ' neg' : '') + '">' + (net > 0 ? 'You won ' + fmt(payout) + ' Coins' : sub) + '</span>';
+      b.className = 'roulette-banner show';
+      const wb = $('rouWinBadge');
+      wb.innerHTML = '<span class="wb-num ' + col + '">' + winNum + '</span><span class="wb-txt">' + winNum + ' ' + colName + '<small' + (net < 0 ? ' class="neg"' : '') + '>' + sub + '</small></span>';
+      wb.className = 'roulette-winbadge show';
+      $('rouLastOut').textContent = winNum + ' ' + colName + ' (' + (net >= 0 ? '+' : '−') + fmt(Math.abs(net)) + ')';
+      if (net > 0) Sound.coinCascade(payout >= totalBet * 5);
+      else if (net === 0) Sound.pop();
+      /* Hold on the winning pocket for ~1.9s while the payout shows,
+         then zoom back out to the full table and clear the board for
+         the next bet (Rebet restores the last layout). */
+      setTimeout(() => {
+        $('rouCamViewport').classList.remove('zoomed');
+        $('rouBoard').classList.remove('dim');
+        rou.bets = {}; rou.order = [];
+        rou.spinning = false;
+        rouSyncControls();
+      }, 1900);
+    }
+    /* Chip selector — values 1 / 5 / 25 / 100 / 500 / MAX. */
+    $('rouChipRow').innerHTML = ROU_CHIPS.map(c =>
+      '<button class="rou-chip" type="button" data-val="' + c.v + '" style="--chip:' + c.color +
+      '" aria-label="Select ' + c.label + ' Coin chip"><span>' + c.label + '</span></button>').join('');
+    document.querySelectorAll('.rou-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (rou.spinning) return;
+        rou.selected = btn.dataset.val === 'MAX' ? 'MAX' : parseInt(btn.dataset.val, 10);
+        Sound.click();
+        rouSyncControls();
+      });
+    });
+    /* Board taps are delegated — cells are built once by rouBuildBoard. */
+    $('rouBoard').addEventListener('click', e => {
+      const cell = e.target && e.target.closest ? e.target.closest('.rou-cell') : null;
+      if (!cell) return;
+      if (rou.removeMode) rouRemove(cell.dataset.key);
+      else rouPlace(cell.dataset.key);
+    });
+    $('rouBoard').addEventListener('contextmenu', e => {
+      const cell = e.target && e.target.closest ? e.target.closest('.rou-cell') : null;
+      if (!cell) return;
+      e.preventDefault();
+      rouRemove(cell.dataset.key);
+    });
+    $('rouUndoBtn').addEventListener('click', rouUndo);
+    $('rouClearBtn').addEventListener('click', rouClear);
+    $('rouRebetBtn').addEventListener('click', rouRebet);
+    $('rouRemoveBtn').addEventListener('click', () => {
+      rou.removeMode = !rou.removeMode;
+      const b = $('rouRemoveBtn');
+      b.classList.toggle('on', rou.removeMode);
+      b.setAttribute('aria-pressed', rou.removeMode ? 'true' : 'false');
+      b.textContent = rou.removeMode ? 'Remove: On' : 'Remove: Off';
+      Sound.click();
+    });
+    $('rouSpinBtn').addEventListener('click', rouSpin);
+    rouBuildWheel();
+    rouBuildBoard();
+    rouRenderHistory();
+    rouSyncControls();
+
+    /* ==================== CHICKEN — HIGHWAY CROSSING ====================
+       Lane-by-lane crossing game. Four difficulties, each with a fixed
+       lane count and a geometric multiplier ladder from the first lane
+       to a full crossing (Easy 1.03x → 24x over 24 lanes, Medium
+       1.12x → 2,200x over 22, Hard 1.28x → 50,000x over 20, Expert
+       1.60x → 180,000x over 15). Fairness: hazard lanes are generated
+       BEFORE the first hop, at round start, with per-lane hazard
+       probabilities derived from the ladder itself — the chance of
+       still being alive after k lanes is exactly 0.97 / mult(k), so
+       cashing out on any lane returns a flat 97% RTP and the displayed
+       multipliers are the true odds. PLAY funnels through placeBet()
+       (auth gate, strict balance check, synchronous deduct) and
+       settle() runs exactly once — on Cash Out / full crossing with
+       the payout, or on a bust with 0 — crediting the balance,
+       recording stats and pushing the round to Firebase /liveBets.
+       Sounds go through the shared Sound engine (mute respected). */
+    const CHICK_DIFFS = {
+      easy:   { label:'Easy',   lanes:24, first:1.03, max:24 },
+      medium: { label:'Medium', lanes:22, first:1.12, max:2200 },
+      hard:   { label:'Hard',   lanes:20, first:1.28, max:50000 },
+      expert: { label:'Expert', lanes:15, first:1.60, max:180000 }
+    };
+    const CHICK_EDGE = 0.97;
+    const CHICK_CHECK_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9FFEE" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+    const CHICK_HAZ_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF8A94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v2.5M20 16v2.5M5 16l1.6-5.2A2 2 0 0 1 8.5 9.4h7a2 2 0 0 1 1.9 1.4L19 16"/><path d="M3.5 16h17"/><circle cx="7.5" cy="18.5" r="1.6" fill="#FF8A94"/><circle cx="16.5" cy="18.5" r="1.6" fill="#FF8A94"/></svg>';
+    const CHICK_SVG = '<div class="chick-bob"><svg viewBox="0 0 72 72" width="100%" height="100%" fill="none" aria-hidden="true">'
+      + '<path d="M14 26c-5-5.5-12-7-17-5.5 3 2.2 4.8 4.8 5.6 8C5.5 28 9.5 26.8 14 26z" fill="#E4DCFF" transform="translate(6 4)"/>'
+      + '<ellipse cx="34" cy="40" rx="20" ry="15.5" fill="#FFF7E0" stroke="#FFB800" stroke-width="2.5"/>'
+      + '<path d="M24 34c4.5-3.5 11-3.5 15.5 0-2 4.5-6 6.8-9.5 6.8S26 38.5 24 34z" fill="#E4DCFF" opacity=".85"/>'
+      + '<circle cx="52" cy="28" r="10" fill="#FFF7E0" stroke="#FFB800" stroke-width="2.5"/>'
+      + '<circle cx="46.5" cy="17.5" r="3.2" fill="#FF4D5E"/><circle cx="52" cy="15.5" r="3.6" fill="#FF4D5E"/><circle cx="57.5" cy="17.5" r="3" fill="#FF4D5E"/>'
+      + '<path d="M61.5 26 69 28.8l-7.5 3.6z" fill="#F59E0B"/>'
+      + '<circle cx="54.5" cy="27" r="1.9" fill="#17141F"/>'
+      + '<path d="M29 55.5v6M40 55.5v6" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>'
+      + '</svg></div>';
+    const CHICK_CAR_COLORS = ['#DC2626', '#6D5DF6', '#0EA5E9', '#F59E0B', '#059669'];
+    function chickCarSVG(color){
+      return '<svg viewBox="0 0 52 96" width="100%" height="100%" fill="none" aria-hidden="true">'
+        + '<rect x="4" y="3" width="44" height="90" rx="11" fill="' + color + '" stroke="rgba(0,0,0,.45)" stroke-width="2"/>'
+        + '<rect x="9" y="20" width="34" height="13" rx="4" fill="#BFE3FF" opacity=".9"/>'
+        + '<rect x="9" y="58" width="34" height="10" rx="4" fill="#7FB6DE" opacity=".75"/>'
+        + '<rect x="10" y="38" width="32" height="16" rx="4" fill="rgba(0,0,0,.28)"/>'
+        + '<circle cx="11" cy="8" r="3.4" fill="#FFE9A8"/><circle cx="41" cy="8" r="3.4" fill="#FFE9A8"/>'
+        + '<circle cx="11" cy="88" r="3" fill="#FF8A94"/><circle cx="41" cy="88" r="3" fill="#FF8A94"/>'
+        + '</svg>';
+    }
+    function chickFmtMult(m, shortForm){
+      if (m >= 1000){
+        if (shortForm && m >= 10000) return (Math.round(m / 100) / 10).toLocaleString('en-US') + 'k×';
+        return Math.round(m).toLocaleString('en-US') + '×';
+      }
+      return fmtX(m);
+    }
+    function chickLadder(d){
+      const out = [];
+      for (let k = 1; k <= d.lanes; k++) out.push(d.first * Math.pow(d.max / d.first, (k - 1) / (d.lanes - 1)));
+      return out;
+    }
+    const chick = { active:false, busy:false, over:false, cashed:false, bet:0, diff:'easy', step:0, ladder:[], hazards:[], laneEls:[] };
+    function chickGeom(){
+      const small = window.innerWidth <= 820;
+      return { laneW: small ? 74 : 88, curbW: small ? 86 : 104 };
+    }
+    function chickCenterX(stepIdx){
+      /* stepIdx 0 = start curb; 1..lanes = that lane (1-based). */
+      const g = chickGeom();
+      if (stepIdx <= 0) return g.curbW / 2;
+      return g.curbW + (stepIdx - 1) * g.laneW + g.laneW / 2;
+    }
+    function chickPan(stepOverride){
+      const vp = $('chickViewport'), world = $('chickWorld');
+      if (!vp || !world) return;
+      const g = chickGeom();
+      const d = CHICK_DIFFS[chick.diff];
+      const worldW = g.curbW * 2 + d.lanes * g.laneW;
+      const cx = chickCenterX(typeof stepOverride === 'number' ? stepOverride : chick.step);
+      const minT = Math.min(0, vp.clientWidth - worldW);
+      const t = clamp(vp.clientWidth * 0.42 - cx, minT, 0);
+      world.style.transform = 'translateX(' + t.toFixed(1) + 'px)';
+    }
+    function chickBuildRoad(){
+      const world = $('chickWorld');
+      const d = CHICK_DIFFS[chick.diff];
+      const ladder = chick.active || chick.ladder.length === d.lanes ? chick.ladder : chickLadder(d);
+      let h = '<div class="chick-curb"><span class="curb-label">START</span></div>';
+      for (let i = 0; i < d.lanes; i++){
+        h += '<div class="chick-lane" data-lane="' + i + '">'
+          + '<div class="chick-manhole">' + chickFmtMult(ladder[i], true) + '</div>'
+          + '<div class="chick-stamp">' + CHICK_CHECK_SVG + '</div>'
+          + '<div class="chick-hazmark">' + CHICK_HAZ_SVG + '</div>'
+          + '</div>';
+      }
+      h += '<div class="chick-finish"><span class="curb-label">FINISH</span></div>';
+      h += '<div class="chick-char" id="chickChar" style="left:' + chickCenterX(chick.step) + 'px">' + CHICK_SVG + '</div>';
+      world.innerHTML = h;
+      chick.laneEls = Array.prototype.slice.call(world.querySelectorAll('.chick-lane'));
+      chick.laneEls.forEach((el, i) => {
+        el.addEventListener('click', () => {
+          if (chick.active && !chick.busy && i === chick.step) chickStep();
+        });
+      });
+      const prog = $('chickProgress');
+      prog.innerHTML = '<span class="hlabel">Crossing</span>' + Array.prototype.map.call({ length: d.lanes }, (_, i) => '<span class="pstep" data-pstep="' + i + '"></span>').join('');
+      chickPan();
+      chickMarkNext();
+    }
+    function chickMarkNext(){
+      chick.laneEls.forEach((el, i) => el.classList.toggle('next', chick.active && !chick.over && i === chick.step));
+    }
+    function chickUpdatePanel(){
+      const d = CHICK_DIFFS[chick.diff];
+      const ladder = chick.ladder.length === d.lanes ? chick.ladder : chickLadder(d);
+      $('chickLanesOut').textContent = chick.step + ' / ' + d.lanes;
+      $('chickMultOut').textContent = chick.step > 0 ? chickFmtMult(ladder[chick.step - 1]) : '1.00×';
+      $('chickMaxOut').textContent = chickFmtMult(d.max);
+      if (chick.active && chick.step < d.lanes){
+        $('chickNextOut').textContent = chickFmtMult(ladder[chick.step]) + ' (' + fmt(chick.bet * ladder[chick.step]) + ')';
+      } else $('chickNextOut').textContent = '—';
+      const cash = $('chickCashBtn');
+      if (chick.active && chick.step > 0){
+        const payout = Math.floor(chick.bet * ladder[chick.step - 1] * 100) / 100;
+        cash.textContent = 'CASH OUT ' + chickFmtMult(ladder[chick.step - 1]) + ' — +' + fmt(payout) + ' Coins';
+        cash.disabled = chick.busy;
+      } else {
+        cash.textContent = 'CASH OUT';
+        cash.disabled = true;
+      }
+      $('chickNextBtn').disabled = !chick.active || chick.busy;
+    }
+    function chickSetDiffUI(){
+      const d = CHICK_DIFFS[chick.diff];
+      document.querySelectorAll('#chickDiffSeg button').forEach(b => b.classList.toggle('active', b.dataset.chickDiff === chick.diff));
+      $('chickDiffInfo').innerHTML = '<b>' + d.label + '</b> — ' + d.lanes + ' lanes · first lane pays <b>' + chickFmtMult(d.first) + '</b> · full crossing pays <b>' + chickFmtMult(d.max) + '</b>';
+      if (!chick.active){ chick.ladder = []; chickBuildRoad(); }
+      chickUpdatePanel();
+    }
+    function chickLockInputs(lock){
+      $('chickBet').disabled = lock;
+      document.querySelectorAll('.qbtn[data-qb="chickBet"]').forEach(b => { b.disabled = lock; });
+      document.querySelectorAll('#chickDiffSeg button').forEach(b => { b.disabled = lock; });
+    }
+    function chickShowBanner(title, sub, neg){
+      const b = $('chickBanner');
+      b.innerHTML = title + '<span class="sub' + (neg ? ' neg' : '') + '">' + sub + '</span>';
+      b.className = 'chick-banner show';
+    }
+    function chickHideBanner(){ const b = $('chickBanner'); if (b) b.className = 'chick-banner'; }
+    function chickRevealHazards(bustIdx){
+      chick.laneEls.forEach((el, i) => {
+        if (chick.hazards[i] && i !== bustIdx) el.classList.add('revealed-hazard');
+      });
+      document.querySelectorAll('#chickProgress .pstep').forEach((p, i) => {
+        if (i === bustIdx) p.classList.add('dead');
+        else if (chick.hazards[i]) p.classList.add('haz');
+      });
+    }
+    function chickEndRound(){
+      chick.active = false;
+      chickLockInputs(false);
+      $('chickPlayBtn').style.display = '';
+      $('chickRoundBtns').style.display = 'none';
+      chickMarkNext();
+      chickUpdatePanel();
+    }
+    function chickStart(){
+      if (chick.active || chick.busy) return;
+      const placed = placeBet(readBet('chickBet'), 'Chicken', 'chickBet');
+      if (placed === false) return;
+      const d = CHICK_DIFFS[chick.diff];
+      chick.bet = placed;
+      chick.ladder = chickLadder(d);
+      /* Pre-determine every lane NOW, before the first hop: lane k is a
+         hazard with probability 1 − P(k)/P(k−1), where P(k) = 0.97 /
+         mult(k) is the exact survival chance the ladder implies. */
+      chick.hazards = [];
+      let prevP = 1;
+      for (let k = 0; k < d.lanes; k++){
+        const pk = CHICK_EDGE / chick.ladder[k];
+        chick.hazards.push(Math.random() < 1 - (pk / prevP));
+        prevP = pk;
+      }
+      chick.step = 0; chick.over = false; chick.cashed = false; chick.active = true;
+      chickHideBanner();
+      chickBuildRoad();
+      chickLockInputs(true);
+      $('chickPlayBtn').style.display = 'none';
+      $('chickRoundBtns').style.display = '';
+      $('chickHint').textContent = d.label + ' run live — ' + fmt(chick.bet) + ' Coins riding. Tap NEXT LANE or the glowing lane to hop.';
+      chickUpdatePanel();
+      Sound.pop();
+    }
+    function chickStep(){
+      if (!chick.active || chick.busy || chick.over) return;
+      chick.busy = true;
+      chickUpdatePanel();
+      const idx = chick.step;
+      const ch = $('chickChar');
+      if (ch){
+        ch.style.left = chickCenterX(idx + 1) + 'px';
+        ch.classList.remove('hop'); void ch.offsetWidth; ch.classList.add('hop');
+      }
+      chickPan(idx + 1);
+      Sound.pop();
+      setTimeout(() => {
+        if (chick.hazards[idx]){ chickBust(idx); return; }
+        chick.step++;
+        const lane = chick.laneEls[idx];
+        if (lane){
+          lane.classList.add('cleared');
+          const stamp = lane.querySelector('.chick-stamp');
+          if (stamp) stamp.classList.add('on');
+        }
+        const dot = document.querySelector('#chickProgress .pstep[data-pstep="' + idx + '"]');
+        if (dot) dot.classList.add('done');
+        Sound.chime(chick.step);
+        chick.busy = false;
+        if (chick.step >= CHICK_DIFFS[chick.diff].lanes){ chickCashOut(true); return; }
+        chickPan();
+        chickMarkNext();
+        chickUpdatePanel();
+      }, S.animations ? 500 : 70);
+    }
+    function chickFeatherPoof(){
+      const world = $('chickWorld'), ch = $('chickChar');
+      if (!world || !ch) return;
+      const cx = chickCenterX(chick.step + 1), baseY = 218;
+      for (let i = 0; i < 9; i++){
+        const f = document.createElement('span');
+        f.className = 'chick-feather';
+        f.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="#FFF7E0" stroke="#E8DCC0" stroke-width="1"><path d="M20 4c-6 0-12 5-13.5 12.5L4 20l3.5-2.5C15 16 20 10 20 4z"/><path d="M7 17C10 12 14 8 18 6" stroke="#D9CBA6" fill="none"/></svg>';
+        const ang = Math.random() * Math.PI * 2, dist = 34 + Math.random() * 52;
+        f.style.left = (cx - 7) + 'px';
+        f.style.top = baseY + 'px';
+        f.style.setProperty('--fx', (Math.cos(ang) * dist).toFixed(0) + 'px');
+        f.style.setProperty('--fy', (Math.sin(ang) * dist - 22).toFixed(0) + 'px');
+        f.style.setProperty('--fr', (Math.random() * 260 - 130).toFixed(0) + 'deg');
+        world.appendChild(f);
+        requestAnimationFrame(() => f.classList.add('fly'));
+        setTimeout(() => f.remove(), 950);
+      }
+    }
+    function chickBust(idx){
+      const lane = chick.laneEls[idx];
+      const ch = $('chickChar');
+      if (lane){
+        lane.classList.add('bust');
+        const car = document.createElement('div');
+        car.className = 'chick-car ' + (idx % 2 === 0 ? 'zoom-down' : 'zoom-up');
+        car.innerHTML = chickCarSVG(CHICK_CAR_COLORS[idx % CHICK_CAR_COLORS.length]);
+        lane.appendChild(car);
+        setTimeout(() => car.remove(), 700);
+      }
+      if (ch) ch.classList.add('ko');
+      chickFeatherPoof();
+      Sound.thud();
+      Sound.tone(320, .5, 'sawtooth', .07, .02, 70);
+      chick.over = true;
+      settle(0, chick.bet, 'Chicken');
+      chickRevealHazards(idx);
+      const d = CHICK_DIFFS[chick.diff];
+      chickShowBanner('SPLAT!', 'Lane ' + (idx + 1) + ' was live traffic — −' + fmt(chick.bet) + ' Coins', true);
+      $('chickLastOut').textContent = 'Hit on lane ' + (idx + 1) + ' (' + d.label + ')';
+      $('chickHint').textContent = 'The chicken got clipped on lane ' + (idx + 1) + '. Every hazard lane is revealed above — hit PLAY to run it again.';
+      chick.busy = false;
+      setTimeout(chickEndRound, 1000);
+    }
+    function chickCashOut(auto){
+      if (!chick.active || chick.cashed || chick.step < 1) return;
+      chick.cashed = true; chick.over = true;
+      const mult = chick.ladder[chick.step - 1];
+      const payout = Math.floor(chick.bet * mult * 100) / 100;
+      settle(payout, chick.bet, 'Chicken');
+      chickRevealHazards(-1);
+      if (auto){
+        const ch = $('chickChar');
+        if (ch) ch.style.left = chickCenterX(CHICK_DIFFS[chick.diff].lanes + 1) + 'px';
+        chickPan();
+        chickShowBanner('FULL CROSSING!', '+' + fmt(payout) + ' Coins at ' + chickFmtMult(mult));
+        $('chickHint').textContent = 'The chicken made it all the way across at ' + chickFmtMult(mult) + '. Hit PLAY for another run.';
+      } else {
+        chickShowBanner('CASHED OUT', '+' + fmt(payout) + ' Coins at ' + chickFmtMult(mult));
+        $('chickHint').textContent = 'Cashed out on lane ' + chick.step + ' at ' + chickFmtMult(mult) + '. Hit PLAY for another run.';
+      }
+      $('chickLastOut').textContent = '+' + fmt(payout) + ' at ' + chickFmtMult(mult) + ' (' + CHICK_DIFFS[chick.diff].label + ')';
+      Sound.coinCascade(mult >= 5);
+      toast((auto ? 'Full crossing! ' : 'Cashed out ') + fmt(payout) + ' Coins at ' + chickFmtMult(mult), 'green');
+      chickEndRound();
+    }
+    document.querySelectorAll('#chickDiffSeg button').forEach(b => {
+      b.addEventListener('click', () => {
+        if (chick.active) return;
+        chick.diff = b.dataset.chickDiff;
+        Sound.click();
+        chickSetDiffUI();
+      });
+    });
+    $('chickPlayBtn').addEventListener('click', () => { Sound.click(); chickStart(); });
+    $('chickNextBtn').addEventListener('click', chickStep);
+    $('chickCashBtn').addEventListener('click', () => chickCashOut(false));
+    window.addEventListener('resize', () => { if ($('view-chicken').classList.contains('active')) chickPan(); });
+    chickSetDiffUI();
 
     /* ==================== APEX OLYMPUS — 16:9 WIDESCREEN CASCADE SLOT ====================
        A Stake / Rainbet-style widescreen video slot (Gates of Olympus /
