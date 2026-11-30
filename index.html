@@ -1231,6 +1231,31 @@
       .admin-status b{color:var(--gold)}
       .mgr-reset-btn{background:rgba(255,77,94,.12);border:1px solid rgba(255,77,94,.55);color:#FF8A94;font-weight:800;font-size:11.5px;border-radius:8px;padding:7px 10px;min-height:34px;cursor:pointer;white-space:nowrap}
       .mgr-reset-btn:hover{background:rgba(255,77,94,.22)}
+      /* ============ ADMIN MODERATION — BAN / UNBAN / REMOVE ACCOUNT ============ */
+      .mgr-av{width:36px;height:36px;border-radius:50%;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#6D5DF6,#9B51E0);color:#fff;font-weight:800;font-size:15px;overflow:hidden;border:1px solid var(--line)}
+      .mgr-av img{width:100%;height:100%;object-fit:cover;display:block}
+      .mgr-badge{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.06em;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:1px;text-transform:uppercase}
+      .mgr-badge-active{background:rgba(0,231,1,.14);border:1px solid rgba(0,231,1,.5);color:#4ADE80}
+      .mgr-badge-banned{background:rgba(255,77,94,.16);border:1px solid rgba(255,77,94,.6);color:#FF8A94}
+      .mgr-ban-btn{background:rgba(255,159,26,.13);border:1px solid rgba(255,159,26,.65);color:#FFB84D;font-weight:800;font-size:11.5px;border-radius:8px;padding:7px 10px;min-height:34px;cursor:pointer;white-space:nowrap}
+      .mgr-ban-btn:hover{background:rgba(255,159,26,.24)}
+      .mgr-remove-btn{background:#B91C2E;border:1px solid #E11D48;color:#fff;font-weight:800;font-size:11.5px;border-radius:8px;padding:7px 10px;min-height:34px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+      .mgr-remove-btn:hover{background:#DC2645}
+      .mgr-ban-btn.big,.mgr-remove-btn.big{font-size:14px;padding:0 18px;min-height:46px;border-radius:10px;flex:0 0 auto}
+      .mod-modal{width:min(460px,100%)}
+      .audit-feed{display:flex;flex-direction:column;gap:7px;max-height:264px;overflow-y:auto}
+      .audit-entry{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+      .audit-entry b{color:var(--text)}
+      .audit-entry .a-act{font-weight:800;letter-spacing:.04em}
+      .audit-entry .a-ban{color:#FFB84D}.audit-entry .a-unban{color:#4ADE80}.audit-entry .a-remove{color:#FF8A94}
+      .audit-entry .a-time{color:var(--muted2);font-size:11px;font-weight:700}
+      /* ============ BANNED / SUSPENDED FULL-SCREEN OVERLAY ============ */
+      #bannedOverlay{position:fixed;inset:0;z-index:950;display:none;align-items:center;justify-content:center;background:rgba(10,8,22,.97);padding:20px}
+      #bannedOverlay.show{display:flex}
+      .banned-card{max-width:440px;width:100%;text-align:center;background:linear-gradient(165deg,#2A1030 0%,#161329 60%);border:1.5px solid rgba(255,77,94,.65);border-radius:18px;padding:34px 28px;box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 34px rgba(255,77,94,.25)}
+      .banned-card h2{font-family:var(--font-disp);color:#FF8A94;margin:14px 0 8px;font-size:24px;letter-spacing:.02em}
+      .banned-card p{color:var(--muted);line-height:1.6;margin:0 0 6px}
+      .banned-reason{background:rgba(255,77,94,.1);border:1px solid rgba(255,77,94,.4);border-radius:10px;padding:11px 13px;color:#FFD7DB;font-weight:700;font-size:14px;margin:14px 0 20px;line-height:1.5}
       .rst-stat{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
       .rst-stat .k{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
       .rst-stat .v{font-family:var(--font-disp);font-size:16px;color:var(--gold);margin-top:2px}
@@ -2766,6 +2791,63 @@
           </div>
           <div class="xray-cards" id="xrayCards"></div>
         </div>
+
+        <div class="admin-sec">
+          <h3>Admin Audit Log</h3>
+          <p>Every Ban, Unban and Remove Account action taken from this panel, newest first — saved live to Firebase <b>/adminAuditLog</b>.</p>
+          <div class="audit-feed" id="adminAuditLog"><div class="empty-state">No moderation actions logged yet.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= BAN / UNBAN CONFIRM MODAL (admin only) ================= -->
+    <div class="modal-back" id="banBack">
+      <div class="modal mod-modal" role="dialog" aria-modal="true" aria-labelledby="banTitle">
+        <div class="modal-head">
+          <h2 id="banTitle">Ban Player</h2>
+          <button class="icon-btn" id="banClose" aria-label="Close ban dialog">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <p id="banText" style="margin:0 0 12px;line-height:1.55"></p>
+        <div id="banReasonWrap">
+          <label for="banReasonInput" style="display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:6px">BAN REASON (OPTIONAL)</label>
+          <input class="admin-input" id="banReasonInput" type="text" maxlength="160" value="Violated APEX.BET rules" style="width:100%" aria-label="Ban reason" autocomplete="off" />
+        </div>
+        <div class="admin-row" style="margin-top:14px">
+          <button type="button" class="mgr-ban-btn big" id="banConfirmBtn">Ban Player</button>
+          <button type="button" class="admin-add-btn" id="banCancelBtn" style="flex:0 0 auto">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= REMOVE ACCOUNT CONFIRM MODAL (admin only) ================= -->
+    <div class="modal-back" id="removeBack">
+      <div class="modal mod-modal" role="dialog" aria-modal="true" aria-labelledby="removeTitle">
+        <div class="modal-head">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF8A94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+          <h2 id="removeTitle" style="color:#FF8A94">Remove Account</h2>
+          <button class="icon-btn" id="removeClose" aria-label="Close remove dialog">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <p id="removeText" style="margin:0 0 6px;line-height:1.55"></p>
+        <p style="margin:0;line-height:1.55;color:#FF8A94;font-weight:700">This permanently deletes their profile, presence and leaderboard entry from Firebase. This cannot be undone.</p>
+        <div class="admin-row" style="margin-top:14px">
+          <button type="button" class="mgr-remove-btn big" id="removeConfirmBtn">Yes, Remove Account</button>
+          <button type="button" class="admin-add-btn" id="removeCancelBtn" style="flex:0 0 auto">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= BANNED / SUSPENDED OVERLAY (shown by the live /users listener) ================= -->
+    <div id="bannedOverlay" role="alertdialog" aria-modal="true" aria-labelledby="bannedTitle">
+      <div class="banned-card">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#FF8A94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto"><circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/></svg>
+        <h2 id="bannedTitle">Account Suspended</h2>
+        <p>Your APEX.BET account has been banned by an administrator. Games, betting and Live Chat are locked on this account.</p>
+        <div class="banned-reason">Reason: <span id="bannedReasonText">Violated APEX.BET rules</span></div>
+        <button type="button" class="admin-danger-btn" id="bannedSignOutBtn" style="width:100%">Sign Out</button>
       </div>
     </div>
 
@@ -3016,6 +3098,11 @@
        hide an active user. isUserOnline() below is the ONLY helper
        the header pill, leaderboard rows and admin lists consult. */
     let presenceMap = {};
+    /* Moderation: true while THIS account is banned (driven live by the
+       /users/{uid} listener in listenToMyUser). Gates placeBet, Live
+       Chat and presence writes, and shows the suspended overlay. */
+    let accountBanned = false;
+    let accountBanReason = '';
     let serverTimeOffsetMs = 0;
     let presenceHeartbeatTimer = null;
     let presenceExpiryTimer = null;
@@ -3287,13 +3374,52 @@
       const b = $('headerOnlineCount'); if (b) b.textContent = label;
       const c = $('lbOnlineCount'); if (c) c.textContent = label;
     }
+    /* ---- Real-time ban enforcement (driven by listenToMyUser) ----
+       When /users/{uid}.banned flips true — whether the player is
+       mid-session or has just signed in — the suspended overlay locks
+       the whole site: placeBet() and pushChatToDb() refuse while
+       accountBanned is set, presence writes stop, and the account is
+       marked offline. An unban flips it back and restores access
+       through the very same listener, no refresh needed. */
+    function enterBannedState(reason){
+      accountBanReason = reason || 'Violated APEX.BET rules';
+      const firstEntry = !accountBanned;
+      accountBanned = true;
+      const rt = $('bannedReasonText'); if (rt) rt.textContent = accountBanReason;
+      const ov = $('bannedOverlay'); if (ov) ov.classList.add('show');
+      if (firstEntry && currentUser && !currentUser.isDemo){
+        try { markOfflineInDb(currentUser.uid); } catch(e){}
+        try { closeAdminPanel(); } catch(e){}
+        try { closeProfileModal(); } catch(e){}
+      }
+    }
+    function exitBannedState(){
+      if (!accountBanned) return;
+      accountBanned = false;
+      accountBanReason = '';
+      const ov = $('bannedOverlay'); if (ov) ov.classList.remove('show');
+      try { setupPresence(); } catch(e){}
+      try { writePresenceOnline(true); } catch(e){}
+      toast('Your account has been reinstated — welcome back!', 'gold');
+    }
+    $('bannedSignOutBtn').addEventListener('click', () => {
+      const ov = $('bannedOverlay'); if (ov) ov.classList.remove('show');
+      accountBanned = false;
+      accountBanReason = '';
+      try { handleSignOut(); } catch(e){}
+    });
     function listenToMyUser(){
       if (myUserUnsub){ try { myUserUnsub(); } catch(e){} myUserUnsub = null; }
       if (!db || !dbRef || !dbOnValue || !currentUser || !currentUser.uid || currentUser.isDemo) return;
       try {
         myUserUnsub = dbOnValue(dbRef(db, 'users/' + currentUser.uid), function(snap){
-          if (Date.now() < suppressMySyncUntil) return;
           const d = snap.val();
+          /* Ban enforcement runs BEFORE the sync-suppression window
+             below, so a ban (or unban) lands the instant Firebase
+             pushes it — even mid-round or mid-bet. */
+          if (d && d.banned === true){ enterBannedState(d.banReason || 'Violated APEX.BET rules'); return; }
+          if (accountBanned) exitBannedState();
+          if (Date.now() < suppressMySyncUntil) return;
           if (!d) return;
           let changed = false;
           if (typeof d.balance === 'number' && Math.abs(d.balance - S.balance) > 0.001){ S.balance = d.balance; changed = true; }
@@ -3360,6 +3486,9 @@
     }
     function writePresenceOnline(force){
       if (!db || !dbRef || !dbUpdate || !currentUser || !currentUser.uid || currentUser.isDemo) return;
+      /* A banned account stays offline — heartbeats must never
+         resurrect its presence while the suspension is active. */
+      if (accountBanned) return;
       const nowMs = Date.now();
       if (!force && nowMs - lastPresenceWriteAt < 15000) return;
       lastPresenceWriteAt = nowMs;
@@ -3635,6 +3764,20 @@
         const q2 = dbQuery(dbRef(db, 'liveBets'), dbLimitToLast(25));
         dbOnValue(q2, function(snap){ try { renderLiveBetsFromDb(snap.val()); } catch(e){} });
       } catch(e){}
+      /* Admin Audit Log — moderation actions (Ban / Unban / Remove)
+         written by the Admin Panel. Feeds the feed at the bottom of
+         the panel; harmless for non-admins (the panel never renders
+         for them, and the feed element only exists inside it). */
+      try {
+        const qa = dbQuery(dbRef(db, 'adminAuditLog'), dbLimitToLast(30));
+        dbOnValue(qa, function(snap){
+          const v = snap.val() || {};
+          try {
+            auditEntries = Object.keys(v).map(k => v[k]).filter(e => e && typeof e === 'object').sort((a, b) => (+b.at || 0) - (+a.at || 0));
+          } catch(e){}
+          try { if (typeof renderAuditLog === 'function') renderAuditLog(); } catch(e){}
+        });
+      } catch(e){}
       /* Empty states show immediately if no data has arrived yet. */
       setTimeout(function(){
         try { renderLeaderboard(); } catch(e){}
@@ -3678,6 +3821,8 @@
     function pushChatToDb(text, opts){
       opts = opts || {};
       if (!currentUser) return false;
+      /* Ban lockout: a suspended account cannot post to Live Chat. */
+      if (accountBanned) return false;
       /* Chat moderation: the same strict filter as usernames guards
          every outgoing chat message (admin announcements and Coin Rain
          system posts are exempt — they are fixed staff messages). */
@@ -4378,6 +4523,8 @@
       /* Auth gate: signed-out players get the Google Sign-In modal —
          no bet, case open or round can start without an account. */
       if (!currentUser){ openAuthModal(); toast('Sign in with Google to place a bet — it takes a few seconds.', 'gold'); return false; }
+      /* Ban lockout: a suspended account cannot start any round. */
+      if (accountBanned){ toast('Your account is suspended — betting is disabled.', 'red'); Sound.thud(); return false; }
       let riskFactor = 1, allowRapid = false;
       if (typeof opts === 'number') riskFactor = opts;
       else if (opts && typeof opts === 'object'){
@@ -5626,6 +5773,7 @@
       renderAdminPromoList();
       renderMgrList();
       renderRstList();
+      try { renderAuditLog(); } catch(e){}
       $('adminBack').classList.add('open');
       Sound.click();
     }
@@ -5689,6 +5837,9 @@
             totalBets: +u.totalBets || 0,
             biggestMultiplier: +u.biggestMultiplier || 0,
             favoriteGame: u.favoriteGame || '-',
+            photoUrl: u.photoUrl || '',
+            banned: u.banned === true,
+            banReason: u.banReason || '',
             online: isUserOnline({ uid: uid, online: u.online, lastSeen: u.lastSeen }) });
         });
       } catch(e){}
@@ -5699,6 +5850,7 @@
           vipTier: S.vipTier, isVerified: effectiveVerified(), balance: S.balance,
           totalWagered: +S.totalWagered || 0, netProfit: +S.net || 0, totalBets: +S.bets || 0,
           biggestMultiplier: +S.biggestMult || 0, favoriteGame: favoriteGameCalc() || '-',
+          photoUrl: myPhotoUrlForDb(), banned: false, banReason: '',
           online: true });
       }
       list.sort((a,b) => (b.balance || 0) - (a.balance || 0));
@@ -5722,11 +5874,19 @@
         row.setAttribute('role', 'button');
         row.setAttribute('tabindex', '0');
         row.style.cssText = 'width:100%;text-align:left;cursor:pointer;color:var(--text)';
-        row.innerHTML = '<span><b style="color:var(--text)">' + escHtml(m.label) + '</b>' +
+        const statusBadge = m.banned
+          ? '<span class="mgr-badge mgr-badge-banned">Banned</span>'
+          : '<span class="mgr-badge mgr-badge-active">Active</span>';
+        const avHTML = m.photoUrl
+          ? '<span class="mgr-av"><img src="' + escHtml(m.photoUrl) + '" alt="" referrerpolicy="no-referrer" /></span>'
+          : '<span class="mgr-av">' + escHtml((m.username || 'P').charAt(0).toUpperCase()) + '</span>';
+        row.innerHTML = '<span style="display:flex;align-items:center;gap:10px;min-width:0">' + avHTML +
+          '<span style="min-width:0"><b style="color:var(--text)">' + escHtml(m.label) + '</b>' + statusBadge +
           (m.isVerified ? ' <span class="admin-tag">✓ VERIFIED</span>' : '') +
           (m.online ? ' <span style="color:var(--green);font-size:11px;font-weight:800">● online</span>' : '') +
-          '<br /><span style="font-size:11.5px">' + fmt(m.balance || 0) + ' Coins' + (m.email ? ' · ' + escHtml(m.email) : '') + '</span></span>' +
+          '<br /><span style="font-size:11.5px">' + fmt(m.balance || 0) + ' Coins' + (m.email ? ' · ' + escHtml(m.email) : '') + '<br />UID: ' + escHtml(m.uid || '') + '</span></span></span>' +
           '<span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><b>' + tierLabelHTML(m.vipTier, true) + '</b></span>';
+        const btnCol = row.lastElementChild;
         const rstBtn = document.createElement('button');
         rstBtn.type = 'button';
         rstBtn.className = 'mgr-reset-btn';
@@ -5737,7 +5897,37 @@
           if (!isAdmin()) return;
           selectRstMember(m, { arm: true });
         });
-        row.lastElementChild.appendChild(rstBtn);
+        btnCol.appendChild(rstBtn);
+        /* Moderation controls — NEVER on verified Admin accounts
+           (owner email, Apex Bet Dev tier) or the signed-in admin
+           themselves, so an admin can never ban/delete themselves. */
+        if (!isProtectedAdminMember(m)){
+          const modRow = document.createElement('span');
+          modRow.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end';
+          const banBtn = document.createElement('button');
+          banBtn.type = 'button';
+          banBtn.className = 'mgr-ban-btn';
+          banBtn.textContent = m.banned ? 'Unban' : 'Ban';
+          banBtn.setAttribute('aria-label', (m.banned ? 'Unban ' : 'Ban ') + m.username);
+          banBtn.addEventListener('click', ev => {
+            ev.stopPropagation();
+            if (!isAdmin()) return;
+            openBanModal(m);
+          });
+          const rmBtn = document.createElement('button');
+          rmBtn.type = 'button';
+          rmBtn.className = 'mgr-remove-btn';
+          rmBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Remove Account';
+          rmBtn.setAttribute('aria-label', 'Remove account for ' + m.username);
+          rmBtn.addEventListener('click', ev => {
+            ev.stopPropagation();
+            if (!isAdmin()) return;
+            openRemoveModal(m);
+          });
+          modRow.appendChild(banBtn);
+          modRow.appendChild(rmBtn);
+          btnCol.appendChild(modRow);
+        }
         row.addEventListener('click', () => selectMgrMember(m));
         row.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); selectMgrMember(m); } });
         box.appendChild(row);
@@ -5749,7 +5939,7 @@
       $('mgrPanel').style.display = '';
       $('mgrName').textContent = m.label;
       const bl = $('mgrBalanceLine');
-      if (bl) bl.innerHTML = 'Balance: <b>' + fmt(m.balance || 0) + ' Coins</b>' + (m.email ? ' · ' + escHtml(m.email) : '') + (m.online ? ' · <span style="color:var(--green)">online now</span>' : ' · offline');
+      if (bl) bl.innerHTML = 'Balance: <b>' + fmt(m.balance || 0) + ' Coins</b>' + (m.email ? ' · ' + escHtml(m.email) : '') + (m.online ? ' · <span style="color:var(--green)">online now</span>' : ' · offline') + (m.banned ? ' · <span style="color:#FF8A94;font-weight:800">BANNED</span>' + (m.banReason ? ' — ' + escHtml(m.banReason) : '') : ' · <span style="color:#4ADE80;font-weight:800">Active</span>');
       const bi = $('mgrBalanceInput'); if (bi) bi.value = (typeof m.balance === 'number' ? String(m.balance) : '');
       $('mgrVerifiedToggle').setAttribute('aria-checked', String(mgrVerified));
       $('mgrTierSelect').value = TIERS.some(t => t.name === m.vipTier) ? m.vipTier : 'Bronze';
@@ -5838,6 +6028,154 @@
       renderMgrList();
       Sound.coinCascade(false);
       toast('Admin: +10,000 Coins to ' + m.label + '.', 'gold');
+    });
+    /* ---- Moderation: Ban / Unban / Remove Account (owner-only) ----
+       Every handler re-checks isAdmin(). Verified Admin accounts —
+       the owner email, the Apex Bet Dev tier, and the currently
+       signed-in admin — are protected: their rows render no Ban /
+       Remove buttons at all, and openBanModal / openRemoveModal /
+       the confirm handlers refuse them a second time, so an admin
+       can never ban or delete themselves or another admin. */
+    function isProtectedAdminMember(m){
+      if (!m) return true;
+      if (m.isSelf) return true;
+      if (m.email && String(m.email).toLowerCase() === ADMIN_EMAIL) return true;
+      if (m.vipTier === 'Apex Bet Dev') return true;
+      return false;
+    }
+    /* ---- Admin Audit Log — Firebase /adminAuditLog is the shared
+       record (fed by the listener in startRtdbListeners); a
+       localStorage mirror keeps the feed readable in Demo/offline
+       and shows the entry instantly before the RTDB echo returns. */
+    const AUDIT_LOCAL_KEY = 'apex_admin_audit_log';
+    let auditEntries = [];
+    function loadLocalAudit(){ try { const a = JSON.parse(localStorage.getItem(AUDIT_LOCAL_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+    function renderAuditLog(){
+      const box = $('adminAuditLog');
+      if (!box) return;
+      const entries = auditEntries.length ? auditEntries : loadLocalAudit();
+      if (!entries.length){ box.innerHTML = '<div class="empty-state">No moderation actions logged yet.</div>'; return; }
+      box.innerHTML = entries.slice(0, 30).map(e => {
+        const cls = e.action === 'BAN' ? 'a-ban' : e.action === 'UNBAN' ? 'a-unban' : 'a-remove';
+        const when = e.at ? new Date(e.at).toLocaleString('en-US') : '';
+        return '<div class="audit-entry"><span class="a-act ' + cls + '">' + escHtml(e.action || '') + '</span> <b>' + escHtml(e.targetUsername || '') + '</b>' +
+          (e.reason ? ' — ' + escHtml(e.reason) : '') +
+          '<br /><span class="a-time">' + escHtml(when) + (e.adminEmail ? ' · by ' + escHtml(e.adminEmail) : '') + (e.targetUid ? ' · UID ' + escHtml(e.targetUid) : '') + '</span></div>';
+      }).join('');
+    }
+    function logAdminAction(action, m, reason){
+      const entry = { action: action, targetUid: m.uid || '', targetUsername: m.username || m.label || '', reason: reason || '', adminEmail: (currentUser && currentUser.email) || ADMIN_EMAIL, at: Date.now() };
+      try { const a = loadLocalAudit(); a.unshift(entry); localStorage.setItem(AUDIT_LOCAL_KEY, JSON.stringify(a.slice(0, 50))); } catch(e){}
+      auditEntries.unshift(entry);
+      renderAuditLog();
+      if (db && dbRef && dbPush){
+        try { dbPush(dbRef(db, 'adminAuditLog'), { action: entry.action, targetUid: entry.targetUid, targetUsername: entry.targetUsername, reason: entry.reason, adminEmail: entry.adminEmail, at: dbServerTimestamp ? dbServerTimestamp() : entry.at }); } catch(e){}
+      }
+    }
+    async function adminBanUser(m, reason){
+      const patch = { banned: true, banReason: reason, bannedAt: Date.now(), online: false, lastSeen: Date.now() };
+      if (db && dbRef && dbUpdate){
+        try { await dbUpdate(dbRef(db, 'users/' + m.uid), patch); } catch(e){}
+        if (dbSet){ try { await dbSet(dbRef(db, 'bannedUsers/' + m.uid), { username: m.username, email: m.email || '', reason: reason, bannedAt: dbServerTimestamp ? dbServerTimestamp() : Date.now(), bannedBy: (currentUser && currentUser.email) || ADMIN_EMAIL }); } catch(e){} }
+        /* Force their presence offline at once — their own client
+           also drops offline when the ban lands (see listenToMyUser). */
+        try { await dbUpdate(dbRef(db, 'presence/' + m.uid), { online: false, lastSeen: dbServerTimestamp ? dbServerTimestamp() : Date.now() }); } catch(e){}
+      }
+      if (allUsersMap[m.uid]) Object.assign(allUsersMap[m.uid], patch);
+      if (presenceMap[m.uid]) presenceMap[m.uid].online = false;
+      m.banned = true; m.banReason = reason; m.online = false;
+      logAdminAction('BAN', m, reason);
+      updateOnlineCounters();
+      Sound.thud();
+    }
+    async function adminUnbanUser(m){
+      const patch = { banned: false, banReason: '', bannedAt: null };
+      if (db && dbRef && dbUpdate){
+        try { await dbUpdate(dbRef(db, 'users/' + m.uid), patch); } catch(e){}
+        if (dbRemove){ try { await dbRemove(dbRef(db, 'bannedUsers/' + m.uid)); } catch(e){} }
+      }
+      if (allUsersMap[m.uid]) Object.assign(allUsersMap[m.uid], patch);
+      m.banned = false; m.banReason = '';
+      logAdminAction('UNBAN', m, 'Access restored');
+      Sound.pop();
+    }
+    async function adminRemoveUser(m){
+      /* Permanent: profile node, presence record and the bannedUsers
+         mirror all go — the /users listener then drops them from the
+         Leaderboard, the online counter and this member list at once.
+         (The leaderboard is derived from /users, so no separate
+         leaderboard node exists to delete.) */
+      if (db && dbRef && dbRemove){
+        try { await dbRemove(dbRef(db, 'users/' + m.uid)); } catch(e){}
+        try { await dbRemove(dbRef(db, 'presence/' + m.uid)); } catch(e){}
+        try { await dbRemove(dbRef(db, 'bannedUsers/' + m.uid)); } catch(e){}
+      }
+      try { delete allUsersMap[m.uid]; } catch(e){}
+      try { delete presenceMap[m.uid]; } catch(e){}
+      if (mgrSelected && mgrSelected.uid === m.uid){ mgrSelected = null; const p = $('mgrPanel'); if (p) p.style.display = 'none'; }
+      if (typeof rstSelected !== 'undefined' && rstSelected && rstSelected.uid === m.uid){ rstSelected = null; const rp = $('rstPreview'); if (rp) rp.style.display = 'none'; }
+      logAdminAction('REMOVE ACCOUNT', m, 'Account and data permanently deleted');
+      updateOnlineCounters();
+    }
+    /* ---- Ban / Unban confirmation modal ---- */
+    let banTarget = null;
+    function openBanModal(m){
+      if (!isAdmin() || isProtectedAdminMember(m)) return;
+      banTarget = m;
+      $('banTitle').textContent = m.banned ? 'Unban Player' : 'Ban Player';
+      $('banText').innerHTML = m.banned
+        ? 'Restore access for <b>' + escHtml(m.username) + '</b>? They will be able to play, bet and use Live Chat again immediately.'
+        : 'Ban <b>' + escHtml(m.username) + '</b>? They will be locked out of all games, betting and Live Chat immediately and shown the suspension screen with the reason below.';
+      $('banReasonWrap').style.display = m.banned ? 'none' : '';
+      if (!m.banned) $('banReasonInput').value = 'Violated APEX.BET rules';
+      $('banConfirmBtn').textContent = m.banned ? 'Unban Player' : 'Ban Player';
+      $('banBack').classList.add('open');
+      Sound.click();
+    }
+    function closeBanModal(){ $('banBack').classList.remove('open'); banTarget = null; }
+    $('banClose').addEventListener('click', closeBanModal);
+    $('banCancelBtn').addEventListener('click', closeBanModal);
+    $('banBack').addEventListener('click', e => { if (e.target === $('banBack')) closeBanModal(); });
+    $('banConfirmBtn').addEventListener('click', async () => {
+      if (!isAdmin() || !banTarget) return;
+      const m = banTarget;
+      if (isProtectedAdminMember(m)){ closeBanModal(); return; }
+      if (m.banned){
+        await adminUnbanUser(m);
+        toast('Admin: ' + m.username + ' unbanned — access restored.', 'gold');
+      } else {
+        const reason = ($('banReasonInput').value || '').trim() || 'Violated APEX.BET rules';
+        await adminBanUser(m, reason);
+        toast('Admin: ' + m.username + ' banned.', 'gold');
+      }
+      closeBanModal();
+      renderMgrList();
+      try { renderLeaderboard(); } catch(e){}
+    });
+    /* ---- Remove Account confirmation modal ---- */
+    let removeTarget = null;
+    function openRemoveModal(m){
+      if (!isAdmin() || isProtectedAdminMember(m)) return;
+      removeTarget = m;
+      $('removeText').innerHTML = 'Are you sure you want to permanently remove <b>' + escHtml(m.username) + '</b>\'s account and data?';
+      $('removeBack').classList.add('open');
+      Sound.click();
+    }
+    function closeRemoveModal(){ $('removeBack').classList.remove('open'); removeTarget = null; }
+    $('removeClose').addEventListener('click', closeRemoveModal);
+    $('removeCancelBtn').addEventListener('click', closeRemoveModal);
+    $('removeBack').addEventListener('click', e => { if (e.target === $('removeBack')) closeRemoveModal(); });
+    $('removeConfirmBtn').addEventListener('click', async () => {
+      if (!isAdmin() || !removeTarget) return;
+      const m = removeTarget;
+      if (isProtectedAdminMember(m)){ closeRemoveModal(); return; }
+      await adminRemoveUser(m);
+      closeRemoveModal();
+      renderMgrList();
+      try { renderRstList(); } catch(e){}
+      try { renderLeaderboard(); } catch(e){}
+      toast('Admin: ' + m.username + '’s account permanently removed.', 'gold');
+      Sound.thud();
     });
     /* ---- Reset Player Leaderboard Stats (owner-only) ----
        Dedicated card + the quick Reset Stats button on every Member
@@ -6746,7 +7084,14 @@
          the on-felt stack), bj.lastCombo powers REBET / REPEAT. */
       staged: [], selected: 100, betChips: [], lastCombo: [],
       extraStack: null, extraFresh: false, payoutAmt: 0, dropFresh: false,
-      repeatArmed: false
+      repeatArmed: false,
+      /* Explicit per-round WAGER LEDGER — the single source of truth
+         for how many Coins this round has deducted from the wallet:
+         baseBet at DEAL, + baseBet for the SPLIT, + the hand's stake
+         for each DOUBLE. bjFinishRound reports net from this ledger,
+         never from a re-derived sum, so split/double rounds can never
+         double-count (or under-count) the total wagered. */
+      baseBet: 0, roundWagered: 0, extraAmt: 0
     };
     /* Evolution-style chip bar denominations (left UNDO / right REPEAT
        controls are static markup around these). */
@@ -6796,11 +7141,15 @@
         html = bjSpotHTML('', bj.staged, bjStagedTotal(), false);
       } else if (bj.phase !== 'done'){
         const totalBet = bj.hands.reduce((s, h) => s + h.bet, 0);
-        html = bjSpotHTML(bj.hands.length > 1 ? 'HAND 1' : 'YOUR BET', bj.betChips, totalBet, false);
+        /* Split rounds: the first spot shows HAND 1's own stake only —
+           the combined ledger total is reported in the sidebar and
+           Last result, so the felt never reads as if Hand 1 alone
+           carries both wagers. */
+        html = bjSpotHTML(bj.hands.length > 1 ? 'HAND 1' : 'YOUR BET', bj.betChips, bj.hands.length > 1 ? bj.hands[0].bet : totalBet, false);
         if (bj.extraStack === 'double' && bj.hands.length){
-          html += bjSpotHTML('DOUBLE', bjDecompose(bj.hands[0].bet / 2), 0, bj.extraFresh);
+          html += bjSpotHTML('DOUBLE', bjDecompose(bj.extraAmt || 0), bj.extraAmt || 0, bj.extraFresh);
         } else if (bj.extraStack === 'split' && bj.hands.length > 1){
-          html += bjSpotHTML('HAND 2', bjDecompose(bj.hands[1].bet), 0, bj.extraFresh);
+          html += bjSpotHTML('HAND 2', bjDecompose(bj.hands[1].bet), bj.hands[1].bet, bj.extraFresh);
         }
         if (bj.payoutAmt > 0){
           html += bjSpotHTML('PAYOUT', bjDecompose(bj.payoutAmt), 0, true);
@@ -7080,12 +7429,16 @@
       const placed = placeBet(betAmount, 'Blackjack', null);
       if (placed === false) return;
       bj.lastBet = placed;
+      /* Ledger opens: the initial DEAL deducts baseBet exactly once. */
+      bj.baseBet = placed;
+      bj.roundWagered = placed;
       /* The staged chip combo becomes the on-felt bet stack, and is kept
          as the REBET / REPEAT combo for the next betting phase. */
       bj.betChips = bj.staged.slice();
       bj.lastCombo = bj.staged.slice();
       bj.staged = [];
       bj.extraStack = null;
+      bj.extraAmt = 0;
       bj.payoutAmt = 0;
       bj.repeatArmed = false;
       const spotsEl = $('bjSpots');
@@ -7142,6 +7495,9 @@
       const h = bj.hands[bj.activeHand];
       if (h.cards.length !== 2) return;
       if (!bjExtraStake(h.bet)){ toast('Insufficient Coins to double — you need ' + fmt(h.bet) + ' more Coins.', 'red'); Sound.thud(); bjRender(); return; }
+      /* Ledger: DOUBLE deducts this hand's stake exactly once. */
+      bj.roundWagered += h.bet;
+      bj.extraAmt = h.bet;
       h.bet *= 2; h.doubled = true;
       /* A matching second stack slides in beside the original bet stack. */
       bj.extraStack = 'double'; bj.extraFresh = true;
@@ -7161,6 +7517,10 @@
       const h = bj.hands[0];
       if (bj.hands.length > 1 || h.cards.length !== 2 || h.cards[0].rank !== h.cards[1].rank) return;
       if (!bjExtraStake(h.bet)){ toast('Insufficient Coins to split — you need ' + fmt(h.bet) + ' more Coins.', 'red'); Sound.thud(); bjRender(); return; }
+      /* Ledger: SPLIT deducts baseBet exactly once for the second hand
+         (a 2,000 Coin bet split in two has now deducted 4,000 total). */
+      bj.roundWagered += h.bet;
+      bj.extraAmt = h.bet;
       bj.busy = true;
       const second = h.cards.pop();
       bj.hands = [
@@ -7214,7 +7574,16 @@
       const dVal = bjHandValue(bj.dealer).total;
       const dBust = dVal > 21;
       const dealerNat = bjIsNatural(bj.dealer);
-      let totalPayout = 0, totalBet = 0;
+      let totalPayout = 0;
+      /* LEDGER totalBet — exactly the Coins deducted from the wallet
+         this round: baseBet (DEAL) + baseBet (SPLIT) + the hand's
+         stake per DOUBLE, tracked explicitly in bj.roundWagered at
+         each deduction point. By construction it equals the sum of
+         the hands' final stakes (a doubled hand's stake is 2x, split
+         hands carry baseBet each), but the ledger is authoritative:
+         net = totalPayout − totalBet always matches the wallet's
+         actual movement, startingBalance − totalBet + totalPayout. */
+      const totalBet = Math.round((bj.roundWagered > 0 ? bj.roundWagered : bj.hands.reduce((s, h) => s + h.bet, 0)) * 100) / 100;
       const lines = [];
       /* PAYOUT TABLE — h.bet is the hand's FINAL stake (a doubled hand's
          bet is already 2x the original wager, split hands carry their
@@ -7229,7 +7598,6 @@
          already deducted at DEAL (plus any DOUBLE / SPLIT extra stake),
          so a 500 Coin win lands 1,000 Coins and a natural lands 1,250. */
       bj.hands.forEach((h, i) => {
-        totalBet += h.bet;
         const v = bjHandValue(h.cards).total;
         const tag = bj.hands.length > 1 ? 'Hand ' + (i + 1) + ': ' : '';
         if (h.result === 'bust' || v > 21){ h.result = 'lose'; h.payout = 0; lines.push(tag + 'BUST'); }
@@ -7271,6 +7639,7 @@
       bj.payoutAmt = 0;
       bj.betChips = [];
       bj.extraStack = null;
+      bj.extraAmt = 0;
       bj.phase = 'done';
       bj.busy = false;
       bj.settled = true;
@@ -7299,7 +7668,7 @@
       else if (allPush){ cls = 'push'; sub = 'Bet refunded — ' + fmt(totalPayout) + ' Coins back (+0.00 Coins)'; Sound.pop(); }
       else { sub = '−' + fmt(totalBet - totalPayout) + ' Coins'; Sound.thud(); }
       bjBanner(lines.join('<br />') + '<span class="sub">' + sub + '</span>', cls);
-      $('bjLastOut').textContent = lines.join(' · ') + ' · Paid ' + fmt(totalPayout) + ' Coins (' + effMult + ', net ' + (net >= 0 ? '+' : '−') + fmt(Math.abs(net)) + ')';
+      $('bjLastOut').textContent = lines.join(' · ') + ' · Paid ' + fmt(totalPayout) + ' Coins (' + effMult + ', net ' + (net >= 0 ? '+' : '−') + fmt(Math.abs(net)) + ') · Wagered ' + fmt(totalBet);
       bjRender();
     }
     /* Build the 6 chip buttons from BJ_CHIPS so colors/labels live in one
