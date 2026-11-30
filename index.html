@@ -141,6 +141,7 @@
       .art-plinko{background:linear-gradient(150deg,#33155E,#9B51E0)}
       .art-cases{background:linear-gradient(150deg,#3A2A05,#8a5c00 60%,#FFB800 130%)}
       .art-blackjack{background:linear-gradient(135deg,#2D1B69 0%,#5B21B6 55%,#B45309 100%)}
+      .art-baccarat{background:linear-gradient(135deg,#1E3A8A 0%,#4C1D95 52%,#7F1D2D 100%)}
       .card-art .live-tag{position:absolute;top:9px;left:9px;background:rgba(13,11,26,.65);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.12em;padding:3px 7px;border-radius:99px}
       .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
       .card-body .t{font-family:var(--font-disp);font-weight:700;font-size:16.5px}
@@ -396,6 +397,123 @@
         .bj-chiprow{gap:3.5px}
       }
       @media (max-width:820px){.pcard{width:56px;height:80px}.pcard-front .pip{font-size:29px}.bj-felt-text{font-size:9.5px}}
+
+      /* ============ BACCARAT ============ */
+      .bac-table{position:relative;background:radial-gradient(ellipse 120% 90% at 50% 0%,#241657 0%,#170F38 55%,#120B2A 100%);padding:20px 18px 22px;overflow:hidden;min-height:460px;display:flex;flex-direction:column}
+      .bac-table::before{content:"";position:absolute;inset:14px;border:2px solid rgba(255,184,0,.30);border-radius:18px;pointer-events:none}
+      /* No felt watermark: nothing renders behind the betting circles,
+         so TIE / PAYS 9.00x stays completely clean and readable. */
+      .bac-table::after{content:none;display:none}
+      .bac-hands{display:flex;gap:14px;position:relative;z-index:2}
+      .bac-hand-zone{flex:1 1 0;min-width:0;border-radius:14px;padding:12px 12px 14px;background:rgba(13,11,26,.42);min-height:158px}
+      .bac-hand-zone.player{border:1.5px solid rgba(76,141,255,.75);box-shadow:inset 0 0 22px rgba(59,130,246,.14),0 0 14px rgba(59,130,246,.18)}
+      .bac-hand-zone.banker{border:1.5px solid rgba(255,184,0,.7);box-shadow:inset 0 0 22px rgba(220,38,38,.16),0 0 14px rgba(255,184,0,.16)}
+      .bac-hand-label{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+      .bac-hand-zone.player .bac-hand-label{color:#8FBAFF}
+      .bac-hand-zone.banker .bac-hand-label{color:#FFB3AB}
+      .bac-score{margin-left:auto;font-family:var(--font-disp);font-weight:700;font-size:17px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--input);border:1.5px solid var(--input-edge);color:var(--text);flex:0 0 auto;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+      .bac-hand-zone.player .bac-score{border-color:rgba(76,141,255,.8)}
+      .bac-hand-zone.banker .bac-score{border-color:rgba(255,184,0,.8)}
+      .bac-score.win{background:var(--gold);border-color:var(--gold);color:#3A2700;box-shadow:0 0 16px rgba(255,184,0,.65)}
+      .bac-cards{display:flex;gap:8px;flex-wrap:wrap;min-height:96px;align-items:flex-start}
+      .bac-cards .pcard{width:60px;height:86px}
+      .bac-cards .pcard-front .pip{font-size:32px}
+      .bac-banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.92);z-index:6;background:rgba(13,11,26,.93);border:1.5px solid var(--gold);border-radius:14px;padding:15px 26px;text-align:center;font-family:var(--font-disp);font-weight:700;font-size:clamp(19px,3vw,26px);letter-spacing:.04em;box-shadow:0 16px 44px rgba(0,0,0,.65),0 0 26px rgba(255,184,0,.25);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;white-space:nowrap;max-width:92%}
+      .bac-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+      .bac-banner .sub{display:block;font-family:var(--font-body);font-size:13.5px;font-weight:700;color:var(--green);margin-top:3px;letter-spacing:0;white-space:normal}
+      .bac-banner.blue{border-color:#4C8DFF;box-shadow:0 16px 44px rgba(0,0,0,.65),0 0 26px rgba(76,141,255,.35)}
+      .bac-banner.red{border-color:#DC2626;box-shadow:0 16px 44px rgba(0,0,0,.65),0 0 26px rgba(220,38,38,.35)}
+      .bac-banner.green{border-color:var(--green);box-shadow:0 16px 44px rgba(0,0,0,.65),0 0 26px rgba(0,231,1,.3)}
+      .bac-banner .sub.neg{color:#FF8A94}
+      .bac-bet-area{position:relative;z-index:2;margin-top:auto;padding-top:16px}
+      .bac-spots{display:flex;gap:22px;justify-content:center;align-items:flex-start}
+      .bac-spot-wrap{display:flex;flex-direction:column;align-items:center;min-width:104px}
+      .bac-spot-wrap .spot-tag{font-size:9.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+      .bac-spot-wrap.player .spot-tag{color:#8FBAFF}
+      .bac-spot-wrap.tie .spot-tag{color:#5CFF62}
+      .bac-spot-wrap.banker .spot-tag{color:#FFB3AB}
+      .bac-spot{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s,border-color .2s}
+      .bac-spot-wrap.player .bac-spot{border:2.5px solid rgba(76,141,255,.9);background:radial-gradient(circle,rgba(59,130,246,.16) 0%,rgba(59,130,246,.03) 62%,transparent 72%);box-shadow:0 0 20px rgba(59,130,246,.35),inset 0 0 24px rgba(59,130,246,.14)}
+      .bac-spot-wrap.tie .bac-spot{border:2.5px solid rgba(0,231,1,.75);background:radial-gradient(circle,rgba(0,231,1,.12) 0%,rgba(0,231,1,.02) 62%,transparent 72%);box-shadow:0 0 20px rgba(0,231,1,.28),inset 0 0 24px rgba(0,231,1,.1)}
+      .bac-spot-wrap.banker .bac-spot{border:2.5px solid rgba(239,68,68,.9);background:radial-gradient(circle,rgba(220,38,38,.16) 0%,rgba(220,38,38,.03) 62%,transparent 72%);box-shadow:0 0 20px rgba(220,38,38,.35),inset 0 0 24px rgba(220,38,38,.14)}
+      .bac-spot:hover:not(.locked){filter:brightness(1.25)}
+      .bac-spot.locked{cursor:default}
+      .bac-spot.win-glow{border-color:var(--gold)!important;background:radial-gradient(circle,rgba(255,184,0,.32) 0%,rgba(255,184,0,.08) 62%,transparent 75%)!important;box-shadow:0 0 38px rgba(255,184,0,.9),inset 0 0 30px rgba(255,184,0,.35)!important;animation:spotPulse 1.1s ease-in-out infinite}
+      .bac-spot-txt{font-family:var(--font-disp);font-weight:700;font-size:12px;letter-spacing:.1em;color:rgba(255,255,255,.92);text-align:center;line-height:1.5;width:76%;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+      .bac-spot-txt small{display:block;font-size:10px;color:var(--gold);letter-spacing:.06em}
+      .bac-spot-total{margin-top:9px;background:linear-gradient(135deg,#B45309,#F59E0B);color:#26160A;font-family:var(--font-disp);font-weight:700;font-size:14px;padding:4px 14px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 14px rgba(245,158,11,.35);white-space:nowrap}
+      .bac-chipbar{text-align:center;margin-top:16px;max-height:280px;overflow:hidden;transition:opacity .32s ease,max-height .38s ease,margin .38s ease}
+      .bac-chipbar.off{opacity:0;max-height:0;margin-top:0;pointer-events:none}
+      .bac-chipbar-title{font-family:var(--font-disp);font-weight:700;font-size:19px;letter-spacing:.06em;color:#FFFFFF;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+      .bac-chiprow{display:flex;justify-content:center;align-items:flex-start;gap:7px;flex-wrap:nowrap;margin-top:11px}
+      .bac-chip{--chip:#111827;width:56px;height:56px;border-radius:50%;border:3px solid transparent;padding:0;position:relative;cursor:pointer;flex:0 0 auto;background:repeating-conic-gradient(from 2deg,#F8FAFC 0deg 15deg,var(--chip) 15deg 45deg);box-shadow:0 5px 12px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.28);transition:transform .13s ease,box-shadow .15s ease,opacity .15s ease,filter .15s ease;-webkit-tap-highlight-color:transparent}
+      .bac-chip span{position:absolute;inset:8px;border-radius:50%;background:var(--chip);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:13.5px;letter-spacing:.01em;border:2px dashed rgba(255,255,255,.55);pointer-events:none}
+      .bac-chip:hover:not(:disabled){transform:translateY(-4px)}
+      .bac-chip:active:not(:disabled){transform:translateY(-1px) scale(.96)}
+      .bac-chip.sel{border:3px solid #FBBF24;box-shadow:0 0 0 2px rgba(255,184,0,.55),0 0 18px rgba(251,191,36,.95),0 8px 14px rgba(0,0,0,.55);transform:translateY(-4px);z-index:2}
+      .bac-chip:not(:disabled){opacity:1;filter:none}
+      .bac-chip:disabled{opacity:.3;filter:grayscale(.65);cursor:not-allowed}
+      .bac-ctl{background:none;border:none;padding:0;cursor:pointer;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;-webkit-tap-highlight-color:transparent}
+      .bac-ctl .ctl-ic{width:48px;height:48px;border-radius:50%;background:rgba(30,27,46,.75);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(3px);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.45);transition:transform .13s ease,border-color .15s ease}
+      .bac-ctl .ctl-lb{font-size:8.5px;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.66)}
+      .bac-ctl:hover:not(:disabled) .ctl-ic{border-color:rgba(251,191,36,.8);transform:translateY(-3px)}
+      .bac-ctl:active:not(:disabled) .ctl-ic{transform:scale(.94)}
+      .bac-ctl:disabled{opacity:.32;cursor:not-allowed}
+      .bac-deal{width:min(320px,100%);margin:14px auto 0;display:block}
+      /* Live-dealer deal row: DEAL + FAST DEAL toggle side by side */
+      .bac-deal-row{display:flex;gap:10px;align-items:stretch;justify-content:center;width:min(450px,100%);margin:14px auto 0}
+      .bac-deal-row .bac-deal{flex:1 1 auto;width:auto;margin:0}
+      .bac-fast{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:rgba(30,27,46,.82);border:1.5px solid rgba(255,255,255,.25);color:#fff;border-radius:12px;padding:0 14px;font-family:var(--font-disp);font-weight:700;font-size:12.5px;letter-spacing:.05em;cursor:pointer;min-height:48px;transition:border-color .15s,box-shadow .15s,background .15s;-webkit-tap-highlight-color:transparent}
+      .bac-fast .bf-state{font-size:10.5px;background:rgba(255,255,255,.14);border-radius:99px;padding:2px 8px;letter-spacing:.08em}
+      .bac-fast.on{border-color:#FBBF24;box-shadow:0 0 14px rgba(251,191,36,.55);background:rgba(80,58,8,.55)}
+      .bac-fast.on .bf-state{background:linear-gradient(135deg,#B45309,#F59E0B);color:#26160A}
+      /* Cards slide in face-down from the top-right shoe (220ms), then 3D-flip */
+      /* Baccarat card flip is exactly 220ms (0.22s) — scoped to .bac-cards
+         so Blackjack's shared .pcard flip timing is untouched. */
+      .bac-cards .pcard-inner{transition:transform .22s cubic-bezier(.3,.7,.3,1)}
+      .bac-cards .pcard.bac-in{animation:bacSlideIn .22s cubic-bezier(.2,.8,.3,1)}
+      @keyframes bacSlideIn{0%{transform:translate(52px,-34px) rotate(5deg);opacity:0}55%{opacity:1}100%{transform:translate(0,0) rotate(0deg);opacity:1}}
+      /* Third-card suspense peel: face-down card pulses with a gold glow */
+      .bac-cards .pcard.bac-peel{border-radius:9px;animation:bacPeelGlow .28s ease-in-out infinite alternate}
+      @keyframes bacPeelGlow{from{box-shadow:0 5px 14px rgba(0,0,0,.45),0 0 6px rgba(255,184,0,.35)}to{box-shadow:0 5px 14px rgba(0,0,0,.45),0 0 30px rgba(255,184,0,.95),0 0 0 2px rgba(255,184,0,.75)}}
+      .bac-breakdown{display:flex;flex-direction:column;gap:8px}
+      .bac-bd-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:8px 11px;gap:8px}
+      .bac-bd-row b{color:var(--text);font-family:var(--font-disp);font-size:14px}
+      .bac-bd-row .dotp{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+      .bac-bd-row.total{border-color:rgba(255,184,0,.55)}
+      .bac-bd-row.total b{color:var(--gold);font-size:16px}
+      .bac-util-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+      .bac-util-row .qbtn{width:100%}
+      .bac-bead{display:flex;gap:5px;flex-wrap:wrap;min-height:30px;align-items:center}
+      .bac-bead .bpill{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:13px;color:#fff;flex:0 0 auto;animation:fadeIn .25s ease}
+      .bac-bead .bpill.P{background:linear-gradient(150deg,#3B82F6,#1D4ED8);border:1.5px solid #93C5FD;box-shadow:0 0 9px rgba(59,130,246,.55)}
+      .bac-bead .bpill.B{background:linear-gradient(150deg,#EF4444,#991B1B);border:1.5px solid #FCA5A5;box-shadow:0 0 9px rgba(239,68,68,.55)}
+      .bac-bead .bpill.T{background:linear-gradient(150deg,#10B981,#065F46);border:1.5px solid #6EE7B7;box-shadow:0 0 9px rgba(16,185,129,.55)}
+      .bac-bead .bempty{color:var(--muted2);font-size:12.5px}
+      @media (max-width:820px){
+        .bac-chip{width:42px;height:42px}
+        body.mobile-mode .bac-chip{min-height:42px}
+        .bac-chip span{inset:6px;font-size:10.5px;border-width:1.5px}
+        .bac-ctl .ctl-ic{width:42px;height:42px;font-size:19px}
+        .bac-chiprow{gap:5px}
+        .bac-spot{width:84px;height:84px}
+        .bac-spot-wrap{min-width:88px}
+        .bac-spots{gap:10px}
+        .bac-hands{gap:9px}
+        .bac-cards .pcard{width:46px;height:66px}
+        .bac-cards .pcard-front .pip{font-size:23px}
+        .bac-cards .pcard-front .idx{font-size:13px}
+        .bac-chipbar-title{font-size:16.5px}
+        .bac-fast{font-size:11.5px;padding:0 10px;min-height:46px}
+      }
+      @media (max-width:400px){
+        .bac-chip{width:38px;height:38px}
+        body.mobile-mode .bac-chip{min-height:38px}
+        .bac-chip span{inset:5px;font-size:9.5px}
+        .bac-ctl .ctl-ic{width:38px;height:38px;font-size:17px}
+        .bac-chiprow{gap:3.5px}
+        .bac-spot{width:76px;height:76px}
+      }
 
       /* ============ APEX OLYMPUS — 16:9 WIDESCREEN CASCADE SLOT ============
          Stake / Rainbet-style widescreen cabinet (Gates of Olympus layout):
@@ -1091,6 +1209,10 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
           Apex Olympus <span class="hot">HOT</span>
         </button>
+        <button class="nav-tab" data-game="baccarat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="17" rx="2" transform="rotate(-8 9 13.5)"/><rect x="9" y="3" width="13" height="17" rx="2" transform="rotate(7 15.5 11.5)"/><path d="M14.5 8.5c.8 1.6 2.6 1.6 3.4 0 .8 1.6 2.6 1.6 3.4 0"/></svg>
+          Baccarat <span class="newb">NEW</span>
+        </button>
         <div class="side-divider"></div>
         <div class="side-label">Account</div>
         <button class="nav-tab admin-tab admin-only" id="sideAdmin" style="display:none">
@@ -1109,8 +1231,8 @@
         <section class="game-view active" id="view-lobby">
           <div class="hero">
             <div class="hero-kicker">Apex Originals</div>
-            <h1>Six originals.<br />One golden vault.</h1>
-            <p>Crash, Mines, Plinko, Case Unbox, Blackjack and Apex Olympus — all running on free virtual Coins. Ride the curve, dodge the bombs, crack the Royal Case, beat the dealer, and climb the temple reels.</p>
+            <h1>Seven originals.<br />One golden vault.</h1>
+            <p>Crash, Mines, Plinko, Case Unbox, Blackjack, Apex Olympus and Baccarat — all running on free virtual Coins. Ride the curve, dodge the bombs, crack the Royal Case, beat the dealer, climb the temple reels, and call Player or Banker.</p>
             <div class="hero-row">
               <button class="hero-play" id="heroPlay">PLAY NOW</button>
               <div class="rain-timer">
@@ -1179,6 +1301,25 @@
                 </svg>
               </div>
               <div class="card-body"><div class="t">Apex Olympus</div><div class="d">16:9 widescreen temple slot — 6×5 pay-anywhere tumbles, Multiplier Orbs to 500× and 15 Free Spins.</div><div class="play">PLAY →</div></div>
+            </button>
+            <button class="game-card" data-open="baccarat">
+              <div class="card-art art-baccarat"><span class="live-tag">NEW</span>
+                <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <g transform="rotate(-10 42 62)">
+                    <rect x="12" y="22" width="60" height="84" rx="9" fill="#1D4ED8" stroke="#93C5FD" stroke-width="3"/>
+                    <text x="22" y="46" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="24" fill="#FFFFFF">9</text>
+                    <circle cx="42" cy="72" r="13" fill="#FFFFFF" opacity=".92"/>
+                    <text x="42" y="78" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="16" fill="#1D4ED8" text-anchor="middle">P</text>
+                  </g>
+                  <g transform="rotate(10 78 60)">
+                    <rect x="48" y="18" width="60" height="84" rx="9" fill="#F8FAFC" stroke="#FBBF24" stroke-width="3"/>
+                    <text x="58" y="42" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="24" fill="#DC2626">K</text>
+                    <path d="M78 50c7 9.5 16 15.5 16 23.5 0 5.6-4.4 9.5-9.7 9.5-2.5 0-4.8-1-6.3-2.7-1.5 1.7-3.8 2.7-6.3 2.7C66.4 83 62 79.1 62 73.5 62 65.5 71 59.5 78 50z" fill="#DC2626"/>
+                  </g>
+                  <circle cx="60" cy="104" r="9" fill="#F59E0B" stroke="#FFD34D" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="card-body"><div class="t">Baccarat</div><div class="d">Player, Banker or Tie — bet all three spots, closest to 9 wins. Tie pays 9.00×.</div><div class="play">PLAY →</div></div>
             </button>
           </div>
 
@@ -1459,6 +1600,73 @@
                 </div>
               </div>
               <div class="bj-banner" id="bjBanner" role="status"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== BACCARAT ========== -->
+        <section class="game-view" id="view-baccarat">
+          <button class="back-btn" data-open="lobby">← Back to Lobby</button>
+          <div class="game-head">
+            <h1>Baccarat</h1><span class="orig">Apex Original</span>
+            <p>Closest to 9 wins. Player pays 2.00×, Banker 1.95×, Tie 9.00× — Player and Banker bets push on a Tie.</p>
+          </div>
+          <div class="game-layout">
+            <div class="panel">
+              <div class="fld">
+                <label>Staged Bets — pick a chip, then tap a spot</label>
+                <div class="bac-breakdown">
+                  <div class="bac-bd-row"><span style="display:flex;align-items:center;gap:8px"><span class="dotp" style="background:#3B82F6"></span>Player · 2.00×</span><b class="num" id="bacBdPlayer">0 Coins</b></div>
+                  <div class="bac-bd-row"><span style="display:flex;align-items:center;gap:8px"><span class="dotp" style="background:#10B981"></span>Tie · 9.00×</span><b class="num" id="bacBdTie">0 Coins</b></div>
+                  <div class="bac-bd-row"><span style="display:flex;align-items:center;gap:8px"><span class="dotp" style="background:#EF4444"></span>Banker · 1.95×</span><b class="num" id="bacBdBanker">0 Coins</b></div>
+                  <div class="bac-bd-row total"><span>Total staged</span><b class="num" id="bacBdTotal">0 Coins</b></div>
+                </div>
+                <div class="bac-util-row" style="margin-top:10px">
+                  <button class="qbtn" id="bacUndoBtn" type="button">↩ Undo</button>
+                  <button class="qbtn" id="bacClearBtn" type="button">Clear Bet</button>
+                  <button class="qbtn" id="bacDoubleBtn" type="button">2× Bet</button>
+                  <button class="qbtn" id="bacRepeatBtn" type="button">↻ Repeat</button>
+                </div>
+              </div>
+              <div class="fld">
+                <label>Recent Hands — Bead Road</label>
+                <div class="bac-bead" id="bacBeadRoad"><span class="bempty">No hands dealt yet — your last 12 results land here.</span></div>
+              </div>
+              <div class="stat-rows">
+                <div class="stat-row"><span>Player pays</span><b class="gd">2.00×</b></div>
+                <div class="stat-row"><span>Banker pays</span><b class="gd">1.95×</b></div>
+                <div class="stat-row"><span>Tie pays</span><b class="gd">9.00×</b></div>
+                <div class="stat-row"><span>Last result</span><b class="num" id="bacLastOut">—</b></div>
+              </div>
+            </div>
+            <div class="stage bac-table" id="bacTable">
+              <div class="bac-hands">
+                <div class="bac-hand-zone player">
+                  <div class="bac-hand-label">Player <span class="bac-score num" id="bacPlayerScore">—</span></div>
+                  <div class="bac-cards" id="bacPlayerCards"></div>
+                </div>
+                <div class="bac-hand-zone banker">
+                  <div class="bac-hand-label">Banker <span class="bac-score num" id="bacBankerScore">—</span></div>
+                  <div class="bac-cards" id="bacBankerCards"></div>
+                </div>
+              </div>
+              <div class="bac-bet-area">
+                <div class="bac-spots" id="bacSpots"></div>
+                <div class="bac-chipbar" id="bacChipBar">
+                  <div class="bac-chipbar-title">Place Your Bets</div>
+                  <div class="bac-chiprow" id="bacChipRow">
+                    <button class="bac-ctl" id="bacUndo" type="button" aria-label="Undo last chip — double-click clears all"><span class="ctl-ic" aria-hidden="true">↩</span><span class="ctl-lb">UNDO</span></button>
+                    <span id="bacChipBtns" style="display:contents"></span>
+                    <button class="bac-ctl" id="bacRepeat" type="button" aria-label="Repeat previous bet — click again to double it"><span class="ctl-ic" aria-hidden="true">↻</span><span class="ctl-lb">REPEAT</span></button>
+                  </div>
+                  <div class="bac-deal-row">
+                    <button class="action-btn bac-deal" id="bacDeal">DEAL</button>
+                    <button class="bac-fast" id="bacFastDeal" type="button" role="switch" aria-checked="false" aria-label="Fast Deal toggle — on for quick 0.8 second deals, off for live-dealer pace">⚡ FAST DEAL <span class="bf-state">OFF</span></button>
+                  </div>
+                </div>
+                <button class="action-btn bac-deal" id="bacNewHand" style="display:none;background:var(--gold);color:#3A2700;box-shadow:0 6px 22px rgba(255,184,0,.25),inset 0 -3px 0 rgba(0,0,0,.18)">NEW HAND</button>
+              </div>
+              <div class="bac-banner" id="bacBanner" role="status"></div>
             </div>
           </div>
         </section>
@@ -2002,6 +2210,7 @@
           <button class="gsheet-card" data-sheet-game="cases"><span class="gt">Case Unbox</span><span class="gd">Spin the reel for Gold Legendary loot.</span><span class="gp">PLAY →</span></button>
           <button class="gsheet-card" data-sheet-game="blackjack"><span class="gt">Blackjack</span><span class="gd">Beat the dealer — naturals pay 3 to 2.</span><span class="gp">PLAY →</span></button>
           <button class="gsheet-card" data-sheet-game="olympus"><span class="gt">Apex Olympus</span><span class="gd">16:9 widescreen slot — 6×5 pay-anywhere tumbles, 15 Free Spins.</span><span class="gp">PLAY →</span></button>
+          <button class="gsheet-card" data-sheet-game="baccarat"><span class="gt">Baccarat</span><span class="gd">Player, Banker or Tie — closest to 9 wins.</span><span class="gp">PLAY →</span></button>
         </div>
       </div>
     </div>
@@ -3053,6 +3262,7 @@
       /* Keep Blackjack chip affordability / DEAL state in sync whenever
          the wallet changes (rain, admin, payouts). */
       try { if (typeof bjSyncChips === 'function') bjSyncChips(); } catch(e){}
+      try { if (typeof bacSyncChips === 'function') bacSyncChips(); } catch(e){}
       try { if (typeof olySyncControls === 'function') olySyncControls(); } catch(e){}
     }
     /* ============ BET VALIDATION (all games) — SINGLE SOURCE OF TRUTH ============
@@ -5825,6 +6035,514 @@
     $('bjSplit').addEventListener('click', bjSplit);
     bjBuildShoe();
     bjRender();
+
+    /* ==================== BACCARAT ====================
+       Apex Original card table on an 8-deck shoe. Authentic punto banco:
+       modulo-10 scoring (A=1, 2-9 face, 10/J/Q/K=0), Naturals 8/9 stand,
+       Player draws on 0-5, and the full Banker tableau (draws 0-2; on 3
+       unless Player's third card is 8; on 4 vs 2-7; on 5 vs 4-7; on 6
+       vs 6-7; stands on 7; if Player stood, Banker draws 0-5).
+       Multi-spot chip betting mirrors Blackjack: chips 100-25k select a
+       denomination, tapping PLAYER / TIE / BANKER circles stacks that
+       chip onto that spot (combos allowed), and DEAL funnels the total
+       staged bet through placeBet() — auth gate, strict balance check,
+       synchronous deduct — before any card moves. Settlement pays
+       Player 2.00x, Banker 1.95x, Tie 9.00x, refunds Player/Banker bets
+       on a Tie (push), and runs once through settle(), which also
+       pushes the round to Firebase /liveBets. bac.busy locks every
+       control from DEAL until the round settles. */
+    const bac = {
+      shoe: [], phase: 'idle', busy: false,
+      player: [], banker: [],
+      staged: { player: [], tie: [], banker: [] },
+      order: [], selected: 100,
+      betSpots: { player: [], tie: [], banker: [] },
+      betTotals: { player: 0, tie: 0, banker: 0 },
+      lastCombo: null, lastTotal: 0, repeatArmed: false,
+      winner: null, history: [], fastDeal: false
+    };
+    const BAC_SPOTS = [
+      { key:'player', label:'PLAYER', mult:'2.00x' },
+      { key:'tie',    label:'TIE',    mult:'9.00x' },
+      { key:'banker', label:'BANKER', mult:'1.95x' }
+    ];
+    function bacBuildShoe(){
+      const cards = [];
+      for (let d = 0; d < 8; d++)
+        for (const su of BJ_SUITS)
+          for (const r of BJ_RANKS) cards.push({ rank: r, suit: su.s, red: su.red });
+      for (let i = cards.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = cards[i]; cards[i] = cards[j]; cards[j] = t;
+      }
+      bac.shoe = cards;
+    }
+    function bacDraw(){
+      if (bac.shoe.length < 52) bacBuildShoe();
+      return bac.shoe.pop();
+    }
+    function bacCardVal(rank){ return rank === 'A' ? 1 : (rank === 'K' || rank === 'Q' || rank === 'J' || rank === '10') ? 0 : parseInt(rank, 10); }
+    function bacScore(hand){ return hand.reduce((s, e) => s + bacCardVal(e.card.rank), 0) % 10; }
+    function bacRevealedScore(hand){
+      const rev = hand.filter(e => e.revealed);
+      if (!rev.length) return null;
+      return rev.reduce((s, e) => s + bacCardVal(e.card.rank), 0) % 10;
+    }
+    /* Standard Banker third-card tableau. p3 is Player's third-card
+       value (0-9), or null when Player stood on 6-7. */
+    function bacBankerDraws(bankerTotal, p3){
+      if (p3 === null) return bankerTotal <= 5;
+      if (bankerTotal <= 2) return true;
+      if (bankerTotal === 3) return p3 !== 8;
+      if (bankerTotal === 4) return p3 >= 2 && p3 <= 7;
+      if (bankerTotal === 5) return p3 >= 4 && p3 <= 7;
+      if (bankerTotal === 6) return p3 === 6 || p3 === 7;
+      return false;
+    }
+    function bacStagedTotal(){ return BAC_SPOTS.reduce((s, sp) => s + bac.staged[sp.key].reduce((a, v) => a + v, 0), 0); }
+    function bacSpotTotal(key){ return bac.staged[key].reduce((a, v) => a + v, 0); }
+    function bacActiveValues(key){ return bac.phase === 'idle' ? bac.staged[key] : bac.betSpots[key]; }
+    function bacActiveTotal(key){ return bac.phase === 'idle' ? bacSpotTotal(key) : bac.betTotals[key]; }
+    function bacFlyChip(fromEl, spotKey, value){
+      Sound.chipClink();
+      const spot = document.querySelector('#bacSpots .bac-spot[data-spot="' + spotKey + '"]');
+      if (!fromEl || !spot || !fromEl.getBoundingClientRect) return;
+      try {
+        const a = fromEl.getBoundingClientRect(), b = spot.getBoundingClientRect();
+        const fly = document.createElement('div');
+        fly.className = 'fly-chip';
+        fly.style.setProperty('--chip', bjChipColor(value));
+        fly.style.left = (a.left + a.width / 2 - 21) + 'px';
+        fly.style.top = (a.top + a.height / 2 - 21) + 'px';
+        fly.innerHTML = '<i></i>';
+        document.body.appendChild(fly);
+        const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+        const dy = (b.top + b.height / 2 - 14) - (a.top + a.height / 2);
+        const anim = fly.animate([
+          { transform: 'translate(0,0) scale(1)', opacity: 1 },
+          { transform: 'translate(' + dx + 'px,' + (dy - 34) + 'px) scale(.92)', opacity: 1, offset: .7 },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.8)', opacity: .9 }
+        ], { duration: 300, easing: 'cubic-bezier(.2,.8,.3,1)' });
+        anim.onfinish = () => fly.remove();
+        setTimeout(() => { if (fly.parentNode) fly.remove(); }, 450);
+      } catch(e){}
+    }
+    function bacSelectChip(value, fromEl){
+      if (bac.phase !== 'idle' || bac.busy) return;
+      bac.selected = value;
+      Sound.chipClink();
+      bacRender();
+    }
+    function bacAddChip(spotKey, fromEl){
+      if (bac.phase !== 'idle' || bac.busy) return;
+      const value = bac.selected || 100;
+      /* Anti-glitch: a chip can never push the total staged bet past the wallet. */
+      if (bacStagedTotal() + value > S.balance){
+        toast('Insufficient Coins — that chip would take your bet past your ' + fmt(S.balance) + ' Coin balance.', 'red');
+        Sound.thud();
+        return;
+      }
+      bac.staged[spotKey].push(value);
+      bac.order.push(spotKey);
+      bac.repeatArmed = false;
+      bj.dropFresh = true;
+      bacFlyChip(fromEl || document.querySelector('.bac-chip[data-val="' + value + '"]'), spotKey, value);
+      bacRender();
+      bj.dropFresh = false;
+    }
+    function bacUndoChip(){
+      if (bac.phase !== 'idle' || bac.busy) return;
+      const key = bac.order.pop();
+      if (!key) return;
+      bac.staged[key].pop();
+      bac.repeatArmed = false;
+      Sound.chipClink();
+      bacRender();
+    }
+    function bacClearStaged(){
+      if (bac.phase !== 'idle' || bac.busy) return;
+      if (!bacStagedTotal()) return;
+      bac.staged = { player: [], tie: [], banker: [] };
+      bac.order = [];
+      bac.repeatArmed = false;
+      Sound.chipClink();
+      bacRender();
+    }
+    function bacDoubleStaged(){
+      if (bac.phase !== 'idle' || bac.busy) return;
+      const total = bacStagedTotal();
+      if (!total) return;
+      if (total * 2 > S.balance){
+        toast('Insufficient Coins — doubling needs ' + fmtCoins(total * 2) + ', you have ' + fmt(S.balance) + ' Coins.', 'red');
+        Sound.thud();
+        return;
+      }
+      BAC_SPOTS.forEach(sp => { bac.staged[sp.key] = bac.staged[sp.key].concat(bac.staged[sp.key]); });
+      bac.order = bac.order.concat(bac.order);
+      bj.dropFresh = true;
+      Sound.chipClink();
+      setTimeout(() => Sound.chipClink(), 110);
+      bacRender();
+      bj.dropFresh = false;
+    }
+    function bacRepeatBet(){
+      if (bac.phase !== 'idle' || bac.busy) return;
+      if (!bac.lastCombo || !bac.lastTotal){
+        toast('No previous Baccarat bet to repeat yet.', 'gold');
+        return;
+      }
+      if (bac.repeatArmed && bacStagedTotal()){
+        bacDoubleStaged();
+        if (bacStagedTotal() === bac.lastTotal * 2) bac.repeatArmed = false;
+        return;
+      }
+      if (bac.lastTotal > S.balance){
+        toast('Insufficient Coins — repeating that bet needs ' + fmtCoins(bac.lastTotal) + '.', 'red');
+        Sound.thud();
+        return;
+      }
+      bac.staged = {
+        player: bac.lastCombo.player.slice(),
+        tie: bac.lastCombo.tie.slice(),
+        banker: bac.lastCombo.banker.slice()
+      };
+      bac.order = [];
+      BAC_SPOTS.forEach(sp => bac.staged[sp.key].forEach(() => bac.order.push(sp.key)));
+      bac.repeatArmed = true;
+      bj.dropFresh = true;
+      Sound.chipClink();
+      setTimeout(() => Sound.chipClink(), 120);
+      bacRender();
+      bj.dropFresh = false;
+    }
+    function bacSyncChips(){
+      const betting = bac.phase === 'idle' && !bac.busy;
+      const total = bacStagedTotal();
+      const remaining = S.balance - total;
+      document.querySelectorAll('.bac-chip').forEach(btn => {
+        const v = parseInt(btn.dataset.val, 10);
+        btn.classList.toggle('sel', bac.selected === v);
+        const affordable = v <= remaining;
+        if (betting && affordable){
+          btn.disabled = false;
+          btn.removeAttribute('disabled');
+          btn.style.opacity = '1';
+          btn.style.filter = 'none';
+        } else {
+          btn.disabled = true;
+          btn.style.opacity = '';
+          btn.style.filter = '';
+        }
+      });
+      const has = total > 0;
+      const undo = $('bacUndo'); if (undo) undo.disabled = !betting || !has;
+      const rep = $('bacRepeat'); if (rep) rep.disabled = !betting || !bac.lastTotal;
+      const ub = $('bacUndoBtn'); if (ub) ub.disabled = !betting || !has;
+      const cb = $('bacClearBtn'); if (cb) cb.disabled = !betting || !has;
+      const db = $('bacDoubleBtn'); if (db) db.disabled = !betting || !has || total * 2 > S.balance;
+      const rb = $('bacRepeatBtn'); if (rb) rb.disabled = !betting || !bac.lastTotal;
+      /* Live staged breakdown across PLAYER / TIE / BANKER + total. */
+      const bdP = $('bacBdPlayer'); if (bdP) bdP.textContent = fmtCoins(bacSpotTotal('player'));
+      const bdT = $('bacBdTie'); if (bdT) bdT.textContent = fmtCoins(bacSpotTotal('tie'));
+      const bdB = $('bacBdBanker'); if (bdB) bdB.textContent = fmtCoins(bacSpotTotal('banker'));
+      const bdTot = $('bacBdTotal'); if (bdTot) bdTot.textContent = fmtCoins(total);
+      const bar = $('bacChipBar');
+      if (bar) bar.classList.toggle('off', bac.phase !== 'idle');
+      const nh = $('bacNewHand');
+      if (nh) nh.style.display = bac.phase === 'done' ? '' : 'none';
+      const deal = $('bacDeal');
+      if (deal){
+        deal.textContent = total > 0 ? 'DEAL — ' + fmtCoins(total) : 'DEAL';
+        deal.disabled = !betting || total <= 0;
+        if (betting && total > 0) deal.removeAttribute('disabled');
+      }
+    }
+    function bacSpotHTML(sp){
+      const values = bacActiveValues(sp.key);
+      const total = bacActiveTotal(sp.key);
+      const locked = bac.phase !== 'idle' || bac.busy;
+      const win = bac.phase === 'done' && bac.winner === sp.key;
+      return '<div class="bac-spot-wrap ' + sp.key + '">' +
+        '<div class="spot-tag">' + sp.label + ' · ' + sp.mult + '</div>' +
+        '<div class="bac-spot' + (locked ? ' locked' : '') + (win ? ' win-glow' : '') + '" data-spot="' + sp.key + '" role="button" aria-label="Bet on ' + sp.label + '" title="Tap to stack a ' + fmt(bac.selected) + ' Coin chip on ' + sp.label + '">' +
+        (values.length ? '' : '<span class="bac-spot-txt">' + sp.label + '<small>PAYS ' + sp.mult + '</small></span>') +
+        '<div class="bj-stack">' + bjStackHTML(values) + '</div></div>' +
+        (total > 0 ? '<div class="bac-spot-total num">' + fmtCoins(total) + '</div>' : '') +
+        '</div>';
+    }
+    function bacRenderBeadRoad(){
+      const el = $('bacBeadRoad');
+      if (!el) return;
+      const last = bac.history.slice(-12);
+      if (!last.length){
+        el.innerHTML = '<span class="bempty">No hands dealt yet — your last 12 results land here.</span>';
+        return;
+      }
+      el.innerHTML = last.map(h => '<span class="bpill ' + h + '" title="' + (h === 'P' ? 'Player' : h === 'B' ? 'Banker' : 'Tie') + '">' + h + '</span>').join('');
+    }
+    function bacRender(){
+      $('bacPlayerCards').innerHTML = bac.player.map(e => bjCardHTML(e.card, !e.revealed)).join('');
+      $('bacBankerCards').innerHTML = bac.banker.map(e => bjCardHTML(e.card, !e.revealed)).join('');
+      const pS = bacRevealedScore(bac.player);
+      const bS = bacRevealedScore(bac.banker);
+      const pEl = $('bacPlayerScore'), bEl = $('bacBankerScore');
+      pEl.textContent = pS === null ? '—' : String(pS);
+      bEl.textContent = bS === null ? '—' : String(bS);
+      pEl.className = 'bac-score num' + (bac.phase === 'done' && bac.winner === 'player' ? ' win' : '');
+      bEl.className = 'bac-score num' + (bac.phase === 'done' && bac.winner === 'banker' ? ' win' : '');
+      const wrap = $('bacSpots');
+      if (wrap) wrap.innerHTML = BAC_SPOTS.map(bacSpotHTML).join('');
+      bacRenderBeadRoad();
+      bacSyncChips();
+    }
+    function bacBanner(html, cls){
+      const b = $('bacBanner');
+      b.innerHTML = html;
+      b.className = 'bac-banner show' + (cls ? ' ' + cls : '');
+    }
+    function bacHideBanner(){ $('bacBanner').className = 'bac-banner'; }
+    /* ============ Fast flip pace (~3.2s for a full 6-card hand) ============
+       dealHand (bacRunDeal below) is a strictly sequential async/await
+       chain of bacSleep(ms) steps — no overlapping timers are ever
+       scheduled and no step can resolve early. The card-render helper
+       (bacDealCard) adds NO waits of its own: the only delays are the
+       exact bacSleep timings passed in below. The CSS flip transition
+       on Baccarat cards is 220ms (0.22s). With FAST DEAL off
+       (bac.fastDeal starts false on every page load and is never
+       persisted):
+         Card 1 Player : flip immediately (220ms) + score, sleep 260
+         Card 2 Banker : flip immediately (220ms) + score, sleep 260
+         Card 3 Player : flip immediately (220ms) + score, sleep 260
+         Card 4 Banker : flip immediately (220ms) + score, sleep 350
+         Player 3rd    : face-down sleep 380, flip (220ms) + score, sleep 260
+         Banker 3rd    : face-down sleep 380, flip (220ms) + score, sleep 260
+         Winner banner : sleep 250 before the banner shows / settle() pays
+       Only a manual FAST DEAL (⚡) toggle-on compresses every beat to a
+       ~0.8s round; timing is read live at each step. bac.busy stays
+       true throughout, locking every betting control until settle. */
+    function bacSleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+    /* Back-compat alias — the deal chain itself only uses bacSleep. */
+    function bacWait(ms){ return bacSleep(ms); }
+    function bacLastCardEl(side){
+      const zone = $(side === 'player' ? 'bacPlayerCards' : 'bacBankerCards');
+      if (!zone) return null;
+      const cards = zone.querySelectorAll('.pcard');
+      return cards.length ? cards[cards.length - 1] : null;
+    }
+    function bacRenderScores(){
+      const pS = bacRevealedScore(bac.player);
+      const bS = bacRevealedScore(bac.banker);
+      const pEl = $('bacPlayerScore'), bEl = $('bacBankerScore');
+      if (pEl) pEl.textContent = pS === null ? '—' : String(pS);
+      if (bEl) bEl.textContent = bS === null ? '—' : String(bS);
+    }
+    /* Deal ONE card as three strictly sequential awaited steps:
+       1) slide in face-down (pulsing gold border when opts.peel),
+       2) await bacSleep(preFlipMs) — the face-down hold (0 for the
+          first four cards: they flip immediately; 380 for third cards),
+       3) flip face-up in place (220ms CSS transition) and update that
+          side's score badge, then await bacSleep(postFlipMs) before
+          resolving, so the next card in the chain can never start
+          early. This helper adds NO waits beyond the exact pre/post
+          timings the caller passes in. Resolves with the card. */
+    async function bacDealCard(side, opts){
+      opts = opts || {};
+      const card = bacDraw();
+      const hand = side === 'player' ? bac.player : bac.banker;
+      const entry = { card: card, revealed: false };
+      hand.push(entry);
+      Sound.cardSnap();
+      bacRender();
+      const el = bacLastCardEl(side);
+      if (el) el.classList.add(opts.peel ? 'bac-peel' : 'bac-in');
+      await bacSleep(opts.preFlipMs);
+      entry.revealed = true;
+      Sound.cardSnap();
+      if (el && el.isConnected){
+        el.classList.remove('bac-peel');
+        el.classList.remove('face-down');
+        bacRenderScores();
+      } else {
+        bacRender();
+        bacRenderScores();
+      }
+      await bacSleep(opts.postFlipMs);
+      return card;
+    }
+    /* Initial-card timing: flip immediately (no face-down hold — the
+       flip itself is the 220ms CSS transition), then the caller's
+       post-flip pause (260ms, or 350ms for Card 4). */
+    function bacCardTiming(postFlipMs){
+      return bac.fastDeal ? { preFlipMs: 60, postFlipMs: 90 } : { preFlipMs: 0, postFlipMs: postFlipMs };
+    }
+    /* Third-card timing: 380ms face-down beat with the gold glow,
+       flip (220ms), then a 260ms pause. */
+    function bacThirdCardTiming(){
+      return bac.fastDeal ? { preFlipMs: 60, postFlipMs: 90, peel: true } : { preFlipMs: 380, postFlipMs: 260, peel: true };
+    }
+    function bacStartRound(total){
+      const placed = placeBet(total, 'Baccarat', null);
+      if (placed === false) return;
+      bac.betSpots = {
+        player: bac.staged.player.slice(),
+        tie: bac.staged.tie.slice(),
+        banker: bac.staged.banker.slice()
+      };
+      bac.betTotals = { player: bacSpotTotal('player'), tie: bacSpotTotal('tie'), banker: bacSpotTotal('banker') };
+      bac.lastCombo = {
+        player: bac.staged.player.slice(),
+        tie: bac.staged.tie.slice(),
+        banker: bac.staged.banker.slice()
+      };
+      bac.lastTotal = placed;
+      bac.staged = { player: [], tie: [], banker: [] };
+      bac.order = [];
+      bac.repeatArmed = false;
+      bac.winner = null;
+      bac.player = [];
+      bac.banker = [];
+      bac.busy = true;
+      bac.phase = 'dealing';
+      bacHideBanner();
+      bacRender();
+      bacRunDeal(placed);
+    }
+    /* dealHand: the full hand as ONE sequential async/await chain.
+       Every card and every pause is awaited in order — nothing is
+       scheduled in parallel and nothing resolves early. */
+    async function bacRunDeal(totalBet){
+      /* Card 1 — Player 1st card: flip immediately (220ms), score, sleep 260. */
+      await bacDealCard('player', bacCardTiming(260));
+      /* Card 2 — Banker 1st card: flip immediately (220ms), score, sleep 260. */
+      await bacDealCard('banker', bacCardTiming(260));
+      /* Card 3 — Player 2nd card: flip immediately (220ms), score, sleep 260. */
+      await bacDealCard('player', bacCardTiming(260));
+      /* Card 4 — Banker 2nd card: flip immediately (220ms), score, then a
+         slightly longer sleep 350 so both initial hands can be read. */
+      await bacDealCard('banker', bacCardTiming(350));
+      let pScore = bacScore(bac.player);
+      let bScore = bacScore(bac.banker);
+      /* Naturals: an 8 or 9 on either side stands both hands. */
+      if (pScore < 8 && bScore < 8){
+        let p3 = null;
+        if (pScore <= 5){
+          /* Player 3rd card: face-down sleep 380, flip (220ms) +
+             score, then sleep 260. */
+          const c3 = await bacDealCard('player', bacThirdCardTiming());
+          p3 = bacCardVal(c3.rank);
+          pScore = bacScore(bac.player);
+        }
+        bScore = bacScore(bac.banker);
+        if (bacBankerDraws(bScore, p3)){
+          /* Banker 3rd card: face-down sleep 380, flip (220ms) +
+             score, then sleep 260. */
+          await bacDealCard('banker', bacThirdCardTiming());
+          bScore = bacScore(bac.banker);
+        }
+      }
+      /* Winner announcement: sleep 250 after the final card flips
+         before the PLAYER WINS! / BANKER WINS! / TIE! banner displays
+         and bacSettleRound credits any payout. */
+      await bacSleep(bac.fastDeal ? 120 : 250);
+      bacSettleRound(totalBet, pScore, bScore);
+    }
+    function bacSettleRound(totalBet, pScore, bScore){
+      let winner, payout = 0;
+      if (pScore > bScore){ winner = 'player'; payout = bac.betTotals.player * 2; }
+      else if (bScore > pScore){ winner = 'banker'; payout = bac.betTotals.banker * 1.95; }
+      else { winner = 'tie'; payout = bac.betTotals.tie * 9 + bac.betTotals.player + bac.betTotals.banker; }
+      payout = Math.round(payout * 100) / 100;
+      bac.winner = winner;
+      bac.history.push(winner === 'player' ? 'P' : winner === 'banker' ? 'B' : 'T');
+      bac.phase = 'done';
+      bac.busy = false;
+      settle(payout, totalBet, 'Baccarat');
+      const net = Math.round((payout - totalBet) * 100) / 100;
+      const title = winner === 'player' ? 'PLAYER WINS!' : winner === 'banker' ? 'BANKER WINS!' : 'TIE!';
+      const cls = winner === 'player' ? 'blue' : winner === 'banker' ? 'red' : 'green';
+      let sub;
+      if (winner === 'tie' && bac.betTotals.tie <= 0 && payout === totalBet) sub = 'Push — Player & Banker bets refunded';
+      else if (net > 0) sub = '+' + fmt(net) + ' Coins';
+      else if (net < 0) sub = '−' + fmt(Math.abs(net)) + ' Coins';
+      else sub = 'Bets refunded';
+      bacBanner(title + '<span class="sub' + (net < 0 ? ' neg' : '') + '">' + sub + '</span>', cls);
+      $('bacLastOut').textContent = (winner === 'player' ? 'Player' : winner === 'banker' ? 'Banker' : 'Tie') + ' ' + pScore + '–' + bScore + ' (' + (net >= 0 ? '+' : '−') + fmt(Math.abs(net)) + ')';
+      if (net > 0) Sound.coinCascade(net >= 250);
+      else if (winner === 'tie') Sound.pop();
+      else Sound.thud();
+      bacRender();
+    }
+    function bacNewHand(){
+      if (bac.busy || bac.phase !== 'done') return;
+      Sound.click();
+      bac.phase = 'idle';
+      bac.player = [];
+      bac.banker = [];
+      bac.winner = null;
+      bac.betSpots = { player: [], tie: [], banker: [] };
+      bac.betTotals = { player: 0, tie: 0, banker: 0 };
+      bacHideBanner();
+      bacRender();
+    }
+    /* Chip buttons share Blackjack's denominations and colors. Clicking
+       one only moves the gold selection ring onto it — chips land when
+       a betting circle is tapped. */
+    $('bacChipBtns').innerHTML = BJ_CHIPS.map(c =>
+      '<button class="bac-chip" type="button" data-val="' + c.v + '" style="--chip:' + c.color +
+      '" aria-label="Select ' + c.label + ' Coin chip"><span>' + c.label + '</span></button>').join('');
+    document.querySelectorAll('.bac-chip').forEach(btn => {
+      btn.addEventListener('click', () => bacSelectChip(parseInt(btn.dataset.val, 10), btn));
+    });
+    $('bacUndo').addEventListener('click', bacUndoChip);
+    $('bacUndo').addEventListener('dblclick', bacClearStaged);
+    $('bacRepeat').addEventListener('click', bacRepeatBet);
+    $('bacUndoBtn').addEventListener('click', bacUndoChip);
+    $('bacClearBtn').addEventListener('click', bacClearStaged);
+    $('bacDoubleBtn').addEventListener('click', bacDoubleStaged);
+    $('bacRepeatBtn').addEventListener('click', bacRepeatBet);
+    /* Tapping a betting circle stacks the selected chip onto that spot —
+       delegated on #bacSpots because spots re-render on every change. */
+    $('bacSpots').addEventListener('click', (e) => {
+      if (bac.phase !== 'idle' || bac.busy) return;
+      const spot = e.target && e.target.closest ? e.target.closest('.bac-spot') : null;
+      if (!spot) return;
+      bacAddChip(spot.dataset.spot, spot);
+    });
+    $('bacDeal').addEventListener('click', () => {
+      if (bac.phase !== 'idle' || bac.busy) return;
+      const total = bacStagedTotal();
+      /* DEAL stays disabled at 0 staged, so no error toast is needed. */
+      if (!(total > 0)) return;
+      Sound.click();
+      /* placeBet() inside bacStartRound re-validates total <= balance
+         and deducts the full multi-spot total synchronously. */
+      bacStartRound(total);
+    });
+    $('bacNewHand').addEventListener('click', bacNewHand);
+    /* FAST DEAL toggle: bac.fastDeal is hard-initialised to false in
+       the bac state object and is never read from storage, so it
+       starts OFF on every page load — normal deals always run the
+       crisp ~2.5-3.5s sequence unless the player manually clicks
+       FAST DEAL ON (fast ~0.8s deals). Switchable anytime —
+       the deal chain reads bac.fastDeal at every step. */
+    bac.fastDeal = false;
+    function bacRenderFastToggle(){
+      const t = $('bacFastDeal');
+      if (!t) return;
+      t.classList.toggle('on', !!bac.fastDeal);
+      t.setAttribute('aria-checked', bac.fastDeal ? 'true' : 'false');
+      const st = t.querySelector('.bf-state');
+      if (st) st.textContent = bac.fastDeal ? 'ON' : 'OFF';
+    }
+    $('bacFastDeal').addEventListener('click', () => {
+      bac.fastDeal = !bac.fastDeal;
+      Sound.click();
+      bacRenderFastToggle();
+      toast(bac.fastDeal ? 'Fast Deal ON — quick 0.8s deals.' : 'Fast Deal OFF — live-dealer pace.', 'gold');
+    });
+    bacRenderFastToggle();
+    bacBuildShoe();
+    bacRender();
 
     /* ==================== APEX OLYMPUS — 16:9 WIDESCREEN CASCADE SLOT ====================
        A Stake / Rainbet-style widescreen video slot (Gates of Olympus /
