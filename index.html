@@ -6890,7 +6890,7 @@
       bj.repeatArmed = false;
       const spotsEl = $('bjSpots');
       if (spotsEl) spotsEl.classList.remove('sweep-win', 'sweep-lose');
-      bj.busy = true; bj.settled = false;
+      bj.busy = true; bj.settled = false; bj.settling = false;
       bj.phase = 'dealing';
       bj.holeHidden = true;
       bj.dealer = [bjDraw(), bjDraw()];
@@ -7007,25 +7007,42 @@
       setTimeout(step, 520);
     }
     function bjFinishRound(){
+      /* Settle-once lock: the payout table below runs exactly once per
+         round, so the full credit can never be split or fired twice. */
+      if (bj.settling || bj.settled) return;
+      bj.settling = true;
       const dVal = bjHandValue(bj.dealer).total;
       const dBust = dVal > 21;
       const dealerNat = bjIsNatural(bj.dealer);
       let totalPayout = 0, totalBet = 0;
       const lines = [];
+      /* PAYOUT TABLE — h.bet is the hand's FINAL stake (a doubled hand's
+         bet is already 2x the original wager, split hands carry their
+         own stake), and h.payout is the TOTAL credited back for it:
+           natural Blackjack  -> bet x 2.5  (stake back + 3:2 profit)
+           standard win       -> bet x 2    (stake back + 1:1 profit;
+                                 a doubled hand therefore returns 4x
+                                 the original bet, +2x net profit)
+           push               -> bet x 1    (exact stake refunded)
+           loss / bust        -> 0
+         settle() then credits totalPayout in full on top of the stake
+         already deducted at DEAL (plus any DOUBLE / SPLIT extra stake),
+         so a 500 Coin win lands 1,000 Coins and a natural lands 1,250. */
       bj.hands.forEach((h, i) => {
         totalBet += h.bet;
         const v = bjHandValue(h.cards).total;
         const tag = bj.hands.length > 1 ? 'Hand ' + (i + 1) + ': ' : '';
-        if (h.result === 'bust' || v > 21){ h.result = 'lose'; lines.push(tag + 'BUST'); }
+        if (h.result === 'bust' || v > 21){ h.result = 'lose'; h.payout = 0; lines.push(tag + 'BUST'); }
         else if (bjIsNatural(h.cards) && !h.doubled && bj.hands.length === 1){
-          if (dealerNat){ h.result = 'push'; totalPayout += h.bet; lines.push('PUSH — BOTH BLACKJACK'); }
-          else { h.result = 'blackjack'; totalPayout += h.bet * 2.5; lines.push('BLACKJACK!'); }
+          if (dealerNat){ h.result = 'push'; h.payout = h.bet; lines.push('PUSH — BOTH BLACKJACK'); }
+          else { h.result = 'blackjack'; h.payout = h.bet * 2.5; lines.push('BLACKJACK!'); }
         }
-        else if (dealerNat){ h.result = 'lose'; lines.push(tag + 'DEALER BLACKJACK'); }
-        else if (dBust){ h.result = 'win'; totalPayout += h.bet * 2; lines.push(tag + 'DEALER BUSTS — YOU WIN!'); }
-        else if (v > dVal){ h.result = 'win'; totalPayout += h.bet * 2; lines.push(tag + 'YOU WIN!'); }
-        else if (v < dVal){ h.result = 'lose'; lines.push(tag + 'DEALER WINS'); }
-        else { h.result = 'push'; totalPayout += h.bet; lines.push(tag + 'PUSH'); }
+        else if (dealerNat){ h.result = 'lose'; h.payout = 0; lines.push(tag + 'DEALER BLACKJACK'); }
+        else if (dBust){ h.result = 'win'; h.payout = h.bet * 2; lines.push(tag + 'DEALER BUSTS — YOU WIN!'); }
+        else if (v > dVal){ h.result = 'win'; h.payout = h.bet * 2; lines.push(tag + 'YOU WIN!'); }
+        else if (v < dVal){ h.result = 'lose'; h.payout = 0; lines.push(tag + 'DEALER WINS'); }
+        else { h.result = 'push'; h.payout = h.bet; lines.push(tag + 'PUSH'); }
+        totalPayout += h.payout;
       });
       totalPayout = Math.round(totalPayout * 100) / 100;
       /* Chip payout choreography: on a win the dealer's matching chips
@@ -7047,6 +7064,8 @@
       }, bj.payoutAmt > 0 ? 780 : 380);
     }
     function bjSettleFinal(totalPayout, totalBet, lines){
+      /* Settle-once guard: the full payout is credited exactly once. */
+      if (bj.settled) return;
       const spotsEl = $('bjSpots');
       if (spotsEl) spotsEl.classList.remove('sweep-win', 'sweep-lose');
       bj.payoutAmt = 0;
@@ -7055,18 +7074,32 @@
       bj.phase = 'done';
       bj.busy = false;
       bj.settled = true;
+      /* settle() credits totalPayout in full (2x win / 2.5x natural /
+         1x push of the final stake), records net profit = payout −
+         total wagered (DOUBLE / SPLIT extras included) in Stats &
+         Fairness, the bet history and the Live Bets feed. */
       settle(totalPayout, totalBet, 'Blackjack');
+      /* Force the post-payout balance + stats to Firebase NOW instead
+         of riding the ~950ms throttled sync: an immediate sync also
+         extends the echo-suppression window, so a stale /users
+         snapshot can never roll the wallet back to its pre-payout
+         balance and eat the win. */
+      try { lastDbSyncAt = 0; syncUserToDb(); } catch(e){}
       const net = Math.round((totalPayout - totalBet) * 100) / 100;
+      const effMult = totalBet > 0 ? (Math.round(totalPayout / totalBet * 100) / 100).toFixed(2) + 'x' : '0.00x';
       const anyBj = bj.hands.some(h => h.result === 'blackjack');
       const anyWin = bj.hands.some(h => h.result === 'win');
       const allPush = bj.hands.every(h => h.result === 'push');
       let cls = 'lose', sub = '';
-      if (anyBj){ cls = ''; sub = '+' + fmt(totalPayout - totalBet) + ' Coins'; Sound.coinCascade(true); }
-      else if (anyWin){ cls = ''; sub = (net >= 0 ? '+' : '−') + fmt(Math.abs(net)) + ' Coins'; Sound.coinCascade(net >= 250); }
-      else if (allPush){ cls = 'push'; sub = 'Bet refunded'; Sound.pop(); }
+      /* Banner shows NET profit plus the effective return multiple:
+         a 500 Coin standard win reads "+500.00 Coins (2.00x)" and a
+         natural reads "+750.00 Coins (2.50x — BLACKJACK!)". */
+      if (anyBj){ cls = ''; sub = '+' + fmt(net) + ' Coins (' + effMult + ' — BLACKJACK!)'; Sound.coinCascade(true); }
+      else if (anyWin){ cls = ''; sub = (net >= 0 ? '+' : '−') + fmt(Math.abs(net)) + ' Coins (' + effMult + ')'; Sound.coinCascade(net >= 250); }
+      else if (allPush){ cls = 'push'; sub = 'Bet refunded — ' + fmt(totalPayout) + ' Coins back (+0.00 Coins)'; Sound.pop(); }
       else { sub = '−' + fmt(totalBet - totalPayout) + ' Coins'; Sound.thud(); }
       bjBanner(lines.join('<br />') + '<span class="sub">' + sub + '</span>', cls);
-      $('bjLastOut').textContent = lines.join(' · ') + ' (' + (net >= 0 ? '+' : '−') + fmt(Math.abs(net)) + ')';
+      $('bjLastOut').textContent = lines.join(' · ') + ' · Paid ' + fmt(totalPayout) + ' Coins (' + effMult + ', net ' + (net >= 0 ? '+' : '−') + fmt(Math.abs(net)) + ')';
       bjRender();
     }
     /* Build the 6 chip buttons from BJ_CHIPS so colors/labels live in one
