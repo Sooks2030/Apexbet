@@ -93,6 +93,28 @@
       .icon-btn.discord-btn:hover{background:#5865F2;border-color:#5865F2;color:#fff}
       .icon-btn.discord-btn:focus-visible{outline:2px solid #5865F2;outline-offset:2px}
       .icon-btn.discord-btn svg{display:block;flex:0 0 auto}
+      .icon-btn.updates-btn{position:relative;text-decoration:none}
+      .updates-dot{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#00E701;border:2px solid var(--bg);box-shadow:0 0 9px rgba(0,231,1,.95),0 0 4px rgba(0,231,1,.8);display:none;pointer-events:none}
+      .updates-dot.show{display:block;animation:pulse 1.8s infinite}
+      .updates-modal{background:#161522;width:min(620px,100%)}
+      .updates-list{max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;margin-top:14px;padding-right:4px}
+      .upd-card{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:14px 15px;text-align:left}
+      .upd-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      .upd-ver{font-family:var(--font-disp);font-weight:700;font-size:14.5px;color:var(--gold)}
+      .upd-date{font-size:11.5px;color:var(--muted);font-weight:700}
+      .upd-tag{font-size:9.5px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:99px;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+      .upd-tag.new{background:rgba(0,231,1,.16);border:1px solid rgba(0,231,1,.55);color:#5CFF62}
+      .upd-tag.improved{background:rgba(109,93,246,.2);border:1px solid rgba(155,81,224,.6);color:#CDBFFF}
+      .upd-tag.fixed{background:rgba(255,184,0,.14);border:1px solid rgba(255,184,0,.55);color:var(--gold)}
+      .upd-title{font-weight:800;font-size:14.5px;margin-top:7px}
+      .upd-card ul{margin:7px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.55}
+      .upd-card li{margin:2px 0}
+      .upd-admin-form{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:13px;text-align:left}
+      .upd-admin-form.show{display:block}
+      .chat-mod-error{display:none;margin:0 11px 10px;background:rgba(255,77,94,.12);border:1px solid rgba(255,77,94,.55);color:#FF8A94;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700;line-height:1.4}
+      .chat-mod-error.show{display:block}
+      .username-setup-error{display:none;background:rgba(255,77,94,.12);border:1px solid rgba(255,77,94,.6);color:#FF6B78;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.45;margin-top:12px;text-align:left}
+      .username-setup-error.show{display:block}
 
       /* ============ SHELL ============ */
       .shell{flex:1;width:100%;max-width:1720px;margin:0 auto;display:flex;align-items:flex-start;gap:0}
@@ -1166,6 +1188,10 @@
           <a class="icon-btn discord-btn" href="https://discord.gg/tHnzGxQeUW" target="_blank" rel="noopener noreferrer" title="Join our Discord" aria-label="Join our Discord">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.095 2.157 2.418 0 1.334-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.095 2.157 2.418 0 1.334-.946 2.418-2.157 2.418z"/></svg>
           </a>
+          <button class="icon-btn updates-btn" id="updatesBtn" type="button" title="Updates & Changelog" aria-label="Updates and Changelog">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="updates-dot" id="updatesDot" aria-hidden="true"></span>
+          </button>
         </div>
       </div>
     </header>
@@ -1814,6 +1840,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
           </button>
         </form>
+        <div class="chat-mod-error" id="chatModError" role="alert" aria-live="polite"></div>
       </aside>
     </div>
 
@@ -2177,6 +2204,61 @@
       </div>
     </div>
 
+    <!-- ================= UPDATES / CHANGELOG MODAL ================= -->
+    <div class="modal-back" id="updatesBack">
+      <div class="modal updates-modal" role="dialog" aria-modal="true" aria-labelledby="updatesTitle">
+        <div class="modal-head">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9B51E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <h2 id="updatesTitle">Updates &amp; Changelog</h2>
+          <button class="icon-btn" id="updatesClose" aria-label="Close updates">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <p style="margin:0">What is new on APEX.BET — newest first.</p>
+        <div class="updates-list" id="updatesList"></div>
+        <div class="upd-admin-form" id="updAdminForm">
+          <h3 style="margin:0 0 9px">Add Update (Admin only)</h3>
+          <div class="admin-row">
+            <input class="admin-input" id="updAdminTitle" type="text" maxlength="80" placeholder="Update title" aria-label="Update title" autocomplete="off" />
+            <select class="admin-input" id="updAdminTag" aria-label="Update category" style="flex:0 0 132px;min-width:132px"><option value="NEW">NEW</option><option value="IMPROVED">IMPROVED</option><option value="FIXED">FIXED</option></select>
+          </div>
+          <div class="admin-row" style="margin-top:8px">
+            <input class="admin-input" id="updAdminBody" type="text" maxlength="300" placeholder="What changed? (one bullet)" aria-label="Update details" autocomplete="off" />
+            <button type="button" class="admin-gold-btn" id="updAdminAddBtn">Add Update</button>
+          </div>
+          <div class="admin-status" id="updAdminStatus"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= USERNAME SETUP MODAL (first-time Google accounts) ================= -->
+    <div class="modal-back" id="usernameSetupBack">
+      <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="usernameSetupTitle" style="background:#161329">
+        <div class="auth-logo">
+          <svg width="52" height="52" viewBox="0 0 40 40" aria-hidden="true">
+            <defs><linearGradient id="lgSetup" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6D5DF6"/><stop offset="1" stop-color="#9B51E0"/></linearGradient></defs>
+            <path d="M20 2 L38 36 L29 36 L20 16.5 L11 36 L2 36 Z" fill="url(#lgSetup)"/>
+            <rect x="14.4" y="26.6" width="11.2" height="3.6" fill="#FFB800"/>
+          </svg>
+          <div class="logo-word" style="font-size:28px">APEX<span class="bet">.BET</span></div>
+        </div>
+        <h2 id="usernameSetupTitle" style="font-family:var(--font-disp);margin:10px 0 4px;font-size:21px;letter-spacing:.03em">Choose your username</h2>
+        <p style="margin:0">Your Google name cannot be used as your APEX.BET username. Pick a clean username below to finish creating your account and claim your <b style="color:var(--gold)">+1,000 Coins Sign-Up Bonus</b>.</p>
+        <form id="usernameSetupForm" style="margin-top:16px;text-align:left">
+          <div class="username-wrap">
+            <input id="usernameSetupInput" type="text" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter username" aria-label="Choose a username" />
+          </div>
+          <div class="username-meta">
+            <span class="username-msg" id="usernameSetupHint">3–16 characters — letters, numbers and underscores only.</span>
+            <span class="username-count num" id="usernameSetupCount">0 / 16</span>
+          </div>
+          <div class="username-setup-error" id="usernameSetupError" role="alert">This username is not allowed. Please choose another.</div>
+          <button type="submit" class="action-btn" id="usernameSetupBtn" style="margin-top:14px">Create My Account</button>
+          <button type="button" class="ghost-btn" id="usernameSetupSignOut" style="width:100%;margin-top:9px">Sign out instead</button>
+        </form>
+      </div>
+    </div>
+
     <!-- ================= MOBILE BOTTOM NAV (Mobile Mode only) ================= -->
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
       <button class="mnav-btn active" data-mnav="lobby">
@@ -2225,6 +2307,39 @@
     <div class="toast-zone" id="toastZone"></div>
     <script>
     'use strict';
+    /* ==================== SITE UPDATES / CHANGELOG ====================
+       Add new entries at the TOP of this array (newest first). Each
+       entry: version, date (YYYY-MM-DD), category tag
+       (NEW / IMPROVED / FIXED), title, and a changes bullet list.
+       The header bell button shows its glowing dot until the visitor
+       has opened the changelog for the latest version (tracked in
+       localStorage under apex_updates_seen). Admin-added entries are
+       stored on top of this list under apex_custom_updates. */
+    const SITE_UPDATES = [
+      { version: '1.7.0', date: '2026-11-29', category: 'NEW', title: 'Username & Chat Moderation + Updates Bell', changes: [
+        'Strict username filter: slurs, hate speech, explicit terms and staff-impersonation names can no longer be used as usernames — including leetspeak, spacing and repeated-letter bypass attempts.',
+        'The same filter now guards Live Chat, so blocked language cannot be sent in chat either.',
+        'New bell button in the header opens this Updates & Changelog — the glowing dot means there is something new to read.'
+      ]},
+      { version: '1.6.0', date: '2026-11-29', category: 'NEW', title: 'Baccarat — 7th Apex Original', changes: [
+        'Baccarat joins the lobby: Player / Tie / Banker betting circles with Blackjack-style chips, a bead road of the last 12 hands, and the full casino third-card rules.',
+        'Live-dealer pacing: cards slide in face-down and flip one by one, with a FAST DEAL toggle for quick rounds.'
+      ]},
+      { version: '1.5.0', date: '2026-11-29', category: 'IMPROVED', title: 'Apex Olympus — Widescreen Slot', changes: [
+        'Apex Olympus rebuilt as a 16:9 widescreen video slot: 6×5 pay-anywhere tumbles, Multiplier Orbs up to 500x, BUY FREE SPINS and DOUBLE CHANCE.',
+        'Real casino spin pacing (~2.3s) with staggered column stops, a slam-stop button, and a separate TURBO toggle for fast spins.'
+      ]},
+      { version: '1.4.0', date: '2026-11-29', category: 'NEW', title: 'Discord Community', changes: [
+        'New Discord button in the header — join the APEX.BET community server in one tap.'
+      ]},
+      { version: '1.3.0', date: '2026-11-28', category: 'NEW', title: 'Live Chat, Leaderboard & Coin Rain', changes: [
+        'Live Chat and Live Bets run on Firebase Realtime Database, with the Leaderboard built from real registered accounts.',
+        'Admin Coin Rain with a server-synced one-claim lock, a one-time 1,000 Coins Sign-Up Bonus, and the Settings promo code Release worth +5,000 Coins.'
+      ]},
+      { version: '1.0.0', date: '2026-11-28', category: 'NEW', title: 'APEX.BET Launch — Apex Originals', changes: [
+        'APEX.BET opens with its original games — Crash, Mines, Plinko, Case Unbox and Blackjack — plus VIP ranks from Bronze to Apex Royalty, Google Sign-In, and virtual Coins only (no real money).'
+      ]}
+    ];
     /* ==================== CORE STATE ==================== */
     const $ = id => document.getElementById(id);
     const fmt = n => n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -2316,6 +2431,100 @@
       } catch(e){}
     }
     function escHtml(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    /* ============ USERNAME & CHAT MODERATION (strict profanity filter) ============
+       One centralized gate for every identity surface: Google first-time
+       account setup, the Profile / Display Username editors, and Live
+       Chat. isUsernameAllowed() normalizes BEFORE checking so bypass
+       attempts fail: lowercase, leetspeak decoded (0->o, 1->i/l, 3->e,
+       4->a, 5->s, 7->t, @->a, $->s, plus 8->b, 9->g, !->i, |->l),
+       spaces / underscores / dashes / symbols stripped, and repeated
+       letters collapsed ("fuuuck" -> "fuck"). The normalized name is
+       then substring-checked against the blocklist below, so a blocked
+       term hidden inside a longer name is still caught. */
+    const USERNAME_NOT_ALLOWED_MSG = 'This username is not allowed. Please choose another.';
+    const MOD_SLURS = ['nigger','nigga','niglet','niggah','chink','spic','spick','kike','gook','wetback','beaner','jigaboo','coon','porchmonkey','zipperhead','raghead','towelhead','faggot','fag','fagg','dyke','tranny','shemale','retard','retarded','spastic','spaz','mongoloid','downie','windowlicker'];
+    const MOD_PROFANITY = ['fuck','fucker','fucking','motherfucker','shit','shitty','bullshit','bitch','bitches','cunt','whore','slut','slutty','bastard','asshole','jackass','dickhead','shithead','fuckface','twat','wanker','skank','hoe','thot'];
+    const MOD_SEXUAL = ['porn','porno','pornography','sex','anal','cum','cumshot','blowjob','handjob','masturbate','masturbation','dildo','vibrator','penis','vagina','cock','dick','pussy','erection','orgasm','semen','boner','boobs','tits','nipple','nipples','hardcore','hentai','molest','molester','rape','rapist','pedophile','pedophilia','pedo','incest','bestiality','necrophilia','nudes','stripper','hooker','escort','xxx'];
+    const MOD_HATE = ['nazi','hitler','heilhitler','whitepower','kkk','gasjews','killjews','killgays','killall'];
+    const MOD_IMPERSONATION = ['admin','administrator','moderator','moderators','staff','system','sysop','apexbet','apexadmin','apexstaff','apexsupport','official','support','helpdesk','owner','developer','devteam','securityteam','rootuser'];
+    const MOD_BLOCKLIST_ALL = MOD_SLURS.concat(MOD_PROFANITY, MOD_SEXUAL, MOD_HATE, MOD_IMPERSONATION);
+    /* Chat blocks slurs / profanity / sexual / hate terms. Impersonation
+       words stay allowed in chat — players may legitimately talk about
+       admins, staff or support in conversation. */
+    const MOD_BLOCKLIST_CHAT = MOD_SLURS.concat(MOD_PROFANITY, MOD_SEXUAL, MOD_HATE);
+    function modNormalizeWith(input, oneAs){
+      let s = String(input == null ? '' : input).toLowerCase();
+      const leet = { '0':'o', '1':oneAs, '3':'e', '4':'a', '5':'s', '7':'t', '@':'a', '$':'s', '8':'b', '9':'g', '!':'i', '|':'l', '+':'t' };
+      s = s.split('').map(ch => leet[ch] || ch).join('');
+      s = s.replace(/[^a-z]/g, '');
+      s = s.replace(/(.)\1+/g, '$1');
+      return s;
+    }
+    function modNormalizeRawWith(input, oneAs){
+      let s = String(input == null ? '' : input).toLowerCase();
+      const leet = { '0':'o', '1':oneAs, '3':'e', '4':'a', '5':'s', '7':'t', '@':'a', '$':'s', '8':'b', '9':'g', '!':'i', '|':'l', '+':'t' };
+      s = s.split('').map(ch => leet[ch] || ch).join('');
+      return s.replace(/[^a-z]/g, '');
+    }
+    function modNormalize(input){ return modNormalizeWith(input, 'i'); }
+    /* Collapsed-form set: only terms whose collapsed form is 4+ chars
+       (and not a common innocent fragment) are substring-checked in
+       collapsed form — shorter collapsed forms like "con" (from a
+       double-letter slur) would false-block everyday words such as
+       "congrats". Those short terms are still caught in raw form. */
+    const MOD_AMBIG_COLLAPSED = new Set(['bobs']);
+    function modNormSet(list){
+      const out = new Set();
+      list.forEach(w => { const n = modNormalize(w); if (n.length >= 4 && !MOD_AMBIG_COLLAPSED.has(n)) out.add(n); });
+      return out;
+    }
+    function modRawSet(list){
+      const out = new Set();
+      list.forEach(w => { const n = modNormalizeRawWith(w, 'i'); if (n.length >= 3) out.add(n); });
+      return out;
+    }
+    const MOD_NORM_ALL = modNormSet(MOD_BLOCKLIST_ALL);
+    const MOD_RAW_ALL = modRawSet(MOD_BLOCKLIST_ALL);
+    const MOD_NORM_CHAT = modNormSet(MOD_BLOCKLIST_CHAT);
+    const MOD_RAW_CHAT = modRawSet(MOD_BLOCKLIST_CHAT);
+    /* Concatenated-message check (catches spaced-out evasions like
+       "f u c k"): same sets minus terms that commonly span innocent
+       word boundaries ("bob see..." / "it its..."). */
+    const MOD_NORM_CHAT_JOIN = new Set([...MOD_NORM_CHAT].filter(t => t !== 'tits'));
+    const MOD_RAW_CHAT_JOIN = new Set([...MOD_RAW_CHAT].filter(t => t !== 'tits'));
+    function modContainsBlocked(normalized, set){
+      if (!normalized) return false;
+      for (const term of set){ if (term && normalized.indexOf(term) !== -1) return true; }
+      return false;
+    }
+    function modIsBlocked(raw, normSet, rawSet){
+      /* Check both leet readings of "1" (i and l) so neither bypass works. */
+      if (modContainsBlocked(modNormalizeWith(raw, 'i'), normSet)) return true;
+      if (modContainsBlocked(modNormalizeWith(raw, 'l'), normSet)) return true;
+      if (modContainsBlocked(modNormalizeRawWith(raw, 'i'), rawSet)) return true;
+      if (modContainsBlocked(modNormalizeRawWith(raw, 'l'), rawSet)) return true;
+      return false;
+    }
+    function isUsernameAllowed(username){
+      if (username == null) return false;
+      const raw = String(username);
+      if (!raw.trim()) return false;
+      if (!modNormalize(raw)) return false;
+      return !modIsBlocked(raw, MOD_NORM_ALL, MOD_RAW_ALL);
+    }
+    function containsBlockedLanguage(text){
+      if (!text) return false;
+      const raw = String(text);
+      /* Per-word check first (the normal case) ... */
+      const tokens = raw.split(/[^a-zA-Z0-9@$!|+]+/).filter(Boolean);
+      for (const tok of tokens){ if (modIsBlocked(tok, MOD_NORM_CHAT, MOD_RAW_CHAT)) return true; }
+      /* ... then the whole message joined, for spaced-out evasions. */
+      if (modIsBlocked(raw, MOD_NORM_CHAT_JOIN, MOD_RAW_CHAT_JOIN)) return true;
+      return false;
+    }
+    /* First-time Google setup gate: a pending profile creation waiting
+       for a clean username (see bootstrapDbProfile + the setup modal). */
+    let pendingUsernameSetup = null;
     function favoriteGameCalc(){
       let fav = '', favCount = 0, favWag = -1;
       try {
@@ -2475,12 +2684,22 @@
     function bootstrapDbProfile(user){
       if (!user) return;
       if (user.isDemo || !db || !dbRef || !dbGet){
+        /* Offline / demo path: the same moderation gate applies to a
+           brand-new local account before its bonus or profile save. */
+        if (!user.isDemo && S.isNewLocalAccount && !S.signupBonusClaimed){
+          const proposedLocal = S.customUsername || user.displayName || '';
+          if (proposedLocal && !isUsernameAllowed(proposedLocal) && !isAdminUser(user)){
+            pendingUsernameSetup = { user: user, isNewProfile: false };
+            openUsernameSetup();
+            return;
+          }
+        }
         try { syncUserToDb(); } catch(e){}
         handleLocalSignupBonus(user);
         return;
       }
       const st = dbBootstrapState[user.uid];
-      if (st === 'pending') return;
+      if (st === 'pending' || st === 'setup') return;
       if (st === 'done'){ try { syncUserToDb(); } catch(e){} return; }
       dbBootstrapState[user.uid] = 'pending';
       (async () => {
@@ -2492,6 +2711,20 @@
              slip in between the check and the state changes. */
           dbBootstrapState[user.uid] = 'done';
           if (!snap.exists()){
+            /* Username moderation gate (first-time accounts only): if
+               the name that would be written to /users/{uid} — the
+               saved custom username, or the Google display name —
+               fails the filter, DO NOT create the database profile.
+               Re-arm the bootstrap gate so syncUserToDb() stays
+               blocked, and prompt for a clean custom username first.
+               The setup modal resumes creation once one is chosen. */
+            const proposedName = S.customUsername || user.displayName || '';
+            if (proposedName && !isUsernameAllowed(proposedName) && !isAdminUser(user)){
+              dbBootstrapState[user.uid] = 'setup';
+              pendingUsernameSetup = { user: user, isNewProfile: true };
+              openUsernameSetup();
+              return;
+            }
             const dev = isAdminUser(user);
             S.balance = 1000;
             S.signupBonusClaimed = true;
@@ -2506,6 +2739,10 @@
             toast('Welcome to APEX.BET! +1,000.00 Coins Sign-Up Bonus added!', 'gold');
           } else {
             const d = snap.val() || {};
+            /* Returning account: adopt the username already stored on
+               the Firebase profile — it is the account's established
+               name, so a Google display name is never re-judged. */
+            if (typeof d.username === 'string' && d.username && !S.customUsername) S.customUsername = d.username;
             if (typeof d.balance === 'number' && isFinite(d.balance)) S.balance = d.balance;
             if (d.vipTier && TIERS.some(t => t.name === d.vipTier)) S.vipTier = d.vipTier;
             if (typeof d.isVerified === 'boolean') S.isVerified = d.isVerified;
@@ -2523,6 +2760,51 @@
           if (dbBootstrapState[user.uid] === 'pending') dbBootstrapState[user.uid] = 'done';
         }
       })();
+    }
+    /* ============ USERNAME SETUP MODAL (blocked Google names) ============
+       Shown only when a first-time Google account's display name fails
+       isUsernameAllowed(). No database profile, no sign-up bonus and
+       no local save happen until a clean username is submitted here —
+       the inline red error uses the exact moderation wording. */
+    function openUsernameSetup(){
+      const b = $('usernameSetupBack'); if (!b) return;
+      const inp = $('usernameSetupInput'); if (inp) inp.value = '';
+      const err = $('usernameSetupError'); if (err) err.classList.remove('show');
+      const hint = $('usernameSetupHint'); if (hint){ hint.textContent = '3–16 characters — letters, numbers and underscores only.'; hint.className = 'username-msg'; }
+      const cnt = $('usernameSetupCount'); if (cnt) cnt.textContent = '0 / 16';
+      b.classList.add('open');
+      setTimeout(() => { try { $('usernameSetupInput').focus(); } catch(e){} }, 60);
+    }
+    function closeUsernameSetup(){ const b = $('usernameSetupBack'); if (b) b.classList.remove('open'); }
+    function completeUsernameSetup(v){
+      const pend = pendingUsernameSetup;
+      pendingUsernameSetup = null;
+      S.customUsername = v;
+      closeUsernameSetup();
+      if (pend && pend.user && currentUser && pend.user.uid === currentUser.uid && pend.isNewProfile){
+        /* Resume the first-time creation that was blocked: award the
+           one-time bonus and create /users/{uid} under the clean name. */
+        dbBootstrapState[currentUser.uid] = 'done';
+        const dev = isAdminUser(currentUser);
+        S.balance = 1000;
+        S.signupBonusClaimed = true;
+        if (dev){ S.vipTier = 'Apex Bet Dev'; S.isVerified = true; }
+        else if (!S.vipTier) S.vipTier = 'Bronze';
+        saveUserData();
+        try { lastDbSyncAt = 0; syncUserToDb(); } catch(e){}
+        refreshWallet();
+        try { syncVerifiedBadge(); } catch(e){}
+        try { syncCustomProfile(); } catch(e){}
+        try { Sound.coinCascade(true); } catch(e){}
+        toast('Welcome to APEX.BET! +1,000.00 Coins Sign-Up Bonus added!', 'gold');
+      } else {
+        /* Offline first-time account: the local one-time bonus check
+           runs now that a clean username exists. */
+        try { handleLocalSignupBonus(currentUser); } catch(e){}
+        persistCustomProfile();
+        syncCustomProfile();
+        if (!S.signupBonusClaimed) toast('Profile updated!', 'green');
+      }
     }
     function startRtdbListeners(){
       if (rtdbStarted || !db || !dbRef || !dbOnValue) return;
@@ -2587,6 +2869,10 @@
     function pushChatToDb(text, opts){
       opts = opts || {};
       if (!currentUser) return false;
+      /* Chat moderation: the same strict filter as usernames guards
+         every outgoing chat message (admin announcements and Coin Rain
+         system posts are exempt — they are fixed staff messages). */
+      if (!opts.isAdmin && !opts.rainAmount && containsBlockedLanguage(text)) return false;
       const rainAmount = Math.floor(+opts.rainAmount || 0);
       const createdAt = Date.now();
       if (!db || !dbPush || !dbRef || currentUser.isDemo){
@@ -3616,6 +3902,10 @@
       if (v.length < 3) return 'Too short — usernames need at least 3 characters.';
       if (v.length > 16) return 'Too long — usernames can be at most 16 characters.';
       if (!USERNAME_RE.test(v)) return 'Invalid — only letters, numbers and underscores (_) are allowed.';
+      /* Strict moderation gate — every username save in the app funnels
+         through this function, so a blocked name can never be saved
+         from the Profile page or the Display Username editor. */
+      if (!isUsernameAllowed(v)) return USERNAME_NOT_ALLOWED_MSG;
       return '';
     }
     function updateUsernameMeta(){
@@ -4322,10 +4612,147 @@
       if (!requireAuth()) return;
       const v = $('chatInput').value.trim();
       if (!v) return;
+      const modErr = $('chatModError');
+      if (containsBlockedLanguage(v)){
+        if (modErr){ modErr.textContent = 'That message can\u2019t be sent — it contains language that isn\u2019t allowed in Live Chat. Please reword it and try again.'; modErr.classList.add('show'); }
+        toast('Message blocked — that language isn\u2019t allowed in Live Chat.', 'red');
+        try { Sound.thud(); } catch(_){}
+        $('chatInput').focus();
+        return;
+      }
+      if (modErr) modErr.classList.remove('show');
       const ok = pushChatToDb(v, {});
       if (ok){ $('chatInput').value = ''; Sound.click(); }
       else { toast('Could not send — check your connection and try again.', 'red'); }
     });
+    $('chatInput').addEventListener('input', () => { const m = $('chatModError'); if (m) m.classList.remove('show'); });
+    /* ============ USERNAME SETUP FORM (first-time blocked names) ============ */
+    (function wireUsernameSetup(){
+      const form = $('usernameSetupForm'); if (!form) return;
+      const inp = $('usernameSetupInput');
+      inp.addEventListener('input', () => {
+        const cnt = $('usernameSetupCount'); if (cnt) cnt.textContent = inp.value.length + ' / 16';
+        const err = $('usernameSetupError'); if (err) err.classList.remove('show');
+        const hint = $('usernameSetupHint');
+        if (hint){
+          const e2 = validateUsername(inp.value.trim());
+          if (!inp.value){ hint.textContent = '3–16 characters — letters, numbers and underscores only.'; hint.className = 'username-msg'; }
+          else if (e2){ hint.textContent = e2; hint.className = 'username-msg err'; }
+          else { hint.textContent = 'Looks good — this name is available to use.'; hint.className = 'username-msg ok'; }
+        }
+      });
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const v = inp.value.trim();
+        /* Registration gate: account creation is blocked completely
+           until the chosen username passes format + moderation. */
+        if (!isUsernameAllowed(v)){
+          const err = $('usernameSetupError');
+          if (err){ err.textContent = USERNAME_NOT_ALLOWED_MSG; err.classList.add('show'); }
+          inp.focus();
+          try { Sound.thud(); } catch(_){}
+          return;
+        }
+        const ferr = validateUsername(v);
+        if (ferr){
+          const err = $('usernameSetupError');
+          if (err){ err.textContent = ferr; err.classList.add('show'); }
+          inp.focus();
+          try { Sound.thud(); } catch(_){}
+          return;
+        }
+        completeUsernameSetup(v);
+        try { Sound.coinCascade(false); } catch(_){}
+      });
+      $('usernameSetupSignOut').addEventListener('click', () => {
+        pendingUsernameSetup = null;
+        closeUsernameSetup();
+        try { handleSignOut(); } catch(_){}
+      });
+      /* No click-outside / escape close: a blocked first-time account
+         must either pick a clean username or sign out. */
+    })();
+    /* ============ UPDATES / CHANGELOG MODAL ============ */
+    const UPDATES_SEEN_KEY = 'apex_updates_seen_version';
+    const UPDATES_CUSTOM_KEY = 'apex_custom_updates';
+    function customUpdates(){
+      try { const a = JSON.parse(localStorage.getItem(UPDATES_CUSTOM_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+      catch(e){ return []; }
+    }
+    function allUpdates(){ return customUpdates().concat(SITE_UPDATES); }
+    function latestUpdateId(){ const a = allUpdates(); return a.length ? String(a[0].version) + '|' + String(a[0].date) : ''; }
+    function syncUpdatesDot(){
+      const dot = $('updatesDot'); if (!dot) return;
+      let seen = '';
+      try { seen = localStorage.getItem(UPDATES_SEEN_KEY) || ''; } catch(e){}
+      dot.classList.toggle('show', !!latestUpdateId() && seen !== latestUpdateId());
+    }
+    function updTagClass(cat){ const c = String(cat || 'NEW').toUpperCase(); return c === 'IMPROVED' ? 'improved' : c === 'FIXED' ? 'fixed' : 'new'; }
+    function renderUpdatesList(){
+      const list = $('updatesList'); if (!list) return;
+      list.innerHTML = '';
+      allUpdates().forEach(u => {
+        const card = document.createElement('div');
+        card.className = 'upd-card';
+        const head = document.createElement('div');
+        head.className = 'upd-head';
+        head.innerHTML = '<span class="upd-ver">v' + escHtml(u.version) + '</span><span class="upd-tag ' + updTagClass(u.category) + '">' + escHtml(String(u.category || 'NEW').toUpperCase()) + '</span><span class="upd-date">' + escHtml(u.date) + '</span>';
+        const title = document.createElement('div');
+        title.className = 'upd-title';
+        title.textContent = u.title || '';
+        card.appendChild(head); card.appendChild(title);
+        const ul = document.createElement('ul');
+        (Array.isArray(u.changes) ? u.changes : []).forEach(ch => {
+          const li = document.createElement('li');
+          li.textContent = ch;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+        list.appendChild(card);
+      });
+      const form = $('updAdminForm');
+      if (form) form.classList.toggle('show', typeof isAdmin === 'function' && isAdmin());
+    }
+    function openUpdatesModal(){
+      renderUpdatesList();
+      $('updatesBack').classList.add('open');
+      try { localStorage.setItem(UPDATES_SEEN_KEY, latestUpdateId()); } catch(e){}
+      syncUpdatesDot();
+      try { Sound.click(); } catch(_){}
+    }
+    function closeUpdatesModal(){ $('updatesBack').classList.remove('open'); }
+    $('updatesBtn').addEventListener('click', openUpdatesModal);
+    $('updatesClose').addEventListener('click', closeUpdatesModal);
+    $('updatesBack').addEventListener('click', e => { if (e.target === $('updatesBack')) closeUpdatesModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('updatesBack').classList.contains('open')) closeUpdatesModal(); });
+    $('updAdminAddBtn').addEventListener('click', () => {
+      if (typeof isAdmin !== 'function' || !isAdmin()){ toast('Only the admin can add updates.', 'red'); return; }
+      const title = $('updAdminTitle').value.trim();
+      const body = $('updAdminBody').value.trim();
+      const tag = $('updAdminTag').value || 'NEW';
+      const st = $('updAdminStatus');
+      if (!title || !body){ if (st) st.textContent = 'Add a title and at least one change line first.'; return; }
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      /* Version for admin entries: bump the patch number of the
+         newest numbered release (1.7.0 -> 1.7.1, then 1.7.2, ...). */
+      let ver = '1.0.1';
+      const numbered = allUpdates().find(u => /^\d+\.\d+\.\d+$/.test(String(u.version)));
+      if (numbered){ const parts = String(numbered.version).split('.').map(Number); parts[2] = (parts[2] || 0) + 1; ver = parts.join('.'); }
+      const entry = { version: ver, date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), category: tag, title: title, changes: [body] };
+      try {
+        const a = customUpdates();
+        a.unshift(entry);
+        localStorage.setItem(UPDATES_CUSTOM_KEY, JSON.stringify(a.slice(0, 30)));
+        try { localStorage.setItem(UPDATES_SEEN_KEY, latestUpdateId()); } catch(e){}
+      } catch(e){}
+      $('updAdminTitle').value = ''; $('updAdminBody').value = '';
+      if (st) st.innerHTML = 'Update published — it now sits at the top of this changelog on this device.';
+      renderUpdatesList();
+      syncUpdatesDot();
+      toast('Update added to the changelog.', 'gold');
+    });
+    syncUpdatesDot();
     $('chatToggle').addEventListener('click', () => {
       const p = $('chatPanel');
       p.classList.toggle('hidden');
