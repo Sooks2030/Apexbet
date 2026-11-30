@@ -1,0 +1,28 @@
+name: APEX.BET Discord Update
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Discord Embed
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          jq -n \
+            --arg msg "$COMMIT_MSG" \
+            '{
+              username: "Apex.Bet Update Bot",
+              embeds: [{
+                title: "🚀 New APEX.BET Update Live!",
+                description: $msg,
+                color: 16098851,
+                url: "https://sooks2030.github.io/Apexbet/",
+                footer: { text: "APEX.BET • Play Now at sooks2030.github.io/Apexbet" }
+              }]
+            }' | curl -H "Content-Type: application/json" -X POST -d @- "$DISCORD_WEBHOOK"
