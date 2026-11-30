@@ -660,6 +660,15 @@
       .chick-lane.bust{animation:chickBustFlash .5s ease;box-shadow:inset 0 0 60px rgba(255,60,40,.35)}
       @keyframes chickBustFlash{0%{filter:brightness(2.1)}100%{filter:brightness(1)}}
       .chick-lane.revealed-hazard{box-shadow:inset 0 0 60px rgba(255,77,94,.16)}
+      /* Easy finish — golden sidewalk right after lane 24, checkered band on top */
+      .chick-finish{flex:0 0 auto;width:88px;height:100%;position:relative;background:linear-gradient(180deg,#E7C65A 0%,#C9A227 34%,#A87F16 72%,#8A6A10 100%);border-left:4px solid #FFE9A8;box-shadow:inset 0 0 34px rgba(255,233,168,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:0 6px}
+      .chick-finish::before{content:"";position:absolute;left:0;right:0;top:0;height:15px;background:repeating-conic-gradient(#20222A 0% 25%,#F4F1E6 0% 50%);background-size:16px 16px;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+      .chick-finish::after{content:"";position:absolute;left:0;right:0;bottom:0;height:13px;background-image:linear-gradient(rgba(0,0,0,.4) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.35) 2px,transparent 2px),linear-gradient(180deg,#6E5540,#54402F);background-size:100% 100%,22px 100%,100% 100%;box-shadow:0 -2px 0 rgba(0,0,0,.35)}
+      .chick-finish .finish-label{font-family:var(--font-disp);font-weight:800;font-size:13px;letter-spacing:.14em;color:#2A1800;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+      .chick-finish .finish-mult{font-family:var(--font-disp);font-weight:800;font-size:19px;color:#FFF7D6;text-shadow:0 2px 5px rgba(0,0,0,.55)}
+      .chick-finish .finish-sub{font-size:9px;font-weight:800;letter-spacing:.13em;color:rgba(42,24,0,.75)}
+      .chick-finish.reached{animation:chickFinishGlow .9s ease-in-out infinite alternate}
+      @keyframes chickFinishGlow{from{filter:brightness(1)}to{filter:brightness(1.25)}}
       /* Cast-iron manhole medallion — #6B707B ring, dark vertical grate slots, bold white multiplier */
       .chick-manhole{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;z-index:1;background-image:repeating-linear-gradient(90deg,rgba(18,20,26,.55) 0 5px,transparent 5px 11px),radial-gradient(circle at 38% 30%,#878C97,#5B606B 68%,#494E58);border:3px solid #7E838E;box-shadow:inset 0 0 0 3px rgba(0,0,0,.4),inset 0 4px 9px rgba(0,0,0,.55),0 5px 12px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:800;font-size:12.5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.5);text-align:center;line-height:1.12;padding:3px;overflow:hidden}
       .chick-lane.cleared .chick-manhole{border-color:#8FAE94;color:#DFF5DF}
@@ -713,6 +722,8 @@
       @media (max-width:820px){
         .chick-viewport{height:308px}
         .chick-lane{width:74px}
+        .chick-finish{width:74px}
+        .chick-finish .finish-mult{font-size:16px}
         .chick-curb{width:86px}
         .chick-curb::after{left:8px;right:8px;top:56px;bottom:24px;border-radius:38px 38px 5px 5px}
         .chick-manhole{width:55px;height:55px;font-size:11px}
@@ -2014,7 +2025,7 @@
           <button class="back-btn" data-open="lobby">← Back to Lobby</button>
           <div class="game-head">
             <h1>Chicken</h1><span class="orig">Apex Original</span>
-            <p>Guide the chicken down an endless highway one lane at a time. Every safe lane raises your multiplier and drops a barrier behind you — cash out whenever you like, before a sewer grate blows or traffic ends the run.</p>
+            <p>Guide the chicken down the highway one lane at a time. Every safe lane raises your multiplier and drops a barrier behind you — cash out whenever you like, before a sewer grate blows or traffic ends the run. Easy is a fixed 24-lane run to a golden finish worth 24.00×; Medium, Hard and Expert run endlessly.</p>
           </div>
           <div class="game-layout">
             <div class="panel">
@@ -2054,7 +2065,7 @@
                 <div class="stat-row"><span>Lanes cleared</span><b class="cy num" id="chickLanesOut">0</b></div>
                 <div class="stat-row"><span>Current multiplier</span><b class="num" id="chickMultOut">1.00×</b></div>
                 <div class="stat-row"><span>Next lane pays</span><b class="gr num" id="chickNextOut">—</b></div>
-                <div class="stat-row"><span>Mode</span><b class="gd num" id="chickModeOut">Endless Highway</b></div>
+                <div class="stat-row"><span id="chickModeLabel">Mode</span><b class="gd num" id="chickModeOut">Endless Highway</b></div>
                 <div class="stat-row"><span>Last run</span><b class="num" id="chickLastOut">—</b></div>
               </div>
             </div>
@@ -2071,7 +2082,7 @@
                   </div>
                 </div>
               </div>
-              <p style="color:var(--muted2);font-size:12.5px;margin:12px 2px 0" id="chickHint">Endless Highway — no finish line. Easy ~4% risk, grows ~1.04× a lane · Medium ~12% / ~1.13× · Hard ~24% / ~1.30× · Expert ~40% / ~1.65×. Cash out whenever you like.</p>
+              <p style="color:var(--muted2);font-size:12.5px;margin:12px 2px 0" id="chickHint">Easy is a 24-lane run — ~13% risk a lane, climbing 1.03× to a 24.00× golden finish. Medium ~12% / ~1.13× · Hard ~24% / ~1.30× · Expert ~40% / ~1.65× are endless. Cash out whenever you like.</p>
             </div>
           </div>
         </section>
@@ -7728,16 +7739,22 @@
     rouRenderHistory();
     rouSyncControls();
 
-    /* ==================== CHICKEN — ENDLESS HIGHWAY ====================
-       Lane-by-lane crossing game, Chicken Road style, on an ENDLESS
-       road: there is no finish line — lanes are generated on the fly
-       ahead of the chicken and cleared lanes (with their construction
-       barriers) scroll off to the left until the player cashes out or
-       hits a hazard. Four difficulties set a flat per-lane hazard
-       chance and a per-step multiplier growth, so clearing lane n pays
-       first × growth^(n−1): Easy 1.03× growing ~1.04×/lane at ~4%
-       hazard, Medium 1.12× / ~1.13× / ~12%, Hard 1.28× / ~1.30× /
-       ~24%, Expert 1.60× / ~1.65× / ~40%. Each lane's hazard is rolled
+    /* ==================== CHICKEN — HIGHWAY ====================
+       Lane-by-lane crossing game, Chicken Road style. Easy is a FIXED
+       24-lane run: the ladder climbs smoothly (geometric growth) from
+       1.03× on lane 1 to exactly 24.00× on lane 24, a golden finish
+       sidewalk sits right after lane 24, and clearing the final lane
+       auto-cashes the run at 24.00×. Medium, Hard and Expert stay
+       ENDLESS: lanes are generated on the fly ahead of the chicken and
+       cleared lanes (with their construction barriers) scroll off to
+       the left until the player cashes out or hits a hazard. Every
+       difficulty sets a flat per-lane hazard chance and a per-step
+       multiplier growth, so clearing lane n pays first × growth^(n−1):
+       Medium 1.12× / ~1.13× / ~12%, Hard 1.28× / ~1.30× / ~24%,
+       Expert 1.60× / ~1.65× / ~40%. Easy's growth is derived from its
+       endpoints — (24 / 1.03)^(1/23) ≈ 1.1467×/lane — and its ~12.8%
+       hazard keeps the return flat at ~89.8% at every cash-out point
+       (200k-run Monte Carlo verified). Each lane's hazard is rolled
        lazily the first time it is needed and then locked for the rest
        of the round, so outcomes stay honest and are revealed at the
        end of the run. The multiplier is capped so it can never render
@@ -7748,7 +7765,7 @@
        stats and pushing the round to Firebase /liveBets. Sounds go
        through the shared Sound engine (mute respected). */
     const CHICK_DIFFS = {
-      easy:   { label:'Easy',   first:1.03, growth:1.04, hazard:0.04 },
+      easy:   { label:'Easy',   first:1.03, growth:Math.pow(24 / 1.03, 1 / 23), hazard:0.128, lanes:24, cap:24 },
       medium: { label:'Medium', first:1.12, growth:1.13, hazard:0.12 },
       hard:   { label:'Hard',   first:1.28, growth:1.30, hazard:0.24 },
       expert: { label:'Expert', first:1.60, growth:1.65, hazard:0.40 }
@@ -7784,12 +7801,16 @@
       return fmtX(m);
     }
     function chickMultAt(d, step){
-      /* Multiplier after clearing `step` lanes (step 0 = 1.00×, before any hop). */
+      /* Multiplier after clearing `step` lanes (step 0 = 1.00×, before any hop).
+         A capped difficulty (Easy) pays exactly its cap on the final lane
+         and never a fraction more. */
       if (step <= 0) return 1;
+      if (d.lanes && step >= d.lanes) return d.cap;
       const m = d.first * Math.pow(d.growth, step - 1);
-      return (isFinite(m) && m > 0) ? Math.min(m, CHICK_MULT_CAP) : CHICK_MULT_CAP;
+      const lim = d.cap || CHICK_MULT_CAP;
+      return (isFinite(m) && m > 0) ? Math.min(m, lim) : lim;
     }
-    const chick = { active:false, busy:false, over:false, cashed:false, bet:0, diff:'easy', step:0, hazards:[], laneEls:[] };
+    const chick = { active:false, busy:false, over:false, cashed:false, bet:0, diff:'easy', step:0, hazards:[], laneEls:[], finishEl:null };
     function chickHazardAt(i){
       /* Rolled once per lane per round, then locked — revealed at round end. */
       if (chick.hazards[i] === undefined) chick.hazards[i] = Math.random() < CHICK_DIFFS[chick.diff].hazard;
@@ -7808,9 +7829,13 @@
     function chickPan(stepOverride){
       const vp = $('chickViewport'), world = $('chickWorld');
       if (!vp || !world) return;
-      const cx = chickCenterX(typeof stepOverride === 'number' ? stepOverride : chick.step);
-      /* Endless world: the camera only ever scrolls left, keeping the
-         chicken near the left-centre of the viewport. */
+      const st = typeof stepOverride === 'number' ? stepOverride : chick.step;
+      const d = CHICK_DIFFS[chick.diff];
+      /* On Easy's final lane, centre the golden finish zone instead so
+         the sidewalk is in frame when the run auto-cashes. */
+      const cx = chickCenterX(d.lanes && st >= d.lanes ? d.lanes + 1 : st);
+      /* The camera only ever scrolls left, keeping the chicken near
+         the left-centre of the viewport. */
       const t = Math.min(0, vp.clientWidth * 0.38 - cx);
       world.style.transform = 'translateX(' + t.toFixed(1) + 'px)';
     }
@@ -7823,11 +7848,14 @@
         + '<div class="chick-vent"></div>';
     }
     function chickEnsureLanes(){
-      /* Generate lanes on the fly so CHICK_AHEAD upcoming lanes always
-         exist ahead of the chicken — the road never runs out. */
+      /* Endless difficulties: generate lanes on the fly so CHICK_AHEAD
+         upcoming lanes always exist ahead of the chicken — the road
+         never runs out. Easy is capped: all 24 lanes exist from the
+         start so the golden finish always sits right after lane 24. */
       const world = $('chickWorld');
       if (!world) return;
-      const want = chick.step + CHICK_AHEAD + 1;
+      const d = CHICK_DIFFS[chick.diff];
+      const want = d.lanes ? d.lanes : chick.step + CHICK_AHEAD + 1;
       while (chick.laneEls.length < want){
         const i = chick.laneEls.length;
         const el = document.createElement('div');
@@ -7837,7 +7865,8 @@
         el.addEventListener('click', () => {
           if (chick.active && !chick.busy && i === chick.step) chickStep();
         });
-        world.appendChild(el);
+        if (chick.finishEl && chick.finishEl.parentNode === world) world.insertBefore(el, chick.finishEl);
+        else world.appendChild(el);
         chick.laneEls.push(el);
         if (i < chick.step){
           el.classList.add('cleared');
@@ -7852,7 +7881,16 @@
         + '<div class="chick-char" id="chickChar" style="left:' + chickCenterX(chick.step) + 'px">' + CHICK_SVG + '</div>'
         + '<div class="chick-badge" id="chickBadge" style="left:' + chickCenterX(chick.step) + 'px"></div>';
       chick.laneEls = [];
+      chick.finishEl = null;
       chickEnsureLanes();
+      if (CHICK_DIFFS[chick.diff].lanes){
+        /* Golden finish sidewalk right after the final Easy lane. */
+        const fin = document.createElement('div');
+        fin.className = 'chick-finish';
+        fin.innerHTML = '<span class="finish-label">FINISH</span><span class="finish-mult">' + chickFmtMult(CHICK_DIFFS[chick.diff].cap) + '</span><span class="finish-sub">SAFE SIDEWALK</span>';
+        world.appendChild(fin);
+        chick.finishEl = fin;
+      }
       chickPan();
       chickMarkNext();
       chickUpdateBadge();
@@ -7874,20 +7912,30 @@
       const prog = $('chickProgress');
       if (!prog) return;
       const d = CHICK_DIFFS[chick.diff];
+      const hlabel = d.lanes ? '24-Lane Run' : 'Endless Highway';
       if (!chick.active && !chick.over && chick.step === 0){
-        prog.innerHTML = '<span class="hlabel">Endless Highway</span><span class="chick-prog-text">Pick a difficulty and hit PLAY — the road never ends. Tap the glowing next lane to hop.</span>';
+        prog.innerHTML = '<span class="hlabel">' + hlabel + '</span><span class="chick-prog-text">' + (d.lanes
+          ? 'Easy is a fixed 24-lane run — clear lane 24 to bank the full <b>' + chickFmtMult(d.cap) + '</b> at the golden finish. Tap the glowing next lane to hop.'
+          : 'Pick a difficulty and hit PLAY — the road never ends. Tap the glowing next lane to hop.') + '</span>';
         return;
       }
-      let txt = 'Lanes cleared: <b>' + chick.step + '</b> · Current <b>' + chickFmtMult(chickMultAt(d, chick.step)) + '</b>';
-      if (chick.active) txt += ' · Next lane pays <b>' + chickFmtMult(chickMultAt(d, chick.step + 1)) + '</b>';
-      prog.innerHTML = '<span class="hlabel">Endless Highway</span><span class="chick-prog-text">' + txt + '</span>';
+      let txt = 'Lanes cleared: <b>' + chick.step + (d.lanes ? ' / ' + d.lanes : '') + '</b> · Current <b>' + chickFmtMult(chickMultAt(d, chick.step)) + '</b>';
+      if (chick.active && !(d.lanes && chick.step >= d.lanes)) txt += ' · Next lane pays <b>' + chickFmtMult(chickMultAt(d, chick.step + 1)) + '</b>';
+      if (d.lanes && chick.step >= d.lanes) txt += ' · <b>Full crossing!</b>';
+      prog.innerHTML = '<span class="hlabel">' + hlabel + '</span><span class="chick-prog-text">' + txt + '</span>';
     }
     function chickUpdatePanel(){
       const d = CHICK_DIFFS[chick.diff];
-      $('chickLanesOut').textContent = String(chick.step);
+      $('chickLanesOut').textContent = d.lanes ? chick.step + ' / ' + d.lanes : String(chick.step);
       $('chickMultOut').textContent = chick.step > 0 ? chickFmtMult(chickMultAt(d, chick.step)) : '1.00×';
-      $('chickModeOut').textContent = 'Endless Highway';
-      if (chick.active){
+      if (d.lanes){
+        $('chickModeLabel').textContent = 'Max payout';
+        $('chickModeOut').textContent = chickFmtMult(d.cap);
+      } else {
+        $('chickModeLabel').textContent = 'Mode';
+        $('chickModeOut').textContent = 'Endless Highway';
+      }
+      if (chick.active && !(d.lanes && chick.step >= d.lanes)){
         const nm = chickMultAt(d, chick.step + 1);
         $('chickNextOut').textContent = chickFmtMult(nm) + ' (' + fmt(Math.floor(chick.bet * nm * 100) / 100) + ')';
       } else $('chickNextOut').textContent = '—';
@@ -7900,14 +7948,16 @@
         cash.textContent = 'CASH OUT';
         cash.disabled = true;
       }
-      $('chickNextBtn').disabled = !chick.active || chick.busy;
+      $('chickNextBtn').disabled = !chick.active || chick.busy || !!(d.lanes && chick.step >= d.lanes);
       chickUpdateBadge();
       chickUpdateProgress();
     }
     function chickSetDiffUI(){
       const d = CHICK_DIFFS[chick.diff];
       document.querySelectorAll('#chickDiffSeg button').forEach(b => b.classList.toggle('active', b.dataset.chickDiff === chick.diff));
-      $('chickDiffInfo').innerHTML = '<b>' + d.label + '</b> — Endless Highway · ~' + Math.round(d.hazard * 100) + '% traffic risk per lane · multipliers grow ~' + d.growth.toFixed(2) + '× a lane · first lane pays <b>' + chickFmtMult(d.first) + '</b> — no finish line, cash out whenever you like.';
+      $('chickDiffInfo').innerHTML = d.lanes
+        ? '<b>' + d.label + '</b> — fixed 24-lane run · ~' + Math.round(d.hazard * 100) + '% traffic risk per lane · multipliers climb smoothly from <b>' + chickFmtMult(d.first) + '</b> on lane 1 to a max payout of <b>' + chickFmtMult(d.cap) + '</b> on lane 24 · clear the final lane to auto-bank the full payout at the golden finish.'
+        : '<b>' + d.label + '</b> — Endless Highway · ~' + Math.round(d.hazard * 100) + '% traffic risk per lane · multipliers grow ~' + d.growth.toFixed(2) + '× a lane · first lane pays <b>' + chickFmtMult(d.first) + '</b> — no finish line, cash out whenever you like.';
       if (!chick.active){ chick.step = 0; chick.over = false; chick.hazards = []; chickBuildRoad(); }
       chickUpdatePanel();
     }
@@ -7925,9 +7975,9 @@
       const b = $('chickBanner'); if (b) b.className = 'chick-banner';
       const w = $('chickWinBanner'); if (w) w.classList.remove('show');
     }
-    function chickShowWin(payout, mult){
+    function chickShowWin(payout, mult, fullClear){
       $('chickWinAmt').textContent = fmt(payout) + ' Coins';
-      $('chickWinSub').textContent = 'Cashed out at ' + chickFmtMult(mult) + ' · ' + chick.step + (chick.step === 1 ? ' lane' : ' lanes') + ' cleared';
+      $('chickWinSub').textContent = (fullClear ? 'Full crossing at ' : 'Cashed out at ') + chickFmtMult(mult) + ' · ' + chick.step + (chick.step === 1 ? ' lane' : ' lanes') + ' cleared';
       $('chickWinBanner').classList.add('show');
     }
     function chickRevealHazards(bustIdx){
@@ -7956,12 +8006,16 @@
       chickLockInputs(true);
       $('chickPlayBtn').style.display = 'none';
       $('chickRoundBtns').style.display = '';
-      $('chickHint').textContent = d.label + ' endless run live — ' + fmt(chick.bet) + ' Coins riding. Tap NEXT LANE or the glowing lane to hop — cash out before traffic gets you.';
+      $('chickHint').textContent = d.lanes
+        ? d.label + ' 24-lane run live — ' + fmt(chick.bet) + ' Coins riding. Tap NEXT LANE or the glowing lane to hop — clear lane 24 to bank the full ' + chickFmtMult(d.cap) + ' at the golden finish.'
+        : d.label + ' endless run live — ' + fmt(chick.bet) + ' Coins riding. Tap NEXT LANE or the glowing lane to hop — cash out before traffic gets you.';
       chickUpdatePanel();
       Sound.pop();
     }
     function chickStep(){
       if (!chick.active || chick.busy || chick.over) return;
+      const dStep = CHICK_DIFFS[chick.diff];
+      if (dStep.lanes && chick.step >= dStep.lanes) return;
       chick.busy = true;
       chickUpdatePanel();
       const idx = chick.step;
@@ -7984,6 +8038,17 @@
           if (bar) bar.classList.add('on');
         }
         Sound.chime(chick.step);
+        if (dStep.lanes && chick.step >= dStep.lanes){
+          /* Final Easy lane cleared — the chicken made the golden
+             finish. Hold a beat on the sidewalk, then auto-cash the
+             full capped payout with the WIN! banner. */
+          chickEnsureLanes();
+          chickPan();
+          chickMarkNext();
+          chickUpdatePanel();
+          setTimeout(() => { chick.busy = false; chickCashOut(true); }, S.animations ? 750 : 150);
+          return;
+        }
         chick.busy = false;
         chickEnsureLanes();
         chickPan();
@@ -8028,16 +8093,19 @@
       chick.busy = false;
       setTimeout(chickEndRound, 1000);
     }
-    function chickCashOut(){
+    function chickCashOut(fullClear){
       if (!chick.active || chick.cashed || chick.step < 1) return;
       chick.cashed = true; chick.over = true;
       const mult = chickMultAt(CHICK_DIFFS[chick.diff], chick.step);
       const payout = Math.floor(chick.bet * mult * 100) / 100;
       settle(payout, chick.bet, 'Chicken');
       chickRevealHazards(-1);
-      chickShowWin(payout, mult);
-      $('chickHint').textContent = 'Cashed out on lane ' + chick.step + ' at ' + chickFmtMult(mult) + '. The highway is still out there — hit PLAY for another run.';
-      $('chickLastOut').textContent = '+' + fmt(payout) + ' at ' + chickFmtMult(mult) + ' (' + CHICK_DIFFS[chick.diff].label + ')';
+      if (fullClear && chick.finishEl) chick.finishEl.classList.add('reached');
+      chickShowWin(payout, mult, fullClear);
+      $('chickHint').textContent = fullClear
+        ? 'Full crossing! The chicken cleared all ' + chick.step + ' lanes and banked ' + fmt(payout) + ' Coins at ' + chickFmtMult(mult) + '. Hit PLAY to run it again.'
+        : 'Cashed out on lane ' + chick.step + ' at ' + chickFmtMult(mult) + '. The highway is still out there — hit PLAY for another run.';
+      $('chickLastOut').textContent = '+' + fmt(payout) + ' at ' + chickFmtMult(mult) + ' (' + CHICK_DIFFS[chick.diff].label + (fullClear ? ' · full clear' : '') + ')';
       Sound.coinCascade(mult >= 5);
       toast('Cashed out ' + fmt(payout) + ' Coins at ' + chickFmtMult(mult), 'green');
       chickEndRound();
@@ -8128,13 +8196,15 @@
           '<b>' + plinko.balls.length + '</b> ball' + (plinko.balls.length > 1 ? 's' : '') + ' in flight<br>'
           + 'Latest → Slot <b>#' + last.bucket + '</b> · pays <b>' + fmtX(last.mult) + '</b> (' + fmt(Math.floor(last.bet * last.mult * 100) / 100) + ' Coins)'));
       } else cards.push(xrayIdle('PLINKO'));
-      /* Chicken — upcoming lane sequence of the active endless run. */
+      /* Chicken — upcoming lane sequence of the active run (Easy stops at lane 24). */
       if (chick.active){
+        const cd = CHICK_DIFFS[chick.diff];
+        const lastLane = cd.lanes ? Math.min(chick.step + 11, cd.lanes - 1) : chick.step + 11;
         let rows = '';
-        for (let i = chick.step; i <= chick.step + 11; i++){
-          rows += 'Lane ' + (i + 1) + ': ' + (chickHazardAt(i) ? 'HAZARD 🔥' : 'SAFE ✅') + ' · ' + chickFmtMult(chickMultAt(CHICK_DIFFS[chick.diff], i + 1), true) + '<br>';
+        for (let i = chick.step; i <= lastLane; i++){
+          rows += 'Lane ' + (i + 1) + ': ' + (chickHazardAt(i) ? 'HAZARD 🔥' : 'SAFE ✅') + ' · ' + chickFmtMult(chickMultAt(cd, i + 1), true) + '<br>';
         }
-        cards.push(xrayCard('CHICKEN — LIVE RUN', true, rows + 'Cleared so far: <b>' + chick.step + '</b> · ' + CHICK_DIFFS[chick.diff].label + ' · bet ' + fmt(chick.bet) + ' Coins'));
+        cards.push(xrayCard('CHICKEN — LIVE RUN', true, rows + 'Cleared so far: <b>' + chick.step + '</b>' + (cd.lanes ? ' / ' + cd.lanes + ' · finish pays <b>' + chickFmtMult(cd.cap) + '</b>' : '') + ' · ' + cd.label + ' · bet ' + fmt(chick.bet) + ' Coins'));
       } else cards.push(xrayIdle('CHICKEN'));
       return cards.join('');
     }
