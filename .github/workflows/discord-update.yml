@@ -17,6 +17,7 @@ jobs:
           jq -n \
             --arg msg "$COMMIT_MSG" \
             '{
+              content: "<@&1576763425852362772>",
               username: "Apex.Bet Update Bot",
               embeds: [{
                 title: "🚀 New APEX.BET Update Live!",
