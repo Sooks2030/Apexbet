@@ -191,6 +191,74 @@
       .lb-wag b{color:var(--text)}
       .lb-av{width:32px;height:32px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff}
       .lb-av img{width:100%;height:100%;object-fit:cover;display:block}
+      .lb-view-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:11px 14px;min-height:46px;border-radius:11px;border:1px solid rgba(255,184,0,.55);background:rgba(255,184,0,.08);color:var(--gold);font-weight:800;font-size:13.5px;letter-spacing:.03em;transition:background .15s,border-color .15s}
+      .lb-view-btn:hover{background:rgba(255,184,0,.16);border-color:var(--gold)}
+
+      /* ============ LEADERBOARD PAGE ============ */
+      .lbp-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 6px}
+      .lbp-head h1{font-family:var(--font-disp);font-size:30px;font-weight:700;margin:0;letter-spacing:.03em}
+      .lb-live-badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.14em;color:#5CFF62;border:1px solid rgba(0,231,1,.5);background:rgba(0,231,1,.08);padding:4px 9px;border-radius:99px;text-transform:uppercase}
+      .lb-live-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(0,231,1,.9);animation:pulse 1.6s infinite}
+      .lbp-sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+      .lbp-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:18px}
+      .lbp-search{flex:1 1 210px;display:flex;align-items:center;gap:9px;background:var(--input);border:1px solid var(--input-edge);border-radius:10px;padding:0 12px;min-height:44px;color:var(--muted2)}
+      .lbp-search:focus-within{border-color:var(--violet)}
+      .lbp-search input{flex:1;min-width:0;background:none;border:none;outline:none;font-size:14px;font-weight:600;color:var(--text)}
+      .lbp-search input::placeholder{color:var(--muted2)}
+      .lbp-seg{display:flex;background:var(--input);border:1px solid var(--input-edge);border-radius:10px;padding:3px;gap:3px}
+      .lbp-seg-btn{padding:8px 14px;border-radius:8px;font-weight:800;font-size:12.5px;color:var(--muted);min-height:38px;white-space:nowrap}
+      .lbp-seg-btn.active{background:var(--grad);color:#fff;box-shadow:0 3px 10px rgba(109,93,246,.35)}
+      .lbp-sort{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+      .lbp-sort select{background:var(--input);border:1px solid var(--input-edge);color:var(--text);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:700;min-height:44px;outline:none;cursor:pointer;text-transform:none;letter-spacing:0}
+      .lbp-sort select:focus{border-color:var(--violet)}
+      .lbp-podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:4px 0 20px}
+      .pod{flex:1 1 0;max-width:300px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 14px 16px;text-align:center;position:relative;overflow:hidden}
+      .pod::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--pc,#6D5DF6)}
+      .pod-1{--pc:#FFB800;order:2;border-color:rgba(255,184,0,.55);background:linear-gradient(180deg,rgba(255,184,0,.1),var(--surface) 55%);padding-top:28px;padding-bottom:24px;box-shadow:0 12px 34px rgba(255,184,0,.14)}
+      .pod-2{--pc:#C7CEDA;order:1}
+      .pod-3{--pc:#D08A4E;order:3}
+      .pod-medal{font-family:var(--font-disp);font-weight:700;font-size:13px;letter-spacing:.1em;color:var(--pc)}
+      .pod-av{width:64px;height:64px;border-radius:50%;overflow:hidden;margin:10px auto 8px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;color:#fff;border:2px solid var(--pc);box-shadow:0 0 16px rgba(0,0,0,.45)}
+      .pod-1 .pod-av{width:76px;height:76px;font-size:28px}
+      .pod-av img{width:100%;height:100%;object-fit:cover;display:block}
+      .pod-name{font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;word-break:break-word}
+      .pod-badges{margin-top:5px;font-size:11px;color:var(--muted);font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+      .pod-status{font-size:11px;font-weight:800;margin-top:4px}
+      .pod-status .on{color:var(--green)}
+      .pod-status .off{color:var(--muted2)}
+      .pod-bal{margin-top:10px;font-family:var(--font-disp);font-weight:700;font-size:19px;color:var(--gold)}
+      .pod-bal small{display:block;font-family:var(--font-body);font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--muted);margin-top:2px}
+      .lbp-table-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+      .lbp-table-scroll{overflow-x:auto}
+      table.lbp-table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+      table.lbp-table th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:800;padding:14px 16px 9px;background:var(--surface2)}
+      table.lbp-table th.r,table.lbp-table td.r{text-align:right}
+      table.lbp-table td{padding:11px 16px;border-top:1px solid rgba(39,34,72,.6);vertical-align:middle}
+      table.lbp-table td.r{font-family:var(--font-disp);white-space:nowrap}
+      .lbp-rank{font-family:var(--font-disp);font-weight:700;font-size:16px;color:var(--muted);white-space:nowrap}
+      .lbp-rank.r1{color:#FFB800}.lbp-rank.r2{color:#C7CEDA}.lbp-rank.r3{color:#D08A4E}
+      .lbp-player{display:flex;align-items:center;gap:11px;min-width:0}
+      .lbp-pname{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .lbp-pmeta{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:1px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+      .lbp-on{color:var(--green);font-weight:800}
+      .lbp-off{color:var(--muted2);font-weight:700}
+      .lbp-net-pos{color:#5CFF62}.lbp-net-neg{color:#FF8A94}.lbp-net-zero{color:var(--muted)}
+      .lbp-bal{color:var(--gold);font-weight:700}
+      table.lbp-table tr.you td{background:rgba(109,93,246,.13);border-top:1px solid rgba(255,184,0,.65);border-bottom:1px solid rgba(255,184,0,.65)}
+      table.lbp-table tr.you td:first-child{border-left:3px solid var(--gold)}
+      .lbp-you-tag{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#3A2700;background:var(--gold);border-radius:5px;padding:2px 6px;text-transform:uppercase}
+      @media (max-width:760px){
+        .lbp-podium{flex-direction:column;align-items:stretch}
+        .pod{max-width:none}
+        .pod-1{order:-1}
+        table.lbp-table{min-width:0;font-size:13px}
+        table.lbp-table th,table.lbp-table td{padding:10px 9px}
+        .lbp-col-net{display:none}
+        .lbp-tools{padding:10px}
+        .lbp-seg{flex:1 1 auto}
+        .lbp-seg-btn{flex:1}
+        .lbp-sort{flex:1 1 auto;justify-content:space-between}
+      }
       .empty-state{padding:18px 14px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.5}
       .header-online{display:inline-flex;align-items:center;gap:6px;background:rgba(0,231,1,.1);border:1px solid rgba(0,231,1,.35);color:#5CFF62;font-size:11.5px;font-weight:800;border-radius:999px;padding:6px 10px;white-space:nowrap}
       body.mobile-mode .header-online{padding:4px 7px;font-size:10.5px;gap:4px}
@@ -1484,7 +1552,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
           Rewards / Rakeback <span class="rb" id="rakeBadge">0</span>
         </button>
-        <button class="nav-tab" data-scroll="leaderboard">
+        <button class="nav-tab" data-game="leaderboard">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg>
           Leaderboard
         </button>
@@ -1687,9 +1755,10 @@
               <button class="action-btn" id="rakeClaim" style="min-height:46px;font-size:15px" disabled>CLAIM RAKEBACK</button>
             </div>
             <div class="info-card" id="leaderboard">
-              <h3>Leaderboard</h3>
+              <h3>Top 3 Players</h3>
               <p>Top wagerers on APEX.BET right now.</p>
               <div id="lbList"></div>
+              <button class="lb-view-btn" data-open="leaderboard">View Full Leaderboard →</button>
             </div>
           </div>
 
@@ -1706,6 +1775,44 @@
                 <tbody id="betsBody"></tbody>
               </table>
             </div>
+          </div>
+        </section>
+
+        <!-- ========== LEADERBOARD ========== -->
+        <section class="game-view" id="view-leaderboard">
+          <button class="back-btn" data-open="lobby">← Back to Lobby</button>
+          <div class="lbp-head">
+            <h1>Leaderboard</h1>
+            <span class="lb-live-badge">Live Rankings</span>
+            <span class="header-online num" id="lbOnlineCount">0 online</span>
+          </div>
+          <p class="lbp-sub">Every registered APEX.BET player, ranked live from real accounts — balances, wagering and presence update in real time.</p>
+          <div class="lbp-tools">
+            <label class="lbp-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="lbSearch" type="text" placeholder="Search players…" autocomplete="off" aria-label="Search players" />
+            </label>
+            <div class="lbp-seg" role="group" aria-label="Filter players">
+              <button class="lbp-seg-btn active" data-lbfilter="all">All Players</button>
+              <button class="lbp-seg-btn" data-lbfilter="online">Online Only</button>
+            </div>
+            <label class="lbp-sort">Sort by
+              <select id="lbSort" aria-label="Sort leaderboard">
+                <option value="balance">Coins Balance</option>
+                <option value="wagered" selected>Total Wagered</option>
+                <option value="biggest">Biggest Win</option>
+              </select>
+            </label>
+          </div>
+          <div class="lbp-podium" id="lbPodium"></div>
+          <div class="lbp-table-card">
+            <div class="lbp-table-scroll">
+              <table class="lbp-table" aria-label="Player rankings">
+                <thead><tr><th style="width:56px">#</th><th>Player</th><th class="r">Total Wagered</th><th class="r lbp-col-net">Net Profit</th><th class="r">Coin Balance</th></tr></thead>
+                <tbody id="lbTableBody"></tbody>
+              </table>
+            </div>
+            <div id="lbTableEmpty"></div>
           </div>
         </section>
 
@@ -3178,6 +3285,7 @@
       const label = n.toLocaleString('en-US') + ' online';
       const a = $('onlineCount'); if (a) a.textContent = label;
       const b = $('headerOnlineCount'); if (b) b.textContent = label;
+      const c = $('lbOnlineCount'); if (c) c.textContent = label;
     }
     function listenToMyUser(){
       if (myUserUnsub){ try { myUserUnsub(); } catch(e){} myUserUnsub = null; }
@@ -4375,6 +4483,7 @@
       }
       if (name === 'plinko') requestAnimationFrame(drawPlinko);
       if (name === 'crash') drawCrashIdle();
+      if (name === 'leaderboard'){ try { renderLeaderboard(); } catch(e){} try { updateOnlineCounters(); } catch(e){} }
       try { if (name === 'olympus' && typeof olyEnsureIdle === 'function') olyEnsureIdle(); } catch(e){}
       window.scrollTo({ top:0, behavior:'smooth' });
     }
@@ -4962,6 +5071,10 @@
             vipTier: u.vipTier || 'Bronze',
             isVerified: !!u.isVerified,
             totalWagered: +u.totalWagered || 0,
+            balance: +u.balance || 0,
+            netProfit: +u.netProfit || 0,
+            biggestWin: +u.biggestWin || 0,
+            biggestMult: +u.biggestMultiplier || 0,
             online: isUserOnline({ uid: uid, online: u.online, lastSeen: u.lastSeen }),
             you: !!(currentUser && uid === currentUser.uid)
           });
@@ -4970,35 +5083,122 @@
       /* Signed-in player whose RTDB row has not echoed back yet still
          sees themselves (real data from their own session only). */
       if (currentUser && !currentUser.isDemo && !S.ghost && !arr.some(p => p.you)){
-        arr.push({ uid: currentUser.uid, username: myDisplayName(), photoUrl: myPhotoUrlForDb(), vipTier: S.vipTier || 'Bronze', isVerified: !!effectiveVerified(), totalWagered: +S.totalWagered || 0, online: true, you: true });
+        arr.push({ uid: currentUser.uid, username: myDisplayName(), photoUrl: myPhotoUrlForDb(), vipTier: S.vipTier || 'Bronze', isVerified: !!effectiveVerified(), totalWagered: +S.totalWagered || 0, balance: +S.balance || 0, netProfit: +S.net || 0, biggestWin: +S.biggestWin || 0, biggestMult: +S.biggestMult || 0, online: true, you: true });
       }
       if (currentUser && currentUser.isDemo && !S.ghost && (S.totalWagered > 0 || S.bets > 0)){
-        if (!arr.some(p => p.you)) arr.push({ uid: currentUser.uid, username: myDisplayName(), photoUrl: myPhotoUrlForDb(), vipTier: S.vipTier || 'Bronze', isVerified: !!effectiveVerified(), totalWagered: +S.totalWagered || 0, online: true, you: true });
+        if (!arr.some(p => p.you)) arr.push({ uid: currentUser.uid, username: myDisplayName(), photoUrl: myPhotoUrlForDb(), vipTier: S.vipTier || 'Bronze', isVerified: !!effectiveVerified(), totalWagered: +S.totalWagered || 0, balance: +S.balance || 0, netProfit: +S.net || 0, biggestWin: +S.biggestWin || 0, biggestMult: +S.biggestMult || 0, online: true, you: true });
       }
       arr.sort((a,b) => b.totalWagered - a.totalWagered);
       return arr;
     }
+    /* Full-screen Leaderboard page state (in-memory UI state only —
+       the player data itself always comes live from allUsersList()). */
+    let lbFilterMode = 'all';   /* 'all' | 'online' */
+    let lbSortMode = 'wagered'; /* 'balance' | 'wagered' | 'biggest' */
+    let lbSearchTerm = '';
+    function lbAvatarHTML(p, cls){
+      const initial = escHtml((p.username || 'P').charAt(0).toUpperCase());
+      return p.photoUrl
+        ? '<span class="' + cls + '"><img src="' + escHtml(p.photoUrl) + '" alt="" referrerpolicy="no-referrer" /></span>'
+        : '<span class="' + cls + '">' + initial + '</span>';
+    }
+    function lbBadgesHTML(p){
+      let h = tierLabelHTML(p.vipTier, true);
+      if (p.isVerified) h += ' <span style="color:var(--gold);font-weight:800" title="Verified Member">✓ Verified</span>';
+      return h;
+    }
+    function lbProcessedList(){
+      let list = allUsersList();
+      if (lbFilterMode === 'online') list = list.filter(p => p.online);
+      if (lbSearchTerm){
+        const q = lbSearchTerm.toLowerCase();
+        list = list.filter(p => (p.username || '').toLowerCase().indexOf(q) !== -1);
+      }
+      const key = lbSortMode === 'balance' ? (p => p.balance)
+        : lbSortMode === 'biggest' ? (p => (p.biggestWin > 0 ? p.biggestWin : p.biggestMult))
+        : (p => p.totalWagered);
+      list.sort((a,b) => key(b) - key(a));
+      return list;
+    }
     function renderLeaderboard(){
-      const el = $('lbList');
-      if (!el) return;
       const sorted = allUsersList();
-      if (!sorted.length){
-        el.innerHTML = '<div class="empty-state">No players on the leaderboard yet — sign in, place a bet and you will appear here!</div>';
+      /* ---- Lobby: compact Top 3 preview ---- */
+      const el = $('lbList');
+      if (el){
+        if (!sorted.length){
+          el.innerHTML = '<div class="empty-state">No players on the leaderboard yet — sign in, place a bet and you will appear here!</div>';
+        } else {
+          el.innerHTML = sorted.slice(0, 3).map((p,i) => {
+            const verified = p.isVerified ? ' <span style="color:var(--gold);font-weight:800" title="Verified Member">✓</span>' : '';
+            const onlineDot = p.online ? ' <span style="color:var(--green);font-size:10px">● online</span>' : '';
+            return '<div class="lb-row"><span class="lb-rank' + (i<3 ? ' top' : '') + '">' + (i+1) + '</span>' +
+              lbAvatarHTML(p, 'lb-av') +
+              '<span style="min-width:0"><span class="lb-name">' + escHtml(p.username) + (p.you ? ' (you)' : '') + verified + '</span><br /><span class="lb-tier">' + tierLabelHTML(p.vipTier, true) + (p.isVerified ? ' · ✓ Verified' : '') + onlineDot + '</span></span>' +
+              '<span class="lb-wag"><b class="num">' + fmt(p.totalWagered) + '</b> wagered</span></div>';
+          }).join('');
+        }
+      }
+      /* ---- Full-screen Leaderboard page ---- */
+      const podium = $('lbPodium');
+      const tbody = $('lbTableBody');
+      if (!podium || !tbody) return;
+      const list = lbProcessedList();
+      const medal = ['#1 · GOLD', '#2 · SILVER', '#3 · BRONZE'];
+      if (list.length){
+        podium.style.display = '';
+        podium.innerHTML = list.slice(0, 3).map((p,i) => {
+          return '<div class="pod pod-' + (i+1) + '">' +
+            '<div class="pod-medal">' + medal[i] + '</div>' +
+            lbAvatarHTML(p, 'pod-av') +
+            '<div class="pod-name">' + escHtml(p.username) + (p.you ? ' <span class="lbp-you-tag">You</span>' : '') + (p.isVerified ? ' <span style="color:var(--gold)" title="Verified Member">✓</span>' : '') + '</div>' +
+            '<div class="pod-badges">' + lbBadgesHTML(p) + '</div>' +
+            '<div class="pod-status">' + (p.online ? '<span class="on">● online</span>' : '<span class="off">○ offline</span>') + '</div>' +
+            '<div class="pod-bal num">' + fmt(p.balance) + '<small>Coins Balance</small></div>' +
+          '</div>';
+        }).join('');
+      } else {
+        podium.style.display = 'none';
+        podium.innerHTML = '';
+      }
+      const emptyBox = $('lbTableEmpty');
+      if (!list.length){
+        tbody.innerHTML = '';
+        if (emptyBox) emptyBox.innerHTML = '<div class="empty-state">' + (sorted.length
+          ? 'No players match your search or filter — try All Players or a different name.'
+          : 'No players on the leaderboard yet — sign in, place a bet and you will appear here!') + '</div>';
         return;
       }
-      el.innerHTML = sorted.slice(0, 20).map((p,i) => {
-        const initial = escHtml((p.username || 'P').charAt(0).toUpperCase());
-        const av = p.photoUrl
-          ? '<span class="lb-av"><img src="' + escHtml(p.photoUrl) + '" alt="" referrerpolicy="no-referrer" /></span>'
-          : '<span class="lb-av">' + initial + '</span>';
-        const verified = p.isVerified ? ' <span style="color:var(--gold);font-weight:800" title="Verified Member">✓</span>' : '';
-        const onlineDot = p.online ? ' <span style="color:var(--green);font-size:10px">● online</span>' : '';
-        return '<div class="lb-row"><span class="lb-rank' + (i<3 ? ' top' : '') + '">' + (i+1) + '</span>' +
-          av +
-          '<span style="min-width:0"><span class="lb-name">' + escHtml(p.username) + (p.you ? ' (you)' : '') + verified + '</span><br /><span class="lb-tier">' + tierLabelHTML(p.vipTier, true) + (p.isVerified ? ' · ✓ Verified' : '') + onlineDot + '</span></span>' +
-          '<span class="lb-wag"><b class="num">' + fmt(p.totalWagered) + '</b> wagered</span></div>';
+      if (emptyBox) emptyBox.innerHTML = '';
+      tbody.innerHTML = list.map((p,i) => {
+        const netCls = p.netProfit > 0 ? 'lbp-net-pos' : (p.netProfit < 0 ? 'lbp-net-neg' : 'lbp-net-zero');
+        const netTxt = (p.netProfit > 0 ? '+' : (p.netProfit < 0 ? '−' : '')) + fmt(Math.abs(p.netProfit));
+        return '<tr' + (p.you ? ' class="you"' : '') + '>' +
+          '<td><span class="lbp-rank' + (i<3 ? ' r' + (i+1) : '') + '">#' + (i+1) + '</span></td>' +
+          '<td><div class="lbp-player">' + lbAvatarHTML(p, 'lb-av') +
+            '<span style="min-width:0"><span class="lbp-pname">' + escHtml(p.username) + '</span>' + (p.you ? ' <span class="lbp-you-tag">You</span>' : '') +
+            '<div class="lbp-pmeta">' + lbBadgesHTML(p) + ' · ' + (p.online ? '<span class="lbp-on">● online</span>' : '<span class="lbp-off">○ offline</span>') + '</div></span>' +
+          '</div></td>' +
+          '<td class="r num">' + fmt(p.totalWagered) + '</td>' +
+          '<td class="r num lbp-col-net ' + netCls + '">' + netTxt + '</td>' +
+          '<td class="r num lbp-bal">' + fmt(p.balance) + '</td>' +
+        '</tr>';
       }).join('');
     }
+    /* Leaderboard page controls */
+    (function(){
+      const search = $('lbSearch');
+      if (search) search.addEventListener('input', () => { lbSearchTerm = search.value.trim(); renderLeaderboard(); });
+      document.querySelectorAll('[data-lbfilter]').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-lbfilter]').forEach(x => x.classList.toggle('active', x === b));
+          lbFilterMode = b.dataset.lbfilter;
+          Sound.click();
+          renderLeaderboard();
+        });
+      });
+      const sortSel = $('lbSort');
+      if (sortSel) sortSel.addEventListener('change', () => { lbSortMode = sortSel.value; Sound.click(); renderLeaderboard(); });
+    })();
 
     /* ==================== LIVE BETS TABLE (REAL — from /liveBets) ==================== */
     const liveBets = [];
