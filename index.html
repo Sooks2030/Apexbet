@@ -628,12 +628,15 @@
         body.mobile-mode .rou-chip{min-height:42px}
       }
 
-      /* ============ CHICKEN — HIGHWAY CROSSING ============
-         Horizontal multi-lane asphalt highway: a scrolling world strip
-         (start curb, one column per lane, finish sidewalk) inside an
-         overflow:hidden viewport; the camera pans so the chicken stays
-         centred as it hops lane to lane. Manhole markers carry the exact
-         multiplier for each step. */
+      /* ============ CHICKEN — ENDLESS HIGHWAY (Chicken Road style) ============
+         Endless scrolling asphalt highway: a dark stone/brick tunnel
+         archway on the left where the cartoon chicken starts, then an
+         unbounded run of lanes generated on the fly — cast-iron manhole
+         medallions carry each lane's multiplier, cleared lanes get a
+         yellow/black construction barrier dropped above the chicken, a
+         blue multiplier badge rides under the chicken, arched sewer
+         vents with flickering embers line the bottom edge, and the
+         camera pans so the chicken stays near the left-centre. */
       .chicken-stage{padding:18px;min-height:0}
       .chick-diff-info{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}
       .chick-diff-info b{color:var(--gold)}
@@ -641,32 +644,49 @@
       .chick-cash-btn:hover:not(:disabled){filter:brightness(1.07)}
       .chick-cash-btn:active:not(:disabled){transform:translateY(1px)}
       .chick-cash-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-      .chick-viewport{position:relative;overflow:hidden;border-radius:16px;border:1.5px solid rgba(255,184,0,.32);background:linear-gradient(180deg,#1D1445 0%,#150E33 100%);height:348px}
+      .chick-viewport{position:relative;overflow:hidden;border-radius:16px;border:1.5px solid rgba(255,184,0,.32);background:linear-gradient(180deg,#241A4D 0%,#171038 55%,#120B2C 100%);height:348px}
       .chick-world{position:absolute;top:0;left:0;height:100%;display:flex;transition:transform .55s cubic-bezier(.3,.8,.3,1);will-change:transform}
-      .chick-curb{flex:0 0 auto;width:104px;height:100%;background:repeating-linear-gradient(135deg,#3A3358 0 18px,#332C4F 18px 36px);border-right:4px solid #FFD34D;position:relative}
-      .chick-curb .curb-label{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.16em;color:#CFC8F5}
-      .chick-finish{flex:0 0 auto;width:104px;height:100%;background:repeating-conic-gradient(#3A3358 0% 25%,#2C2650 0% 50%) 0 0/28px 28px;border-left:4px solid var(--green);position:relative}
-      .chick-finish .curb-label{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.16em;color:#7CF7A4;white-space:nowrap}
-      .chick-lane{flex:0 0 auto;width:88px;height:100%;position:relative;background:linear-gradient(180deg,#2B2739 0%,#211D30 55%,#272336 100%);border-right:3px dashed rgba(255,255,255,.34);cursor:default}
-      .chick-lane.next{cursor:pointer;background:linear-gradient(180deg,#33294F 0%,#282040 55%,#312750 100%)}
-      .chick-lane.next::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(255,184,0,.55),inset 0 0 26px rgba(255,184,0,.16);animation:chickNextPulse 1.15s ease-in-out infinite alternate;pointer-events:none}
+      /* Start tunnel — dark brick/stone wall with an archway opening */
+      .chick-curb{flex:0 0 auto;width:104px;height:100%;position:relative;border-right:4px solid #FFD34D;background-color:#3B2F36;background-image:linear-gradient(rgba(0,0,0,.38) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.3) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(180deg,#4A3A41,#2E232A);background-size:100% 24px,52px 100%,26px 100%,100% 100%;background-position:0 0,0 0,13px 0,0 0}
+      .chick-curb::after{content:"";position:absolute;left:11px;right:11px;top:66px;bottom:30px;border-radius:46px 46px 5px 5px;background:radial-gradient(ellipse at 50% 88%,#241D33 0%,#0B0914 62%,#060510 100%);box-shadow:inset 0 0 0 3px rgba(0,0,0,.55),inset 0 14px 22px rgba(0,0,0,.85),0 0 0 2px rgba(255,255,255,.05)}
+      .chick-curb .curb-label{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.16em;color:#E8DFF2;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+      /* Asphalt lanes — #555863 with crisp white dashed dividers and a brick curb strip along the bottom */
+      .chick-lane{flex:0 0 auto;width:88px;height:100%;position:relative;background-color:#555863;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 3px,transparent 3px 7px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 6px),linear-gradient(180deg,#5D616C 0%,#4E525C 58%,#585C66 100%);border-right:3px dashed rgba(255,255,255,.85);cursor:default}
+      .chick-lane::before{content:"";position:absolute;left:0;right:0;bottom:0;height:13px;background-image:linear-gradient(rgba(0,0,0,.4) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.35) 2px,transparent 2px),linear-gradient(180deg,#6E5540,#54402F);background-size:100% 100%,22px 100%,100% 100%;box-shadow:0 -2px 0 rgba(0,0,0,.35);z-index:0}
+      .chick-lane.next{cursor:pointer}
+      .chick-lane.next::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(255,184,0,.6),inset 0 0 26px rgba(255,184,0,.18);animation:chickNextPulse 1.15s ease-in-out infinite alternate;pointer-events:none;z-index:5}
       @keyframes chickNextPulse{from{opacity:.45}to{opacity:1}}
-      .chick-lane.cleared{background:linear-gradient(180deg,#1E2B26 0%,#182720 55%,#1C2B24 100%)}
-      .chick-lane.bust{background:linear-gradient(180deg,#5A1620 0%,#43101A 55%,#52141F 100%);animation:chickBustFlash .5s ease}
+      .chick-lane.cleared{box-shadow:inset 0 0 60px rgba(34,197,94,.16)}
+      .chick-lane.bust{animation:chickBustFlash .5s ease;box-shadow:inset 0 0 60px rgba(255,60,40,.35)}
       @keyframes chickBustFlash{0%{filter:brightness(2.1)}100%{filter:brightness(1)}}
-      .chick-lane.revealed-hazard{background:linear-gradient(180deg,#3D1B26 0%,#2E1520 55%,#371A24 100%)}
-      .chick-manhole{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#4A4368,#241F3D 72%);border:2px solid rgba(255,255,255,.22);box-shadow:inset 0 0 0 4px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:12.5px;color:#FFE9A8;text-align:center;line-height:1.15;padding:2px}
-      .chick-lane.cleared .chick-manhole{border-color:rgba(0,231,1,.6);color:#B9FFC4}
-      .chick-stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4);width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4ADE80,#00B340 70%);border:2px solid #B9FFC4;box-shadow:0 0 18px rgba(0,231,1,.75);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;z-index:4}
-      .chick-stamp.on{opacity:1;transform:translate(-50%,-50%) scale(1);transition:transform .22s cubic-bezier(.2,1.6,.4,1),opacity .15s}
-      .chick-hazmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(13,11,26,.72);border:2px solid rgba(255,77,94,.8);display:none;align-items:center;justify-content:center;z-index:4}
+      .chick-lane.revealed-hazard{box-shadow:inset 0 0 60px rgba(255,77,94,.16)}
+      /* Cast-iron manhole medallion — #6B707B ring, dark vertical grate slots, bold white multiplier */
+      .chick-manhole{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;z-index:1;background-image:repeating-linear-gradient(90deg,rgba(18,20,26,.55) 0 5px,transparent 5px 11px),radial-gradient(circle at 38% 30%,#878C97,#5B606B 68%,#494E58);border:3px solid #7E838E;box-shadow:inset 0 0 0 3px rgba(0,0,0,.4),inset 0 4px 9px rgba(0,0,0,.55),0 5px 12px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:800;font-size:12.5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.5);text-align:center;line-height:1.12;padding:3px;overflow:hidden}
+      .chick-lane.cleared .chick-manhole{border-color:#8FAE94;color:#DFF5DF}
+      /* Construction barrier — yellow/black diagonal stripes, gray legs, drops in on a cleared lane */
+      .chick-barrier{position:absolute;left:50%;top:30px;transform:translate(-50%,-54px);width:66px;z-index:3;opacity:0;pointer-events:none}
+      .chick-barrier.on{opacity:1;transform:translate(-50%,0);transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .18s}
+      .chick-barrier .board{height:17px;border-radius:4px;background:repeating-linear-gradient(45deg,#F5B82E 0 11px,#3B4252 11px 22px);border:2px solid #2C313D;box-shadow:0 3px 7px rgba(0,0,0,.5)}
+      .chick-barrier .legs{display:flex;justify-content:space-between;padding:1px 9px 0}
+      .chick-barrier .legs i{display:block;width:5px;height:13px;background:linear-gradient(180deg,#AEB4BF,#79808C);border-radius:0 0 2px 2px}
+      .chick-barrier .legs i:first-child{transform:rotate(7deg)}
+      .chick-barrier .legs i:last-child{transform:rotate(-7deg)}
+      /* Arched iron sewer vent at the bottom of each lane, embers flickering underneath */
+      .chick-vent{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:46px;height:23px;border-radius:23px 23px 0 0;background:repeating-linear-gradient(90deg,#26282F 0 4px,#484C57 4px 8px);background-color:#3B3E47;border:2px solid #1E2026;border-bottom:none;box-shadow:inset 0 5px 7px rgba(0,0,0,.65);z-index:2;overflow:hidden}
+      .chick-vent::after{content:"";position:absolute;left:12%;right:12%;bottom:-2px;height:8px;background:radial-gradient(ellipse at 50% 100%,rgba(255,166,0,.95),rgba(255,94,0,.4) 55%,transparent 75%);filter:blur(1px);animation:chickEmber 1.15s ease-in-out infinite alternate}
+      @keyframes chickEmber{from{opacity:.3;transform:scaleX(.75)}to{opacity:.95;transform:scaleX(1.06)}}
+      .chick-lane.bust .chick-vent::after{opacity:0;animation:none}
+      /* Flame eruption on a hazard lane */
+      .chick-flames{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:58px;height:96px;z-index:8;display:none;pointer-events:none;transform-origin:50% 100%}
+      .chick-lane.bust .chick-flames{display:block;animation:chickFlameFlick .28s ease-in-out infinite alternate}
+      @keyframes chickFlameFlick{from{transform:translateX(-50%) scaleY(.92) scaleX(.98)}to{transform:translateX(-50%) scaleY(1.07) scaleX(1.03)}}
+      .chick-hazmark{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(13,11,26,.78);border:2px solid rgba(255,77,94,.85);display:none;align-items:center;justify-content:center;z-index:4}
       .chick-lane.revealed-hazard .chick-hazmark,.chick-lane.bust .chick-hazmark{display:flex}
-      .chick-car{position:absolute;left:50%;top:0;width:52px;height:96px;margin-left:-26px;z-index:6;pointer-events:none;transform:translateY(-120px)}
-      .chick-car.zoom-down{animation:chickCarDown .48s linear forwards}
-      .chick-car.zoom-up{animation:chickCarUp .48s linear forwards}
-      @keyframes chickCarDown{from{transform:translateY(-120px)}to{transform:translateY(380px)}}
-      @keyframes chickCarUp{from{transform:translateY(380px)}to{transform:translateY(-120px)}}
-      .chick-char{position:absolute;bottom:52px;width:72px;height:72px;margin-left:-36px;z-index:7;transition:left .5s cubic-bezier(.3,.9,.3,1);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+      .chick-char{position:absolute;bottom:64px;width:76px;height:76px;margin-left:-38px;z-index:7;transition:left .5s cubic-bezier(.3,.9,.3,1);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+      /* Blue multiplier speech-badge riding under the chicken, with an upward pointer */
+      .chick-badge{position:absolute;bottom:29px;transform:translateX(-50%);z-index:7;background:#3B5284;color:#fff;font-family:var(--font-disp);font-weight:800;font-size:14.5px;padding:5px 13px;border-radius:9px;box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);transition:left .5s cubic-bezier(.3,.9,.3,1),opacity .2s;opacity:0;pointer-events:none;white-space:nowrap}
+      .chick-badge::before{content:"";position:absolute;left:50%;top:-6px;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:7px solid #3B5284}
+      .chick-badge.show{opacity:1}
       .chick-char .chick-bob{animation:chickBob 1.5s ease-in-out infinite}
       @keyframes chickBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
       .chick-char.hop .chick-bob{animation:chickHop .5s cubic-bezier(.3,.7,.4,1)}
@@ -679,19 +699,29 @@
       .chick-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
       .chick-banner .sub{display:block;font-family:var(--font-body);font-size:13.5px;font-weight:700;color:var(--green);margin-top:3px;letter-spacing:0;white-space:normal}
       .chick-banner .sub.neg{color:#FF8A94}
+      /* WIN! payout banner — green box, lime border, overlapping yellow WIN! pill tab */
+      .chick-winbanner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.9);z-index:10;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;text-align:center;max-width:94%}
+      .chick-winbanner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+      .chick-winbanner .win-tab{display:inline-block;position:relative;z-index:2;background:#FCEE21;color:#23262B;font-family:var(--font-disp);font-weight:800;font-size:19px;letter-spacing:.06em;padding:5px 26px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.45);transform:rotate(-2deg)}
+      .chick-winbanner .win-box{margin-top:-13px;background:#4B7A57;border:3px solid #5CE65C;border-radius:16px;padding:24px 34px 15px;box-shadow:0 16px 44px rgba(0,0,0,.6),0 0 26px rgba(92,230,92,.3)}
+      .chick-winbanner .win-main{display:flex;align-items:center;justify-content:center;gap:11px;font-family:var(--font-disp);font-weight:800;font-size:clamp(27px,4vw,38px);color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4);white-space:nowrap}
+      .chick-winbanner .win-sub{font-size:13px;font-weight:700;color:#CFF5CF;margin-top:4px;white-space:nowrap}
       .chick-progress{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:12px;min-height:32px}
       .chick-progress .hlabel{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:2px}
-      .chick-progress .pstep{width:13px;height:13px;border-radius:50%;background:var(--input);border:1.5px solid var(--input-edge);flex:0 0 auto}
-      .chick-progress .pstep.done{background:var(--green);border-color:#B9FFC4;box-shadow:0 0 8px rgba(0,231,1,.6)}
-      .chick-progress .pstep.dead{background:var(--red);border-color:#FF8A94}
-      .chick-progress .pstep.haz{background:rgba(255,77,94,.35);border-color:rgba(255,77,94,.6)}
+      .chick-prog-text{font-size:13px;font-weight:600;color:var(--muted)}
+      .chick-prog-text b{color:var(--gold);font-family:var(--font-disp)}
       @media (max-width:820px){
         .chick-viewport{height:308px}
         .chick-lane{width:74px}
-        .chick-curb,.chick-finish{width:86px}
-        .chick-manhole{width:54px;height:54px;font-size:11px}
-        .chick-char{width:62px;height:62px;margin-left:-31px;bottom:44px}
-        .chick-car{width:44px;height:82px;margin-left:-22px}
+        .chick-curb{width:86px}
+        .chick-curb::after{left:8px;right:8px;top:56px;bottom:24px;border-radius:38px 38px 5px 5px}
+        .chick-manhole{width:55px;height:55px;font-size:11px}
+        .chick-barrier{width:56px;top:24px}
+        .chick-vent{width:38px;height:19px}
+        .chick-flames{width:48px;height:80px}
+        .chick-char{width:64px;height:64px;margin-left:-32px;bottom:56px}
+        .chick-badge{bottom:25px;font-size:13px;padding:4px 10px}
+        .chick-winbanner .win-box{padding:22px 20px 13px}
       }
 
       /* ============ APEX OLYMPUS — 16:9 WIDESCREEN CASCADE SLOT ============
@@ -1067,6 +1097,28 @@
       .msg.admin-msg .who{color:var(--gold)}
       .admin-tag{background:linear-gradient(180deg,#FFCF3D,var(--gold));color:#3A2700;font-size:9.5px;font-weight:800;letter-spacing:.06em;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:1px}
       .tile.peek-mine{box-shadow:inset 0 0 0 3px rgba(255,77,94,.9),inset 0 0 14px rgba(255,77,94,.45)}
+      /* ============ ADMIN X-RAY — LIVE OUTCOME PREVIEW (owner-only) ============ */
+      .xray-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin-top:11px}
+      .xray-card{background:rgba(13,11,26,.65);border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+      .xray-card h4{font-family:var(--font-disp);font-size:12.5px;letter-spacing:.08em;color:var(--gold);margin:0 0 7px;display:flex;align-items:center;gap:7px}
+      .xray-card h4 .live-dot{width:7px;height:7px;border-radius:50%;background:#3A3358;flex:0 0 auto}
+      .xray-card.live h4 .live-dot{background:var(--green);box-shadow:0 0 8px rgba(0,231,1,.8)}
+      .xray-body{font-size:12.5px;line-height:1.55;color:var(--text)}
+      .xray-body .idle{color:var(--muted2)}
+      .xray-body b{color:#fff}
+      .xray-mini{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:2px}
+      .xray-mini span{aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;background:rgba(0,231,1,.13);border:1px solid rgba(0,231,1,.35)}
+      .xray-mini span.mine{background:rgba(255,77,94,.18);border-color:rgba(255,77,94,.6)}
+      .xray-mini span.seen{opacity:.38}
+      .tile.xray-mine{box-shadow:inset 0 0 0 2px rgba(255,77,94,.55),inset 0 0 10px rgba(255,77,94,.25)}
+      .chick-lane.xray-haz .chick-manhole{border-color:rgba(255,77,94,.95);box-shadow:inset 0 0 0 3px rgba(0,0,0,.4),inset 0 4px 9px rgba(0,0,0,.55),0 0 14px rgba(255,77,94,.55)}
+      #xrayHud{position:fixed;right:14px;bottom:14px;z-index:400;width:308px;max-width:calc(100vw - 28px);background:rgba(13,11,26,.96);border:1.5px solid var(--gold);border-radius:14px;box-shadow:0 18px 48px rgba(0,0,0,.65);display:none;overflow:hidden}
+      #xrayHud.show{display:block}
+      #xrayHud .xh-head{display:flex;align-items:center;justify-content:space-between;width:100%;background:rgba(255,184,0,.12);border:none;color:var(--gold);font-family:var(--font-disp);font-weight:800;font-size:13px;letter-spacing:.07em;padding:10px 13px;cursor:pointer;min-height:44px}
+      #xrayHud .xh-body{max-height:46vh;overflow-y:auto;padding:10px 11px;display:flex;flex-direction:column;gap:8px}
+      #xrayHud.min .xh-body{display:none}
+      #xrayHud .xray-card{padding:9px 10px}
+      @media (max-width:900px){ #xrayHud{bottom:76px} }
       @media (max-width:520px){.avatar-picker-grid{grid-template-columns:repeat(4,1fr);gap:7px}.ao-circle{width:44px;height:44px}.avatar-opt .ao-name{font-size:9px}}
       /* Avatar badges use the default purple gradient — no color/icon picker. */
       .s-card .sub{font-size:12px;color:var(--muted);margin-top:3px;font-weight:600}
@@ -1962,7 +2014,7 @@
           <button class="back-btn" data-open="lobby">← Back to Lobby</button>
           <div class="game-head">
             <h1>Chicken</h1><span class="orig">Apex Original</span>
-            <p>Guide the chicken across the highway one lane at a time. Every safe lane raises your multiplier — cash out before traffic ends the run. Hazard lanes are locked in before the round starts.</p>
+            <p>Guide the chicken down an endless highway one lane at a time. Every safe lane raises your multiplier and drops a barrier behind you — cash out whenever you like, before a sewer grate blows or traffic ends the run.</p>
           </div>
           <div class="game-layout">
             <div class="panel">
@@ -1999,20 +2051,27 @@
                 </div>
               </div>
               <div class="stat-rows">
-                <div class="stat-row"><span>Lanes cleared</span><b class="cy num" id="chickLanesOut">0 / 24</b></div>
+                <div class="stat-row"><span>Lanes cleared</span><b class="cy num" id="chickLanesOut">0</b></div>
                 <div class="stat-row"><span>Current multiplier</span><b class="num" id="chickMultOut">1.00×</b></div>
                 <div class="stat-row"><span>Next lane pays</span><b class="gr num" id="chickNextOut">—</b></div>
-                <div class="stat-row"><span>Full crossing pays</span><b class="gd num" id="chickMaxOut">24.00×</b></div>
+                <div class="stat-row"><span>Mode</span><b class="gd num" id="chickModeOut">Endless Highway</b></div>
                 <div class="stat-row"><span>Last run</span><b class="num" id="chickLastOut">—</b></div>
               </div>
             </div>
             <div class="stage chicken-stage" id="chickenStage">
-              <div class="chick-progress" id="chickProgress"><span class="hlabel">Crossing</span><span class="hempty" style="color:var(--muted2);font-size:12.5px">Pick a difficulty and hit PLAY — or tap the glowing next lane to hop.</span></div>
+              <div class="chick-progress" id="chickProgress"><span class="hlabel">Endless Highway</span><span class="chick-prog-text">Pick a difficulty and hit PLAY — the road never ends. Tap the glowing next lane to hop.</span></div>
               <div class="chick-viewport" id="chickViewport">
                 <div class="chick-world" id="chickWorld"></div>
                 <div class="chick-banner" id="chickBanner" role="status"></div>
+                <div class="chick-winbanner" id="chickWinBanner" role="status">
+                  <div class="win-tab">WIN!</div>
+                  <div class="win-box">
+                    <div class="win-main"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFB800" stroke="#FFE9A8" stroke-width="1.6"/><path d="M12 7.4 L14.1 15.2 L9.9 15.2 Z" fill="#8a5c00"/></svg><span id="chickWinAmt">0</span></div>
+                    <div class="win-sub" id="chickWinSub"></div>
+                  </div>
+                </div>
               </div>
-              <p style="color:var(--muted2);font-size:12.5px;margin:12px 2px 0" id="chickHint">Easy: 24 lanes up to 24× · Medium: 22 lanes up to 2,200× · Hard: 20 lanes up to 50,000× · Expert: 15 lanes up to 180,000×.</p>
+              <p style="color:var(--muted2);font-size:12.5px;margin:12px 2px 0" id="chickHint">Endless Highway — no finish line. Easy ~4% risk, grows ~1.04× a lane · Medium ~12% / ~1.13× · Hard ~24% / ~1.30× · Expert ~40% / ~1.65×. Cash out whenever you like.</p>
             </div>
           </div>
         </section>
@@ -2483,7 +2542,33 @@
           </div>
           <div class="admin-status" id="adminPromoList"></div>
         </div>
+
+        <div class="admin-sec" id="xraySec" style="display:none">
+          <h3>Live Round X-Ray / Outcome Preview</h3>
+          <p>Owner-only — the pre-determined outcome of every active round, updating live and clearing when the round ends. This section is never rendered for regular players.</p>
+          <div class="switch-row">
+            <div>
+              <div class="sw-t">Board X-Ray Overlays</div>
+              <div class="sw-d">Faint red outline on live mine tiles on the Mines board, and a red ring on hazard manholes on the Chicken road.</div>
+            </div>
+            <button class="switch" id="xrayBoardToggle" role="switch" aria-checked="false" aria-label="Toggle board X-Ray overlays"></button>
+          </div>
+          <div class="switch-row" style="margin-top:9px">
+            <div>
+              <div class="sw-t">Floating X-Ray HUD</div>
+              <div class="sw-d">Pins a collapsible outcome preview to the corner of the screen so you can watch outcomes while you play.</div>
+            </div>
+            <button class="switch" id="xrayHudToggle" role="switch" aria-checked="false" aria-label="Toggle floating X-Ray HUD"></button>
+          </div>
+          <div class="xray-cards" id="xrayCards"></div>
+        </div>
       </div>
+    </div>
+
+    <!-- Admin-only floating X-Ray HUD — populated and shown by JS only for the owner account -->
+    <div id="xrayHud" aria-hidden="true">
+      <button type="button" class="xh-head" id="xrayHudHead"><span>ROUND X-RAY</span><span id="xrayHudChev">▾</span></button>
+      <div class="xh-body" id="xrayHudBody"></div>
     </div>
 
     <!-- ================= AUTH MODAL (Firebase Google Sign-In) ================= -->
@@ -2626,6 +2711,11 @@
        localStorage under apex_updates_seen). Admin-added entries are
        stored on top of this list under apex_custom_updates. */
     const SITE_UPDATES = [
+      { version: '1.10.0', date: '2026-11-29', category: 'IMPROVED', title: 'Chicken Road — Endless Highway', changes: [
+        'Chicken gets the full Chicken Road look: a brick tunnel start, a big cartoon chicken, cast-iron manhole medallions on every lane, construction barriers dropping on cleared lanes, and fire vents glowing along the curb.',
+        'The road is now endless — no more finish line. Lanes generate forever ahead of the chicken while the camera scrolls, and multipliers keep growing lane after lane on every difficulty.',
+        'Cashing out now pops the big green WIN! banner with your Coin payout.'
+      ]},
       { version: '1.9.0', date: '2026-11-29', category: 'NEW', title: 'Chicken — New Game', changes: [
         'Chicken joins the lobby as the 9th Apex Original: guide the chicken across a multi-lane highway, hopping lane by lane while the camera tracks the crossing — cash out before traffic ends the run.',
         'Four difficulties: Easy (24 lanes, 1.03x up to 24x), Medium (22 lanes, 1.12x up to 2,200x), Hard (20 lanes, 1.28x up to 50,000x) and Expert (15 lanes, 1.60x up to 180,000x).',
@@ -6025,7 +6115,7 @@
     /* isSpinning lock: while the reel spins, the Open Case button AND the
        whole case selector are disabled, so one paid spin can never be
        re-triggered or swapped mid-spin for a free second spin. */
-    const caseState = { selected: CASES[0], spinning:false, isSpinning:false };
+    const caseState = { selected: CASES[0], spinning:false, isSpinning:false, xrayWin:null };
     function setCaseLock(locked){
       caseState.spinning = locked;
       caseState.isSpinning = locked;
@@ -6090,6 +6180,7 @@
       setCaseLock(true);
       $('caseResult').innerHTML = '<div class="rw">Spinning…</div><div class="rs">Good luck, ' + myDisplayName() + '.</div>';
       const winItem = weightedItem(c);
+      caseState.xrayWin = winItem; /* Admin X-Ray: outcome is locked in from this moment. */
       const WIN_AT = 42, TOTAL = 52;
       const track = $('reelTrack');
       track.style.transition = 'none';
@@ -6114,6 +6205,7 @@
         setTimeout(() => {
           clearInterval(tickTimer);
           setCaseLock(false);
+          caseState.xrayWin = null;
           const payout = Math.floor(c.price * winItem.mult * 100) / 100;
           settle(payout, c.price, 'Case Unbox');
           $('caseLast').textContent = winItem.name + ' · ' + fmt(payout);
@@ -7304,7 +7396,7 @@
     const rou = {
       bets: {}, order: [], selected: 100, spinning: false,
       history: [], lastBets: null, removeMode: false,
-      wheelAngle: 0, ballAngle: 0
+      wheelAngle: 0, ballAngle: 0, xrayWin: null
     };
     function rouBetTotal(){ let t = 0; for (const k in rou.bets) rou.bets[k].forEach(v => { t += v; }); return t; }
     function rouSpotTotal(k){ return (rou.bets[k] || []).reduce((a, v) => a + v, 0); }
@@ -7495,6 +7587,7 @@
       const seg = 360 / 37;
       const winIdx = Math.floor(Math.random() * 37);
       const winNum = ROU_ORDER[winIdx];
+      rou.xrayWin = winNum; /* Admin X-Ray: winning pocket is locked in from this moment. */
       const viewport = $('rouCamViewport'), cam = $('rouCam'), board = $('rouBoard');
       cam.style.transformOrigin = '50% 50%';
       viewport.classList.add('zoomed');
@@ -7542,6 +7635,7 @@
       requestAnimationFrame(frame);
     }
     function rouFinishSpin(winIdx, winNum, snap, totalBet, wFinal, bFinal){
+      rou.xrayWin = null;
       /* Store angles normalized to [0,360) — visually identical to the
          raw finals (all rotations are mod 360), keeps values bounded
          across hundreds of spins. */
@@ -7634,65 +7728,73 @@
     rouRenderHistory();
     rouSyncControls();
 
-    /* ==================== CHICKEN — HIGHWAY CROSSING ====================
-       Lane-by-lane crossing game. Four difficulties, each with a fixed
-       lane count and a geometric multiplier ladder from the first lane
-       to a full crossing (Easy 1.03x → 24x over 24 lanes, Medium
-       1.12x → 2,200x over 22, Hard 1.28x → 50,000x over 20, Expert
-       1.60x → 180,000x over 15). Fairness: hazard lanes are generated
-       BEFORE the first hop, at round start, with per-lane hazard
-       probabilities derived from the ladder itself — the chance of
-       still being alive after k lanes is exactly 0.97 / mult(k), so
-       cashing out on any lane returns a flat 97% RTP and the displayed
-       multipliers are the true odds. PLAY funnels through placeBet()
-       (auth gate, strict balance check, synchronous deduct) and
-       settle() runs exactly once — on Cash Out / full crossing with
-       the payout, or on a bust with 0 — crediting the balance,
-       recording stats and pushing the round to Firebase /liveBets.
-       Sounds go through the shared Sound engine (mute respected). */
+    /* ==================== CHICKEN — ENDLESS HIGHWAY ====================
+       Lane-by-lane crossing game, Chicken Road style, on an ENDLESS
+       road: there is no finish line — lanes are generated on the fly
+       ahead of the chicken and cleared lanes (with their construction
+       barriers) scroll off to the left until the player cashes out or
+       hits a hazard. Four difficulties set a flat per-lane hazard
+       chance and a per-step multiplier growth, so clearing lane n pays
+       first × growth^(n−1): Easy 1.03× growing ~1.04×/lane at ~4%
+       hazard, Medium 1.12× / ~1.13× / ~12%, Hard 1.28× / ~1.30× /
+       ~24%, Expert 1.60× / ~1.65× / ~40%. Each lane's hazard is rolled
+       lazily the first time it is needed and then locked for the rest
+       of the round, so outcomes stay honest and are revealed at the
+       end of the run. The multiplier is capped so it can never render
+       as NaN/Infinity at extreme steps. PLAY funnels through
+       placeBet() (auth gate, strict balance check, synchronous
+       deduct) and settle() runs exactly once — on Cash Out with the
+       payout, or on a bust with 0 — crediting the balance, recording
+       stats and pushing the round to Firebase /liveBets. Sounds go
+       through the shared Sound engine (mute respected). */
     const CHICK_DIFFS = {
-      easy:   { label:'Easy',   lanes:24, first:1.03, max:24 },
-      medium: { label:'Medium', lanes:22, first:1.12, max:2200 },
-      hard:   { label:'Hard',   lanes:20, first:1.28, max:50000 },
-      expert: { label:'Expert', lanes:15, first:1.60, max:180000 }
+      easy:   { label:'Easy',   first:1.03, growth:1.04, hazard:0.04 },
+      medium: { label:'Medium', first:1.12, growth:1.13, hazard:0.12 },
+      hard:   { label:'Hard',   first:1.28, growth:1.30, hazard:0.24 },
+      expert: { label:'Expert', first:1.60, growth:1.65, hazard:0.40 }
     };
-    const CHICK_EDGE = 0.97;
-    const CHICK_CHECK_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9FFEE" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+    const CHICK_AHEAD = 12;         /* upcoming lanes kept generated ahead of the chicken */
+    const CHICK_MULT_CAP = 1e12;    /* display cap so extreme runs never show Infinity */
     const CHICK_HAZ_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF8A94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v2.5M20 16v2.5M5 16l1.6-5.2A2 2 0 0 1 8.5 9.4h7a2 2 0 0 1 1.9 1.4L19 16"/><path d="M3.5 16h17"/><circle cx="7.5" cy="18.5" r="1.6" fill="#FF8A94"/><circle cx="16.5" cy="18.5" r="1.6" fill="#FF8A94"/></svg>';
-    const CHICK_SVG = '<div class="chick-bob"><svg viewBox="0 0 72 72" width="100%" height="100%" fill="none" aria-hidden="true">'
-      + '<path d="M14 26c-5-5.5-12-7-17-5.5 3 2.2 4.8 4.8 5.6 8C5.5 28 9.5 26.8 14 26z" fill="#E4DCFF" transform="translate(6 4)"/>'
-      + '<ellipse cx="34" cy="40" rx="20" ry="15.5" fill="#FFF7E0" stroke="#FFB800" stroke-width="2.5"/>'
-      + '<path d="M24 34c4.5-3.5 11-3.5 15.5 0-2 4.5-6 6.8-9.5 6.8S26 38.5 24 34z" fill="#E4DCFF" opacity=".85"/>'
-      + '<circle cx="52" cy="28" r="10" fill="#FFF7E0" stroke="#FFB800" stroke-width="2.5"/>'
-      + '<circle cx="46.5" cy="17.5" r="3.2" fill="#FF4D5E"/><circle cx="52" cy="15.5" r="3.6" fill="#FF4D5E"/><circle cx="57.5" cy="17.5" r="3" fill="#FF4D5E"/>'
-      + '<path d="M61.5 26 69 28.8l-7.5 3.6z" fill="#F59E0B"/>'
-      + '<circle cx="54.5" cy="27" r="1.9" fill="#17141F"/>'
-      + '<path d="M29 55.5v6M40 55.5v6" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>'
+    const CHICK_SVG = '<div class="chick-bob"><svg viewBox="0 0 96 96" width="100%" height="100%" fill="none" aria-hidden="true">'
+      + '<path d="M22 44c-8-2-14-8-16-16 6 0 11 2 15 6-1-6 1-11 5-15 3 5 4 10 3 15 3-3 7-4 11-4-3 6-8 10-13 12z" fill="#F1EAD8" stroke="#D8CDB2" stroke-width="2" stroke-linejoin="round"/>'
+      + '<path d="M40 78v7M37 85h8M33 85h4M57 78v7M54 85h8M50 85h4" stroke="#F5A623" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<ellipse cx="46" cy="58" rx="27" ry="21" fill="#FFFFFF" stroke="#D9D2C0" stroke-width="2.5"/>'
+      + '<path d="M30 52c7-5 17-5 23 1-1 8-7 13-14 13s-11-6-9-14z" fill="#F3EDDC" stroke="#D9D2C0" stroke-width="2"/>'
+      + '<circle cx="68" cy="34" r="17" fill="#FFFFFF" stroke="#D9D2C0" stroke-width="2.5"/>'
+      + '<circle cx="58" cy="19" r="5.5" fill="#E5323E"/><circle cx="67" cy="15.5" r="6.5" fill="#E5323E"/><circle cx="76" cy="19" r="5.5" fill="#E5323E"/>'
+      + '<path d="M79 44c2.5 1 4 3.4 4 6 0 3-2 5-4.2 5S75 53 75 50c0-2.6 1.6-5 4-6z" fill="#E5323E"/>'
+      + '<path d="M83 32 95 37l-12 5.5c-1.8-3.4-1.8-7 0-10.5z" fill="#FFB020" stroke="#E8930C" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<circle cx="63" cy="32" r="6.4" fill="#FFFFFF" stroke="#CFC7AE" stroke-width="1.4"/><circle cx="64.5" cy="33.5" r="3" fill="#17141F"/><circle cx="65.5" cy="32.5" r="1" fill="#FFFFFF"/>'
+      + '<circle cx="75" cy="31" r="5.4" fill="#FFFFFF" stroke="#CFC7AE" stroke-width="1.4"/><circle cx="76.5" cy="29.5" r="2.6" fill="#17141F"/><circle cx="77.5" cy="28.5" r=".9" fill="#FFFFFF"/>'
       + '</svg></div>';
-    const CHICK_CAR_COLORS = ['#DC2626', '#6D5DF6', '#0EA5E9', '#F59E0B', '#059669'];
-    function chickCarSVG(color){
-      return '<svg viewBox="0 0 52 96" width="100%" height="100%" fill="none" aria-hidden="true">'
-        + '<rect x="4" y="3" width="44" height="90" rx="11" fill="' + color + '" stroke="rgba(0,0,0,.45)" stroke-width="2"/>'
-        + '<rect x="9" y="20" width="34" height="13" rx="4" fill="#BFE3FF" opacity=".9"/>'
-        + '<rect x="9" y="58" width="34" height="10" rx="4" fill="#7FB6DE" opacity=".75"/>'
-        + '<rect x="10" y="38" width="32" height="16" rx="4" fill="rgba(0,0,0,.28)"/>'
-        + '<circle cx="11" cy="8" r="3.4" fill="#FFE9A8"/><circle cx="41" cy="8" r="3.4" fill="#FFE9A8"/>'
-        + '<circle cx="11" cy="88" r="3" fill="#FF8A94"/><circle cx="41" cy="88" r="3" fill="#FF8A94"/>'
-        + '</svg>';
-    }
+    const CHICK_FLAME_SVG = '<svg viewBox="0 0 58 96" width="100%" height="100%" fill="none" aria-hidden="true">'
+      + '<path d="M29 2c4 14 16 20 16 36a16 16 0 1 1-32 0c0-7 3-12 6-17 1 5 3 8 6 10C24 22 25 10 29 2z" fill="#FF7A00"/>'
+      + '<path d="M29 30c3 8 10 12 10 21a10 10 0 1 1-20 0c0-5 2-8 4-11 1 3 2 5 4 6-1-6 0-12 2-16z" fill="#FFB800"/>'
+      + '<path d="M29 52c2 4 6 6 6 11a6 6 0 1 1-12 0c0-5 4-7 6-11z" fill="#FFF3C4"/>'
+      + '</svg>';
     function chickFmtMult(m, shortForm){
-      if (m >= 1000){
-        if (shortForm && m >= 10000) return (Math.round(m / 100) / 10).toLocaleString('en-US') + 'k×';
-        return Math.round(m).toLocaleString('en-US') + '×';
+      if (typeof m !== 'number' || isNaN(m) || m < 0) m = 1;
+      if (!isFinite(m) || m > CHICK_MULT_CAP) m = CHICK_MULT_CAP;
+      if (shortForm && m >= 10000){
+        if (m >= 1e6) return (Math.round(m / 100000) / 10).toLocaleString('en-US') + 'M×';
+        return (Math.round(m / 100) / 10).toLocaleString('en-US') + 'k×';
       }
+      if (m >= 1000) return (Math.round(m * 100) / 100).toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 }) + '×';
       return fmtX(m);
     }
-    function chickLadder(d){
-      const out = [];
-      for (let k = 1; k <= d.lanes; k++) out.push(d.first * Math.pow(d.max / d.first, (k - 1) / (d.lanes - 1)));
-      return out;
+    function chickMultAt(d, step){
+      /* Multiplier after clearing `step` lanes (step 0 = 1.00×, before any hop). */
+      if (step <= 0) return 1;
+      const m = d.first * Math.pow(d.growth, step - 1);
+      return (isFinite(m) && m > 0) ? Math.min(m, CHICK_MULT_CAP) : CHICK_MULT_CAP;
     }
-    const chick = { active:false, busy:false, over:false, cashed:false, bet:0, diff:'easy', step:0, ladder:[], hazards:[], laneEls:[] };
+    const chick = { active:false, busy:false, over:false, cashed:false, bet:0, diff:'easy', step:0, hazards:[], laneEls:[] };
+    function chickHazardAt(i){
+      /* Rolled once per lane per round, then locked — revealed at round end. */
+      if (chick.hazards[i] === undefined) chick.hazards[i] = Math.random() < CHICK_DIFFS[chick.diff].hazard;
+      return chick.hazards[i];
+    }
     function chickGeom(){
       const small = window.innerWidth <= 820;
       return { laneW: small ? 74 : 88, curbW: small ? 86 : 104 };
@@ -7706,68 +7808,107 @@
     function chickPan(stepOverride){
       const vp = $('chickViewport'), world = $('chickWorld');
       if (!vp || !world) return;
-      const g = chickGeom();
-      const d = CHICK_DIFFS[chick.diff];
-      const worldW = g.curbW * 2 + d.lanes * g.laneW;
       const cx = chickCenterX(typeof stepOverride === 'number' ? stepOverride : chick.step);
-      const minT = Math.min(0, vp.clientWidth - worldW);
-      const t = clamp(vp.clientWidth * 0.42 - cx, minT, 0);
+      /* Endless world: the camera only ever scrolls left, keeping the
+         chicken near the left-centre of the viewport. */
+      const t = Math.min(0, vp.clientWidth * 0.38 - cx);
       world.style.transform = 'translateX(' + t.toFixed(1) + 'px)';
     }
-    function chickBuildRoad(){
-      const world = $('chickWorld');
+    function chickLaneHTML(i){
       const d = CHICK_DIFFS[chick.diff];
-      const ladder = chick.active || chick.ladder.length === d.lanes ? chick.ladder : chickLadder(d);
-      let h = '<div class="chick-curb"><span class="curb-label">START</span></div>';
-      for (let i = 0; i < d.lanes; i++){
-        h += '<div class="chick-lane" data-lane="' + i + '">'
-          + '<div class="chick-manhole">' + chickFmtMult(ladder[i], true) + '</div>'
-          + '<div class="chick-stamp">' + CHICK_CHECK_SVG + '</div>'
-          + '<div class="chick-hazmark">' + CHICK_HAZ_SVG + '</div>'
-          + '</div>';
-      }
-      h += '<div class="chick-finish"><span class="curb-label">FINISH</span></div>';
-      h += '<div class="chick-char" id="chickChar" style="left:' + chickCenterX(chick.step) + 'px">' + CHICK_SVG + '</div>';
-      world.innerHTML = h;
-      chick.laneEls = Array.prototype.slice.call(world.querySelectorAll('.chick-lane'));
-      chick.laneEls.forEach((el, i) => {
+      return '<div class="chick-manhole">' + chickFmtMult(chickMultAt(d, i + 1), true) + '</div>'
+        + '<div class="chick-barrier"><div class="board"></div><div class="legs"><i></i><i></i></div></div>'
+        + '<div class="chick-hazmark">' + CHICK_HAZ_SVG + '</div>'
+        + '<div class="chick-flames">' + CHICK_FLAME_SVG + '</div>'
+        + '<div class="chick-vent"></div>';
+    }
+    function chickEnsureLanes(){
+      /* Generate lanes on the fly so CHICK_AHEAD upcoming lanes always
+         exist ahead of the chicken — the road never runs out. */
+      const world = $('chickWorld');
+      if (!world) return;
+      const want = chick.step + CHICK_AHEAD + 1;
+      while (chick.laneEls.length < want){
+        const i = chick.laneEls.length;
+        const el = document.createElement('div');
+        el.className = 'chick-lane';
+        el.dataset.lane = i;
+        el.innerHTML = chickLaneHTML(i);
         el.addEventListener('click', () => {
           if (chick.active && !chick.busy && i === chick.step) chickStep();
         });
-      });
-      const prog = $('chickProgress');
-      prog.innerHTML = '<span class="hlabel">Crossing</span>' + Array.prototype.map.call({ length: d.lanes }, (_, i) => '<span class="pstep" data-pstep="' + i + '"></span>').join('');
+        world.appendChild(el);
+        chick.laneEls.push(el);
+        if (i < chick.step){
+          el.classList.add('cleared');
+          const bar = el.querySelector('.chick-barrier');
+          if (bar) bar.classList.add('on');
+        }
+      }
+    }
+    function chickBuildRoad(){
+      const world = $('chickWorld');
+      world.innerHTML = '<div class="chick-curb"><span class="curb-label">START</span></div>'
+        + '<div class="chick-char" id="chickChar" style="left:' + chickCenterX(chick.step) + 'px">' + CHICK_SVG + '</div>'
+        + '<div class="chick-badge" id="chickBadge" style="left:' + chickCenterX(chick.step) + 'px"></div>';
+      chick.laneEls = [];
+      chickEnsureLanes();
       chickPan();
       chickMarkNext();
+      chickUpdateBadge();
     }
     function chickMarkNext(){
       chick.laneEls.forEach((el, i) => el.classList.toggle('next', chick.active && !chick.over && i === chick.step));
     }
+    function chickUpdateBadge(){
+      const badge = $('chickBadge');
+      if (!badge) return;
+      const d = CHICK_DIFFS[chick.diff];
+      if (chick.step > 0){
+        badge.textContent = chickFmtMult(chickMultAt(d, chick.step), true);
+        badge.style.left = chickCenterX(chick.step) + 'px';
+        badge.classList.add('show');
+      } else badge.classList.remove('show');
+    }
+    function chickUpdateProgress(){
+      const prog = $('chickProgress');
+      if (!prog) return;
+      const d = CHICK_DIFFS[chick.diff];
+      if (!chick.active && !chick.over && chick.step === 0){
+        prog.innerHTML = '<span class="hlabel">Endless Highway</span><span class="chick-prog-text">Pick a difficulty and hit PLAY — the road never ends. Tap the glowing next lane to hop.</span>';
+        return;
+      }
+      let txt = 'Lanes cleared: <b>' + chick.step + '</b> · Current <b>' + chickFmtMult(chickMultAt(d, chick.step)) + '</b>';
+      if (chick.active) txt += ' · Next lane pays <b>' + chickFmtMult(chickMultAt(d, chick.step + 1)) + '</b>';
+      prog.innerHTML = '<span class="hlabel">Endless Highway</span><span class="chick-prog-text">' + txt + '</span>';
+    }
     function chickUpdatePanel(){
       const d = CHICK_DIFFS[chick.diff];
-      const ladder = chick.ladder.length === d.lanes ? chick.ladder : chickLadder(d);
-      $('chickLanesOut').textContent = chick.step + ' / ' + d.lanes;
-      $('chickMultOut').textContent = chick.step > 0 ? chickFmtMult(ladder[chick.step - 1]) : '1.00×';
-      $('chickMaxOut').textContent = chickFmtMult(d.max);
-      if (chick.active && chick.step < d.lanes){
-        $('chickNextOut').textContent = chickFmtMult(ladder[chick.step]) + ' (' + fmt(chick.bet * ladder[chick.step]) + ')';
+      $('chickLanesOut').textContent = String(chick.step);
+      $('chickMultOut').textContent = chick.step > 0 ? chickFmtMult(chickMultAt(d, chick.step)) : '1.00×';
+      $('chickModeOut').textContent = 'Endless Highway';
+      if (chick.active){
+        const nm = chickMultAt(d, chick.step + 1);
+        $('chickNextOut').textContent = chickFmtMult(nm) + ' (' + fmt(Math.floor(chick.bet * nm * 100) / 100) + ')';
       } else $('chickNextOut').textContent = '—';
       const cash = $('chickCashBtn');
       if (chick.active && chick.step > 0){
-        const payout = Math.floor(chick.bet * ladder[chick.step - 1] * 100) / 100;
-        cash.textContent = 'CASH OUT ' + chickFmtMult(ladder[chick.step - 1]) + ' — +' + fmt(payout) + ' Coins';
+        const payout = Math.floor(chick.bet * chickMultAt(d, chick.step) * 100) / 100;
+        cash.textContent = 'CASH OUT ' + chickFmtMult(chickMultAt(d, chick.step), true) + ' — +' + fmt(payout) + ' Coins';
         cash.disabled = chick.busy;
       } else {
         cash.textContent = 'CASH OUT';
         cash.disabled = true;
       }
       $('chickNextBtn').disabled = !chick.active || chick.busy;
+      chickUpdateBadge();
+      chickUpdateProgress();
     }
     function chickSetDiffUI(){
       const d = CHICK_DIFFS[chick.diff];
       document.querySelectorAll('#chickDiffSeg button').forEach(b => b.classList.toggle('active', b.dataset.chickDiff === chick.diff));
-      $('chickDiffInfo').innerHTML = '<b>' + d.label + '</b> — ' + d.lanes + ' lanes · first lane pays <b>' + chickFmtMult(d.first) + '</b> · full crossing pays <b>' + chickFmtMult(d.max) + '</b>';
-      if (!chick.active){ chick.ladder = []; chickBuildRoad(); }
+      $('chickDiffInfo').innerHTML = '<b>' + d.label + '</b> — Endless Highway · ~' + Math.round(d.hazard * 100) + '% traffic risk per lane · multipliers grow ~' + d.growth.toFixed(2) + '× a lane · first lane pays <b>' + chickFmtMult(d.first) + '</b> — no finish line, cash out whenever you like.';
+      if (!chick.active){ chick.step = 0; chick.over = false; chick.hazards = []; chickBuildRoad(); }
       chickUpdatePanel();
     }
     function chickLockInputs(lock){
@@ -7780,14 +7921,18 @@
       b.innerHTML = title + '<span class="sub' + (neg ? ' neg' : '') + '">' + sub + '</span>';
       b.className = 'chick-banner show';
     }
-    function chickHideBanner(){ const b = $('chickBanner'); if (b) b.className = 'chick-banner'; }
+    function chickHideBanner(){
+      const b = $('chickBanner'); if (b) b.className = 'chick-banner';
+      const w = $('chickWinBanner'); if (w) w.classList.remove('show');
+    }
+    function chickShowWin(payout, mult){
+      $('chickWinAmt').textContent = fmt(payout) + ' Coins';
+      $('chickWinSub').textContent = 'Cashed out at ' + chickFmtMult(mult) + ' · ' + chick.step + (chick.step === 1 ? ' lane' : ' lanes') + ' cleared';
+      $('chickWinBanner').classList.add('show');
+    }
     function chickRevealHazards(bustIdx){
       chick.laneEls.forEach((el, i) => {
-        if (chick.hazards[i] && i !== bustIdx) el.classList.add('revealed-hazard');
-      });
-      document.querySelectorAll('#chickProgress .pstep').forEach((p, i) => {
-        if (i === bustIdx) p.classList.add('dead');
-        else if (chick.hazards[i]) p.classList.add('haz');
+        if (i !== bustIdx && chickHazardAt(i)) el.classList.add('revealed-hazard');
       });
     }
     function chickEndRound(){
@@ -7804,24 +7949,14 @@
       if (placed === false) return;
       const d = CHICK_DIFFS[chick.diff];
       chick.bet = placed;
-      chick.ladder = chickLadder(d);
-      /* Pre-determine every lane NOW, before the first hop: lane k is a
-         hazard with probability 1 − P(k)/P(k−1), where P(k) = 0.97 /
-         mult(k) is the exact survival chance the ladder implies. */
       chick.hazards = [];
-      let prevP = 1;
-      for (let k = 0; k < d.lanes; k++){
-        const pk = CHICK_EDGE / chick.ladder[k];
-        chick.hazards.push(Math.random() < 1 - (pk / prevP));
-        prevP = pk;
-      }
       chick.step = 0; chick.over = false; chick.cashed = false; chick.active = true;
       chickHideBanner();
       chickBuildRoad();
       chickLockInputs(true);
       $('chickPlayBtn').style.display = 'none';
       $('chickRoundBtns').style.display = '';
-      $('chickHint').textContent = d.label + ' run live — ' + fmt(chick.bet) + ' Coins riding. Tap NEXT LANE or the glowing lane to hop.';
+      $('chickHint').textContent = d.label + ' endless run live — ' + fmt(chick.bet) + ' Coins riding. Tap NEXT LANE or the glowing lane to hop — cash out before traffic gets you.';
       chickUpdatePanel();
       Sound.pop();
     }
@@ -7835,22 +7970,22 @@
         ch.style.left = chickCenterX(idx + 1) + 'px';
         ch.classList.remove('hop'); void ch.offsetWidth; ch.classList.add('hop');
       }
+      const badge = $('chickBadge');
+      if (badge) badge.style.left = chickCenterX(idx + 1) + 'px';
       chickPan(idx + 1);
       Sound.pop();
       setTimeout(() => {
-        if (chick.hazards[idx]){ chickBust(idx); return; }
+        if (chickHazardAt(idx)){ chickBust(idx); return; }
         chick.step++;
         const lane = chick.laneEls[idx];
         if (lane){
           lane.classList.add('cleared');
-          const stamp = lane.querySelector('.chick-stamp');
-          if (stamp) stamp.classList.add('on');
+          const bar = lane.querySelector('.chick-barrier');
+          if (bar) bar.classList.add('on');
         }
-        const dot = document.querySelector('#chickProgress .pstep[data-pstep="' + idx + '"]');
-        if (dot) dot.classList.add('done');
         Sound.chime(chick.step);
         chick.busy = false;
-        if (chick.step >= CHICK_DIFFS[chick.diff].lanes){ chickCashOut(true); return; }
+        chickEnsureLanes();
         chickPan();
         chickMarkNext();
         chickUpdatePanel();
@@ -7859,7 +7994,7 @@
     function chickFeatherPoof(){
       const world = $('chickWorld'), ch = $('chickChar');
       if (!world || !ch) return;
-      const cx = chickCenterX(chick.step + 1), baseY = 218;
+      const cx = chickCenterX(chick.step + 1), baseY = 240;
       for (let i = 0; i < 9; i++){
         const f = document.createElement('span');
         f.className = 'chick-feather';
@@ -7878,14 +8013,7 @@
     function chickBust(idx){
       const lane = chick.laneEls[idx];
       const ch = $('chickChar');
-      if (lane){
-        lane.classList.add('bust');
-        const car = document.createElement('div');
-        car.className = 'chick-car ' + (idx % 2 === 0 ? 'zoom-down' : 'zoom-up');
-        car.innerHTML = chickCarSVG(CHICK_CAR_COLORS[idx % CHICK_CAR_COLORS.length]);
-        lane.appendChild(car);
-        setTimeout(() => car.remove(), 700);
-      }
+      if (lane) lane.classList.add('bust');
       if (ch) ch.classList.add('ko');
       chickFeatherPoof();
       Sound.thud();
@@ -7894,32 +8022,24 @@
       settle(0, chick.bet, 'Chicken');
       chickRevealHazards(idx);
       const d = CHICK_DIFFS[chick.diff];
-      chickShowBanner('SPLAT!', 'Lane ' + (idx + 1) + ' was live traffic — −' + fmt(chick.bet) + ' Coins', true);
-      $('chickLastOut').textContent = 'Hit on lane ' + (idx + 1) + ' (' + d.label + ')';
-      $('chickHint').textContent = 'The chicken got clipped on lane ' + (idx + 1) + '. Every hazard lane is revealed above — hit PLAY to run it again.';
+      chickShowBanner('POOF!', 'Lane ' + (idx + 1) + ' erupted — roasted chicken. −' + fmt(chick.bet) + ' Coins', true);
+      $('chickLastOut').textContent = 'Roasted on lane ' + (idx + 1) + ' (' + d.label + ')';
+      $('chickHint').textContent = 'The sewer grate on lane ' + (idx + 1) + ' blew — every hazard lane is revealed above. Hit PLAY to run it again.';
       chick.busy = false;
       setTimeout(chickEndRound, 1000);
     }
-    function chickCashOut(auto){
+    function chickCashOut(){
       if (!chick.active || chick.cashed || chick.step < 1) return;
       chick.cashed = true; chick.over = true;
-      const mult = chick.ladder[chick.step - 1];
+      const mult = chickMultAt(CHICK_DIFFS[chick.diff], chick.step);
       const payout = Math.floor(chick.bet * mult * 100) / 100;
       settle(payout, chick.bet, 'Chicken');
       chickRevealHazards(-1);
-      if (auto){
-        const ch = $('chickChar');
-        if (ch) ch.style.left = chickCenterX(CHICK_DIFFS[chick.diff].lanes + 1) + 'px';
-        chickPan();
-        chickShowBanner('FULL CROSSING!', '+' + fmt(payout) + ' Coins at ' + chickFmtMult(mult));
-        $('chickHint').textContent = 'The chicken made it all the way across at ' + chickFmtMult(mult) + '. Hit PLAY for another run.';
-      } else {
-        chickShowBanner('CASHED OUT', '+' + fmt(payout) + ' Coins at ' + chickFmtMult(mult));
-        $('chickHint').textContent = 'Cashed out on lane ' + chick.step + ' at ' + chickFmtMult(mult) + '. Hit PLAY for another run.';
-      }
+      chickShowWin(payout, mult);
+      $('chickHint').textContent = 'Cashed out on lane ' + chick.step + ' at ' + chickFmtMult(mult) + '. The highway is still out there — hit PLAY for another run.';
       $('chickLastOut').textContent = '+' + fmt(payout) + ' at ' + chickFmtMult(mult) + ' (' + CHICK_DIFFS[chick.diff].label + ')';
       Sound.coinCascade(mult >= 5);
-      toast((auto ? 'Full crossing! ' : 'Cashed out ') + fmt(payout) + ' Coins at ' + chickFmtMult(mult), 'green');
+      toast('Cashed out ' + fmt(payout) + ' Coins at ' + chickFmtMult(mult), 'green');
       chickEndRound();
     }
     document.querySelectorAll('#chickDiffSeg button').forEach(b => {
@@ -7932,9 +8052,150 @@
     });
     $('chickPlayBtn').addEventListener('click', () => { Sound.click(); chickStart(); });
     $('chickNextBtn').addEventListener('click', chickStep);
-    $('chickCashBtn').addEventListener('click', () => chickCashOut(false));
+    $('chickCashBtn').addEventListener('click', () => chickCashOut());
     window.addEventListener('resize', () => { if ($('view-chicken').classList.contains('active')) chickPan(); });
     chickSetDiffUI();
+
+    /* ==================== ADMIN X-RAY — LIVE OUTCOME PREVIEW ====================
+       Owner-only (isAdmin() — suksdorfg@gmail.com). Reads the already-
+       determined state of every active round and renders it into the
+       Admin Panel cards plus an optional floating HUD: Mines mineSet,
+       Crash point, Roulette xrayWin (locked the moment SPIN is clicked),
+       Case xrayWin (locked the moment the case opens), Blackjack hole
+       card + top of the shoe, Baccarat dealt hands + top of the shoe,
+       Plinko in-flight ball targets, and Chicken's locked lane hazards
+       (read through chickHazardAt, the same roll the hop itself uses,
+       so the preview can never disagree with the run). A 600ms tick
+       keeps it live and clears each card the moment its round ends.
+       For non-admins the tick returns before rendering anything: the
+       panel section stays display:none, the HUD stays hidden, the card
+       containers stay empty, and no board overlay class is ever applied
+       — nothing about outcomes leaks into a regular player's page. */
+    const xray = { board:false, hud:false };
+    function xrayCard(title, live, bodyHTML){
+      return '<div class="xray-card' + (live ? ' live' : '') + '"><h4><span class="live-dot"></span>' + title + '</h4><div class="xray-body">' + bodyHTML + '</div></div>';
+    }
+    function xrayIdle(title){ return xrayCard(title, false, '<span class="idle">No active round</span>'); }
+    function xrayCardLabel(c){ return c ? (c.rank + c.suit) : '—'; }
+    function xrayRender(){
+      const cards = [];
+      /* Mines — full 5×5 map of the active round. */
+      if (mines.active && !mines.over){
+        let cells = '';
+        for (let i = 0; i < 25; i++){
+          const isMine = mines.mineSet.has(i);
+          cells += '<span class="' + (isMine ? 'mine' : 'gem') + (mines.revealed.has(i) ? ' seen' : '') + '">' + (isMine ? '💣' : '💎') + '</span>';
+        }
+        cards.push(xrayCard('MINES — LIVE MAP', true, '<div class="xray-mini">' + cells + '</div><div style="margin-top:6px">' + mines.count + ' mines · ' + mines.revealed.size + ' tiles revealed · bet ' + fmt(mines.bet) + ' Coins</div>'));
+      } else cards.push(xrayIdle('MINES'));
+      /* Crash — exact bust point of the running round. */
+      if (crash.running){
+        cards.push(xrayCard('CRASH — LIVE', true, 'Busts at <b>' + fmtX(crash.point) + '</b><br>Now at ' + fmtX(crash.mult) + ' · bet ' + fmt(crash.bet) + ' Coins'));
+      } else cards.push(xrayIdle('CRASH'));
+      /* Roulette — winning pocket, locked in at SPIN. */
+      if (rou.spinning && rou.xrayWin !== null && rou.xrayWin !== undefined){
+        const col = rouColorOf(rou.xrayWin);
+        const colName = col === 'red' ? 'Red' : col === 'green' ? 'Green' : 'Black';
+        cards.push(xrayCard('ROULETTE — SPINNING', true, 'Ball lands on <b>' + rou.xrayWin + ' ' + colName + '</b>'));
+      } else cards.push(xrayIdle('ROULETTE'));
+      /* Case Unbox — the item the reel will land on. */
+      if (caseState.isSpinning && caseState.xrayWin){
+        const w = caseState.xrayWin;
+        const pays = Math.floor(caseState.selected.price * w.mult * 100) / 100;
+        cards.push(xrayCard('CASE UNBOX — SPINNING', true, 'Lands on <b>' + w.name + '</b><br>' + RARITY_LABEL[w.rarity] + ' · pays <b>' + fmt(pays) + ' Coins</b> at ' + fmtX(w.mult)));
+      } else cards.push(xrayIdle('CASE UNBOX'));
+      /* Blackjack — dealer hole card + next cards off the shoe. */
+      if (bj.dealer && bj.dealer.length && !bj.settled){
+        const next = [];
+        for (let k = 1; k <= 3 && bj.shoe.length - k >= 0; k++) next.push(xrayCardLabel(bj.shoe[bj.shoe.length - k]));
+        cards.push(xrayCard('BLACKJACK — LIVE', true,
+          'Dealer up: <b>' + xrayCardLabel(bj.dealer[0]) + '</b> · Hole: <b>' + (bj.holeHidden ? xrayCardLabel(bj.dealer[1]) : '(revealed)') + '</b><br>'
+          + 'Player: <b>' + bj.hands.map(h => h.cards.map(xrayCardLabel).join(' ')).join(' | ') + '</b><br>'
+          + 'Next shoe cards: <b>' + next.join(' · ') + '</b>'));
+      } else cards.push(xrayIdle('BLACKJACK'));
+      /* Baccarat — dealt hands (including face-down cards) + next shoe card. */
+      if (bac.player.length || bac.banker.length){
+        let body = 'Player: <b>' + (bac.player.map(e => xrayCardLabel(e.card)).join(' ') || '—') + '</b> (' + bacScore(bac.player) + ')<br>'
+          + 'Banker: <b>' + (bac.banker.map(e => xrayCardLabel(e.card)).join(' ') || '—') + '</b> (' + bacScore(bac.banker) + ')';
+        if (bac.winner) body += '<br>Winner: <b>' + bac.winner.toUpperCase() + '</b>';
+        else if (bac.shoe.length) body += '<br>Next shoe card: <b>' + xrayCardLabel(bac.shoe[bac.shoe.length - 1]) + '</b>';
+        cards.push(xrayCard('BACCARAT' + (bac.winner ? '' : ' — LIVE'), !bac.winner, body));
+      } else cards.push(xrayIdle('BACCARAT'));
+      /* Plinko — predetermined target slot of each in-flight ball. */
+      if (plinko.balls.length){
+        const last = plinko.balls[plinko.balls.length - 1];
+        cards.push(xrayCard('PLINKO — LIVE', true,
+          '<b>' + plinko.balls.length + '</b> ball' + (plinko.balls.length > 1 ? 's' : '') + ' in flight<br>'
+          + 'Latest → Slot <b>#' + last.bucket + '</b> · pays <b>' + fmtX(last.mult) + '</b> (' + fmt(Math.floor(last.bet * last.mult * 100) / 100) + ' Coins)'));
+      } else cards.push(xrayIdle('PLINKO'));
+      /* Chicken — upcoming lane sequence of the active endless run. */
+      if (chick.active){
+        let rows = '';
+        for (let i = chick.step; i <= chick.step + 11; i++){
+          rows += 'Lane ' + (i + 1) + ': ' + (chickHazardAt(i) ? 'HAZARD 🔥' : 'SAFE ✅') + ' · ' + chickFmtMult(chickMultAt(CHICK_DIFFS[chick.diff], i + 1), true) + '<br>';
+        }
+        cards.push(xrayCard('CHICKEN — LIVE RUN', true, rows + 'Cleared so far: <b>' + chick.step + '</b> · ' + CHICK_DIFFS[chick.diff].label + ' · bet ' + fmt(chick.bet) + ' Coins'));
+      } else cards.push(xrayIdle('CHICKEN'));
+      return cards.join('');
+    }
+    function xrayApplyOverlays(){
+      const on = xray.board && isAdmin();
+      const g = $('minesGrid');
+      if (g){
+        const tiles = g.children;
+        for (let i = 0; i < tiles.length; i++){
+          tiles[i].classList.toggle('xray-mine', !!(on && mines.active && !mines.over && mines.mineSet.has(i)));
+        }
+      }
+      chick.laneEls.forEach((el, i) => {
+        el.classList.toggle('xray-haz', !!(on && chick.active && chickHazardAt(i)));
+      });
+    }
+    function xrayTick(){
+      const sec = $('xraySec'), hud = $('xrayHud');
+      if (!isAdmin()){
+        if (sec) sec.style.display = 'none';
+        if (hud) hud.classList.remove('show');
+        const c = $('xrayCards'); if (c && c.innerHTML) c.innerHTML = '';
+        const hb = $('xrayHudBody'); if (hb && hb.innerHTML) hb.innerHTML = '';
+        xrayApplyOverlays();
+        return;
+      }
+      if (sec) sec.style.display = '';
+      const html = xrayRender();
+      const c = $('xrayCards');
+      if (c && c._xrayHtml !== html){ c.innerHTML = html; c._xrayHtml = html; }
+      if (hud){
+        hud.classList.toggle('show', xray.hud);
+        hud.setAttribute('aria-hidden', String(!xray.hud));
+        if (xray.hud){
+          const hb = $('xrayHudBody');
+          if (hb && hb._xrayHtml !== html){ hb.innerHTML = html; hb._xrayHtml = html; }
+        }
+      }
+      xrayApplyOverlays();
+    }
+    $('xrayBoardToggle').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      xray.board = !xray.board;
+      $('xrayBoardToggle').setAttribute('aria-checked', String(xray.board));
+      Sound.click();
+      xrayApplyOverlays();
+    });
+    $('xrayHudToggle').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      xray.hud = !xray.hud;
+      $('xrayHudToggle').setAttribute('aria-checked', String(xray.hud));
+      Sound.click();
+      xrayTick();
+    });
+    $('xrayHudHead').addEventListener('click', () => {
+      const hud = $('xrayHud');
+      hud.classList.toggle('min');
+      $('xrayHudChev').textContent = hud.classList.contains('min') ? '▴' : '▾';
+    });
+    setInterval(xrayTick, 600);
+    xrayTick();
 
     /* ==================== APEX OLYMPUS — 16:9 WIDESCREEN CASCADE SLOT ====================
        A Stake / Rainbet-style widescreen video slot (Gates of Olympus /
