@@ -898,6 +898,42 @@
       .oly-pay-row .oly16-orb{width:21px;height:21px;font-size:7.5px;border-width:1px;animation:none;flex:0 0 auto}
       .oly-pay-row .pn{font-weight:800;color:var(--text);white-space:nowrap}
       .oly-pay-row .pv{margin-left:auto;font-family:var(--font-disp);font-weight:700;color:var(--gold);white-space:nowrap;font-size:11px}
+      /* Paytable & Symbol Payouts panel (below the slot frame) */
+      .oly-paypanel{margin-top:14px;background:linear-gradient(165deg,#1B1440,#120D28 60%);border:1.5px solid rgba(255,184,0,.45);border-radius:16px;padding:16px 16px 14px;box-shadow:0 0 22px rgba(124,58,237,.22),inset 0 0 26px rgba(0,0,0,.35)}
+      .oly-paypanel-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+      .oly-paypanel-head h2{font-family:var(--font-disp);font-size:17px;font-weight:800;letter-spacing:.04em;margin:0;color:#FFE08A}
+      .oly-paypanel-head .pp-bet{margin-left:auto;font-size:12px;font-weight:800;color:var(--muted)}
+      .oly-paypanel-head .pp-bet b{color:var(--gold);font-family:var(--font-disp);font-size:13.5px}
+      .oly-paypanel-head .pp-note{flex-basis:100%;font-size:11.5px;color:var(--muted);margin:2px 0 0}
+      .oly-paygrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+      .oly-paycard{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 9px 9px;text-align:center;min-width:0}
+      .oly-paycard .pc-ico{height:46px;display:flex;align-items:center;justify-content:center}
+      .oly-paycard .pc-ico svg{width:44px;height:44px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
+      .oly-paycard .pc-name{font-weight:800;font-size:12px;color:var(--text);margin:5px 0 6px;line-height:1.25;min-height:30px;display:flex;align-items:center;justify-content:center}
+      .oly-paycard .pc-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:11px;padding:2.5px 1px}
+      .oly-paycard .pc-row + .pc-row{border-top:1px dashed rgba(167,159,208,.18)}
+      .oly-paycard .pc-k{color:var(--muted);font-weight:800;white-space:nowrap}
+      .oly-paycard .pc-v{font-family:var(--font-disp);font-weight:700;color:var(--gold);white-space:nowrap}
+      .oly-paycard .pc-v small{color:var(--muted);font-family:var(--font-body);font-weight:700;font-size:10px}
+      .oly-paycard.scatter{border-color:rgba(255,184,0,.6);background:linear-gradient(165deg,rgba(76,29,149,.35),var(--surface2))}
+      .oly-paycard.scatter .pc-v{color:#E9D5FF;font-size:10.5px}
+      .oly-payfeats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+      .oly-payfeat{display:flex;gap:11px;align-items:flex-start;background:rgba(36,22,87,.55);border:1px solid rgba(167,139,250,.4);border-radius:12px;padding:11px 12px;min-width:0}
+      .oly-payfeat .pf-ico{flex:0 0 auto;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+      .oly-payfeat .pf-ico .oly16-orb{width:38px;height:38px;font-size:10.5px;animation:none}
+      .oly-payfeat .pf-ico svg{width:38px;height:38px;filter:drop-shadow(0 0 8px rgba(168,85,247,.8))}
+      .oly-payfeat h3{font-family:var(--font-disp);font-size:13px;font-weight:800;letter-spacing:.03em;margin:0 0 3px;color:#FFE08A}
+      .oly-payfeat p{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+      .oly-payfeat p b{color:var(--text)}
+      @media (max-width:900px){
+        .oly-paygrid{grid-template-columns:repeat(3,1fr)}
+      }
+      @media (max-width:640px){
+        .oly-paygrid{grid-template-columns:repeat(2,1fr)}
+        .oly-payfeats{grid-template-columns:1fr}
+        .oly-paypanel{padding:13px 11px 11px}
+        .oly-paypanel-head .pp-bet{margin-left:0}
+      }
       @media (max-width:900px){
         .oly16-main{padding:12px 34px 8px;gap:7px}
         .oly16-left{width:22%;max-width:128px}
@@ -2207,6 +2243,30 @@
                   <span class="stop-txt" id="olySpinStop" style="display:none">■</span>
                 </button>
                 <button class="oly16-step" id="olyBetPlus" type="button" aria-label="Increase bet">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="oly-paypanel" id="olyPayPanel" aria-label="Apex Olympus paytable and symbol payouts">
+            <div class="oly-paypanel-head">
+              <h2>Paytable &amp; Symbol Payouts</h2>
+              <span class="pp-bet">Payouts at BET <b class="num" id="olyPpBet">100.00</b> Coins</span>
+              <p class="pp-note">Pay anywhere — 8 or more matching symbols anywhere on the 6×5 reels win, paid as a multiple of your bet. Coin payouts below update live whenever you change your bet with + / −.</p>
+            </div>
+            <div class="oly-paygrid" id="olyPayGrid"></div>
+            <div class="oly-payfeats">
+              <div class="oly-payfeat">
+                <div class="pf-ico"><span class="oly16-orb o3">500x</span></div>
+                <div>
+                  <h3>Multiplier Orbs</h3>
+                  <p>Random <b>2x to 500x</b> orbs drop on spins and tumbles. If the spin wins, every orb on the board <b>adds together</b> at the end of the tumble sequence to multiply your total spin win.</p>
+                </div>
+              </div>
+              <div class="oly-payfeat">
+                <div class="pf-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="olyPpOrb" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#F3E8FF"/><stop offset=".45" stop-color="#A855F7"/><stop offset="1" stop-color="#3B1470"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#olyPpOrb)" stroke="#FFD34D" stroke-width="3"/><path d="M55 12 33 54h13l-5 30 24-44H51l4-28z" fill="#FFD34D" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="36" cy="30" rx="11" ry="7" fill="rgba(255,255,255,.45)" transform="rotate(-24 36 30)"/></svg></div>
+                <div>
+                  <h3>Free Spins Bonus</h3>
+                  <p>Landing <b>4+ APEX Scatter Orbs</b> triggers <b>15 Free Spins</b> with a <b>sticky cumulative multiplier</b> — every Multiplier Orb that lands on a winning spin is added to the Total Multiplier for the rest of the bonus.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -9149,11 +9209,55 @@
     /* ---------- Controls ---------- */
     function olyBaseBet(){ return OLY_BET_LADDER[oly.betIdx]; }
     function olyBetTotal(){ return olyRound2(olyBaseBet() * (oly.doubleChance ? 1.25 : 1)); }
+    /* ---------- Paytable & Symbol Payouts panel (below the frame) ----------
+       Cards are built from the SAME OLY_SYMBOLS pay table the engine and
+       the paytable modal use, so the panel can never drift from the real
+       payouts. Coin values = base multiplier × current base bet (payouts
+       are always calculated on the base bet), refreshed from
+       olySyncControls() on every bet + / − and Double Chance change. */
+    const OLY_PP_ORDER = [
+      { id:'crown',     label:'Crown' },
+      { id:'hourglass', label:'Hourglass' },
+      { id:'ring',      label:'Ring' },
+      { id:'chalice',   label:'Golden Cup' },
+      { id:'amethyst',  label:'Purple Gem', pay:[1, 2, 10] },
+      { id:'ruby',      label:'Red Gem' },
+      { id:'topaz',     label:'Yellow Gem' },
+      { id:'emerald',   label:'Green Gem' },
+      { id:'sapphire',  label:'Blue Gem' },
+    ];
+    function olyPpIcon(id){
+      if (id === 'amethyst') return olyGemSVG('olyAme', '#E9D5FF', '#A855F7', '#581C87');
+      return olySymbolSVG({ t:'sym', id:id });
+    }
+    function olyPpCoin(mult, bet){
+      return '<span class="pc-v num">' + mult + 'x <small>(' + fmt(olyRound2(mult * bet)) + ')</small></span>';
+    }
+    function olyRenderPayPanel(){
+      const grid = $('olyPayGrid');
+      if (!grid) return;
+      const bet = olyBaseBet();
+      const betEl = $('olyPpBet'); if (betEl) betEl.textContent = fmt(bet);
+      let html = '';
+      OLY_PP_ORDER.forEach(e => {
+        const pay = e.pay || OLY_SYM_BY_ID[e.id].pay;
+        html += '<div class="oly-paycard"><div class="pc-ico">' + olyPpIcon(e.id) + '</div><div class="pc-name">' + e.label + '</div>'
+          + '<div class="pc-row"><span class="pc-k">8–9</span>' + olyPpCoin(pay[0], bet) + '</div>'
+          + '<div class="pc-row"><span class="pc-k">10–11</span>' + olyPpCoin(pay[1], bet) + '</div>'
+          + '<div class="pc-row"><span class="pc-k">12+</span>' + olyPpCoin(pay[2], bet) + '</div></div>';
+      });
+      html += '<div class="oly-paycard scatter"><div class="pc-ico">' + olySymbolSVG({ t:'scatter' }) + '</div><div class="pc-name">APEX Scatter Orb</div>'
+        + '<div class="pc-row"><span class="pc-k">4</span><span class="pc-v">15 FREE SPINS</span></div>'
+        + '<div class="pc-row"><span class="pc-k">5</span><span class="pc-v">15 FREE SPINS</span></div>'
+        + '<div class="pc-row"><span class="pc-k">6</span><span class="pc-v">15 FREE SPINS</span></div></div>';
+      grid.innerHTML = html;
+    }
     function olySyncControls(){
       const spin = $('olySpin');
       if (!spin) return;
       const credit = $('olyCredit'); if (credit) credit.textContent = fmt(S.balance);
       const betOut = $('olyBetOut'); if (betOut) betOut.textContent = fmt(olyBetTotal());
+      olyRenderPayPanel();
       const cost = $('olyBuyCost'); if (cost) cost.textContent = fmt(olyBaseBet() * 100) + ' Coins';
       spin.classList.toggle('stop', oly.spinning);
       const ico = $('olySpinIco'); if (ico) ico.style.display = oly.spinning ? 'none' : '';
