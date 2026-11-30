@@ -699,10 +699,18 @@
       .chick-vent::after{content:"";position:absolute;left:12%;right:12%;bottom:-2px;height:8px;background:radial-gradient(ellipse at 50% 100%,rgba(255,166,0,.95),rgba(255,94,0,.4) 55%,transparent 75%);filter:blur(1px);animation:chickEmber 1.15s ease-in-out infinite alternate}
       @keyframes chickEmber{from{opacity:.3;transform:scaleX(.75)}to{opacity:.95;transform:scaleX(1.06)}}
       .chick-lane.bust .chick-vent::after{opacity:0;animation:none}
-      /* Flame eruption on a hazard lane */
-      .chick-flames{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);width:58px;height:96px;z-index:8;display:none;pointer-events:none;transform-origin:50% 100%}
-      .chick-lane.bust .chick-flames{display:block;animation:chickFlameFlick .28s ease-in-out infinite alternate}
-      @keyframes chickFlameFlick{from{transform:translateX(-50%) scaleY(.92) scaleX(.98)}to{transform:translateX(-50%) scaleY(1.07) scaleX(1.03)}}
+      /* Speeding bust car — spawns at the top of the hazard lane and
+         rockets straight down through the sewer grate the chicken is
+         standing on, then off the bottom edge of the road. */
+      .chick-car.bust-car{top:-100px;z-index:9;width:48px;height:84px;margin-left:-24px}
+      .chick-car.bust-car.go{transform:translateY(560px);transition:transform .58s cubic-bezier(.55,.06,.85,.45)}
+      /* Brief camera shake at the moment of impact */
+      .chick-viewport.shake{animation:chickShake .38s ease-out}
+      @keyframes chickShake{0%,100%{transform:translate(0,0)}18%{transform:translate(-7px,3px)}36%{transform:translate(6px,-4px)}54%{transform:translate(-5px,-2px)}72%{transform:translate(4px,2px)}88%{transform:translate(-2px,0)}}
+      /* Comic impact burst where the car meets the chicken */
+      .chick-impact{position:absolute;left:50%;bottom:50px;transform:translateX(-50%) scale(.35) rotate(-10deg);width:110px;height:110px;z-index:10;pointer-events:none;opacity:0}
+      .chick-impact.pop{animation:chickImpactPop .55s ease-out forwards}
+      @keyframes chickImpactPop{0%{opacity:0;transform:translateX(-50%) scale(.35) rotate(-10deg)}22%{opacity:1;transform:translateX(-50%) scale(1.12) rotate(5deg)}55%{opacity:1;transform:translateX(-50%) scale(1) rotate(0deg)}100%{opacity:0;transform:translateX(-50%) scale(1.25) rotate(3deg)}}
       .chick-hazmark{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:rgba(13,11,26,.78);border:2px solid rgba(255,77,94,.85);display:none;align-items:center;justify-content:center;z-index:4}
       .chick-lane.revealed-hazard .chick-hazmark,.chick-lane.bust .chick-hazmark{display:flex}
       .chick-char{position:absolute;bottom:64px;width:76px;height:76px;margin-left:-38px;z-index:7;transition:left .5s cubic-bezier(.3,.9,.3,1);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
@@ -714,7 +722,8 @@
       @keyframes chickBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
       .chick-char.hop .chick-bob{animation:chickHop .5s cubic-bezier(.3,.7,.4,1)}
       @keyframes chickHop{0%{transform:translateY(0) rotate(0deg)}38%{transform:translateY(-26px) rotate(-7deg)}72%{transform:translateY(1px) rotate(2deg)}100%{transform:translateY(0) rotate(0deg)}}
-      .chick-char.ko{transition:left .5s cubic-bezier(.3,.9,.3,1),transform .45s ease,opacity .5s ease;transform:rotate(96deg) translateY(10px);opacity:.25}
+      .chick-char.ko{animation:chickKnock .6s cubic-bezier(.3,.7,.4,1) forwards}
+      @keyframes chickKnock{0%{transform:translate(0,0) rotate(0deg);opacity:1}30%{transform:translate(16px,-20px) rotate(190deg);opacity:1}65%{transform:translate(38px,6px) rotate(430deg);opacity:.7}100%{transform:translate(52px,30px) rotate(640deg);opacity:.25}}
       .chick-feather{position:absolute;width:15px;height:15px;z-index:8;pointer-events:none;opacity:0}
       .chick-feather.fly{animation:chickFeatherFly .85s ease-out forwards}
       @keyframes chickFeatherFly{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}100%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.65)}}
@@ -745,7 +754,8 @@
         .chick-car{width:38px;height:64px;margin-left:-19px}
         .chick-car.stopper{top:18px}
         .chick-vent{width:38px;height:19px}
-        .chick-flames{width:48px;height:80px;bottom:58px}
+        .chick-car.bust-car{width:42px;height:72px;margin-left:-21px;top:-84px}
+        .chick-impact{width:92px;height:92px;bottom:46px}
         .chick-char{width:64px;height:64px;margin-left:-32px;bottom:56px}
         .chick-badge{bottom:12px;font-size:13px;padding:4px 10px}
         .chick-winbanner .win-box{padding:22px 20px 13px}
@@ -2041,7 +2051,7 @@
           <button class="back-btn" data-open="lobby">← Back to Lobby</button>
           <div class="game-head">
             <h1>Chicken</h1><span class="orig">Apex Original</span>
-            <p>Guide the chicken down the highway one lane at a time. Every safe lane raises your multiplier and drops a barrier behind you — cash out whenever you like, before a sewer grate blows or traffic ends the run. Easy is a fixed 24-lane run to a golden finish worth 24.00×; Medium, Hard and Expert run endlessly.</p>
+            <p>Guide the chicken down the highway one lane at a time. Every safe lane raises your multiplier and drops a barrier behind you — cash out whenever you like, before traffic ends the run. Easy is a fixed 24-lane run to a golden finish worth 24.00×; Medium, Hard and Expert run endlessly.</p>
           </div>
           <div class="game-layout">
             <div class="panel">
@@ -7801,10 +7811,9 @@
       + '<circle cx="63" cy="32" r="6.4" fill="#FFFFFF" stroke="#CFC7AE" stroke-width="1.4"/><circle cx="64.5" cy="33.5" r="3" fill="#17141F"/><circle cx="65.5" cy="32.5" r="1" fill="#FFFFFF"/>'
       + '<circle cx="75" cy="31" r="5.4" fill="#FFFFFF" stroke="#CFC7AE" stroke-width="1.4"/><circle cx="76.5" cy="29.5" r="2.6" fill="#17141F"/><circle cx="77.5" cy="28.5" r=".9" fill="#FFFFFF"/>'
       + '</svg></div>';
-    const CHICK_FLAME_SVG = '<svg viewBox="0 0 58 96" width="100%" height="100%" fill="none" aria-hidden="true">'
-      + '<path d="M29 2c4 14 16 20 16 36a16 16 0 1 1-32 0c0-7 3-12 6-17 1 5 3 8 6 10C24 22 25 10 29 2z" fill="#FF7A00"/>'
-      + '<path d="M29 30c3 8 10 12 10 21a10 10 0 1 1-20 0c0-5 2-8 4-11 1 3 2 5 4 6-1-6 0-12 2-16z" fill="#FFB800"/>'
-      + '<path d="M29 52c2 4 6 6 6 11a6 6 0 1 1-12 0c0-5 4-7 6-11z" fill="#FFF3C4"/>'
+    const CHICK_IMPACT_SVG = '<svg viewBox="0 0 100 100" width="100%" height="100%" fill="none" aria-hidden="true">'
+      + '<polygon points="50,1 59,31 87,16 67,41 99,43 71,56 93,78 61,67 63,99 50,71 37,99 39,67 7,78 29,56 1,43 33,41 13,16 41,31" fill="#FFD34D" stroke="#FF7A00" stroke-width="3" stroke-linejoin="round"/>'
+      + '<polygon points="50,24 55,41 72,33 60,47 76,50 60,55 70,68 55,60 55,78 50,63 45,78 45,60 30,68 40,55 24,50 40,47 28,33 45,41" fill="#FFF7E0"/>'
       + '</svg>';
     function chickFmtMult(m, shortForm){
       if (typeof m !== 'number' || isNaN(m) || m < 0) m = 1;
@@ -7877,7 +7886,6 @@
       return '<div class="chick-manhole">' + chickFmtMult(chickMultAt(d, i + 1), true) + '</div>'
         + '<div class="chick-barrier"><div class="board"></div><div class="legs"><i></i><i></i></div></div>'
         + '<div class="chick-hazmark">' + CHICK_HAZ_SVG + '</div>'
-        + '<div class="chick-flames">' + CHICK_FLAME_SVG + '</div>'
         + '<div class="chick-vent"></div>';
     }
     function chickEnsureLanes(minCount){
@@ -8209,7 +8217,7 @@
       const world = $('chickWorld'), ch = $('chickChar');
       if (!world || !ch) return;
       const cx = chickCenterX(chick.step + 1), baseY = 240;
-      for (let i = 0; i < 9; i++){
+      for (let i = 0; i < 12; i++){
         const f = document.createElement('span');
         f.className = 'chick-feather';
         f.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="#FFF7E0" stroke="#E8DCC0" stroke-width="1"><path d="M20 4c-6 0-12 5-13.5 12.5L4 20l3.5-2.5C15 16 20 10 20 4z"/><path d="M7 17C10 12 14 8 18 6" stroke="#D9CBA6" fill="none"/></svg>';
@@ -8224,23 +8232,63 @@
         setTimeout(() => f.remove(), 950);
       }
     }
+    function chickSpawnBustCar(lane){
+      /* The killer car: a high-speed top-down cartoon car spawned at
+         the top of the exact hazard lane the chicken just hopped onto,
+         zooming straight down through the grate and off the bottom
+         edge of the road. Any ambient car already in the lane is
+         cleared so the collision reads cleanly. */
+      if (!lane) return;
+      lane.querySelectorAll('.chick-car').forEach(c => c.remove());
+      const car = document.createElement('div');
+      car.className = 'chick-car bust-car';
+      car.innerHTML = chickCarSVG(CHICK_CARS[Math.floor(Math.random() * CHICK_CARS.length)]);
+      lane.appendChild(car);
+      requestAnimationFrame(() => requestAnimationFrame(() => car.classList.add('go')));
+      setTimeout(() => car.remove(), 1400);
+    }
+    function chickImpactBurst(lane){
+      if (!lane) return;
+      const burst = document.createElement('div');
+      burst.className = 'chick-impact';
+      burst.innerHTML = CHICK_IMPACT_SVG;
+      lane.appendChild(burst);
+      requestAnimationFrame(() => burst.classList.add('pop'));
+      setTimeout(() => burst.remove(), 650);
+    }
     function chickBust(idx){
       const lane = chick.laneEls[idx];
       const ch = $('chickChar');
-      if (lane) lane.classList.add('bust');
-      if (ch) ch.classList.add('ko');
-      chickFeatherPoof();
-      Sound.thud();
-      Sound.tone(320, .5, 'sawtooth', .07, .02, 70);
-      chick.over = true;
-      settle(0, chick.bet, 'Chicken');
-      chickRevealHazards(idx);
       const d = CHICK_DIFFS[chick.diff];
-      chickShowBanner('POOF!', 'Lane ' + (idx + 1) + ' erupted — roasted chicken. −' + fmt(chick.bet) + ' Coins', true);
-      $('chickLastOut').textContent = 'Roasted on lane ' + (idx + 1) + ' (' + d.label + ')';
-      $('chickHint').textContent = 'The sewer grate on lane ' + (idx + 1) + ' blew — every hazard lane is revealed above. Hit PLAY to run it again.';
+      chick.over = true;
+      if (lane) lane.classList.add('bust');
+      /* A speeding car rockets down the hazard lane toward the grate
+         the chicken is standing on — engine rushing up as it closes in. */
+      chickSpawnBustCar(lane);
+      Sound.tone(170, .4, 'sawtooth', .05, 0, 760);
+      const impactMs = S.animations ? 340 : 60;
+      setTimeout(() => {
+        /* Impact on the grate: brief camera shake, a comic starburst,
+           flying white feathers, and the chicken knocked spinning off
+           the grate while the car speeds on off the bottom edge. */
+        const vp = $('chickViewport');
+        if (vp){
+          vp.classList.remove('shake'); void vp.offsetWidth; vp.classList.add('shake');
+          setTimeout(() => vp.classList.remove('shake'), 460);
+        }
+        chickImpactBurst(lane);
+        chickFeatherPoof();
+        if (ch) ch.classList.add('ko');
+        Sound.thud();
+        Sound.tone(320, .5, 'sawtooth', .07, .02, 70);
+        chickRevealHazards(idx);
+        chickShowBanner('BUSTED!', 'Hit by traffic on Lane ' + (idx + 1) + ' — −' + fmt(chick.bet) + ' Coins', true);
+      }, impactMs);
+      settle(0, chick.bet, 'Chicken');
+      $('chickLastOut').textContent = 'Hit by car on lane ' + (idx + 1) + ' (' + d.label + ')';
+      $('chickHint').textContent = 'Traffic got the chicken on lane ' + (idx + 1) + ' — every hazard lane is revealed above. Hit PLAY to run it again.';
       chick.busy = false;
-      setTimeout(chickEndRound, 1000);
+      setTimeout(chickEndRound, impactMs + 1250);
     }
     function chickCashOut(fullClear){
       if (!chick.active || chick.cashed || chick.step < 1) return;
