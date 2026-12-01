@@ -8,7 +8,11 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=2">
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
-    <link rel="manifest" href="./site.webmanifest">
+    <link rel="manifest" href="manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="APEX.BET">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="APEX.BET">
     <meta property="og:title" content="APEX.BET — Social Casino & Originals">
@@ -19,7 +23,7 @@
     <meta name="twitter:title" content="APEX.BET — Social Casino & Originals">
     <meta name="twitter:description" content="Play Crash, Mines, Plinko, Case Unbox, and Blackjack with free virtual Coins.">
     <meta name="twitter:image" content="https://sooks2030.github.io/Apexbet/android-chrome-512x512.png">
-    <meta name="theme-color" content="#7C3AED">
+    <meta name="theme-color" content="#0f0b1e">
     <title>APEX.BET</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -157,20 +161,23 @@
       .section-title span{color:var(--muted);font-size:12.5px}
       .games-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:13px}
       .card-art .hot-tag{position:absolute;top:9px;right:9px;background:linear-gradient(135deg,#F59E0B,#FFB800);border:1px solid rgba(255,255,255,.45);color:#3A2700;font-size:9.5px;font-weight:800;letter-spacing:.12em;padding:3px 8px;border-radius:99px;box-shadow:0 0 14px rgba(255,184,0,.65)}
-      .art-olympus{background:linear-gradient(150deg,#2A1660 0%,#4C1D95 48%,#7C3AED 78%,#B45309 130%)}
+      .art-olympus{background:linear-gradient(150deg,#2e1065,#f59e0b 140%)}
       .game-card{border-radius:16px;border:1px solid var(--line);background:var(--surface);overflow:hidden;text-align:left;padding:0;transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column;min-height:0}
-      .game-card:hover{transform:translateY(-5px);border-color:var(--violet);box-shadow:0 14px 34px rgba(109,93,246,.32)}
+      .game-card:hover{transform:scale(1.04);border-color:var(--acc,var(--violet));box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 26px var(--accsoft,rgba(109,93,246,.32));position:relative;z-index:2}
       .card-art{height:128px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
       .card-art svg{filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
-      .art-crash{background:linear-gradient(150deg,#2A1660,#6D5DF6)}
-      .art-mines{background:linear-gradient(150deg,#171038,#4C2A9E)}
-      .art-plinko{background:linear-gradient(150deg,#33155E,#9B51E0)}
-      .art-cases{background:linear-gradient(150deg,#3A2A05,#8a5c00 60%,#FFB800 130%)}
-      .art-blackjack{background:linear-gradient(135deg,#2D1B69 0%,#5B21B6 55%,#B45309 100%)}
-      .art-baccarat{background:linear-gradient(135deg,#1E3A8A 0%,#4C1D95 52%,#7F1D2D 100%)}
-      .art-roulette{background:linear-gradient(150deg,#2A1660 0%,#5B21B6 52%,#7F1D2D 118%)}
-      .art-chicken{background:linear-gradient(150deg,#2A1660 0%,#6D5DF6 55%,#B45309 125%)}
-      .art-dragon{background:linear-gradient(150deg,#0F212E 0%,#213743 52%,#B45309 125%)}
+      .card-art svg.banner-svg{position:absolute;inset:0;width:100%;height:100%;filter:none}
+      .card-art .live-tag,.card-art .hot-tag{z-index:2}
+      body.mobile-mode .card-art svg.banner-svg{width:100%;height:100%}
+      .art-crash{background:linear-gradient(150deg,#0b192c,#0ea5e9 135%)}
+      .art-mines{background:linear-gradient(150deg,#062c22,#10b981 135%)}
+      .art-plinko{background:linear-gradient(150deg,#1e1b4b,#d946ef 135%)}
+      .art-cases{background:linear-gradient(150deg,#271c0c,#eab308 140%)}
+      .art-blackjack{background:linear-gradient(150deg,#064e3b,#15803d)}
+      .art-baccarat{background:linear-gradient(150deg,#4c0519,#be123c)}
+      .art-roulette{background:linear-gradient(150deg,#111827,#991b1b 60%,#065f46 135%)}
+      .art-chicken{background:linear-gradient(150deg,#1e293b,#334155)}
+      .art-dragon{background:linear-gradient(150deg,#0f1c24,#1e293b)}
       .card-art .live-tag{position:absolute;top:9px;left:9px;background:rgba(13,11,26,.65);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.12em;padding:3px 7px;border-radius:99px}
       .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
       .card-body .t{font-family:var(--font-disp);font-weight:700;font-size:16.5px}
@@ -248,6 +255,78 @@
       table.lbp-table tr.you td{background:rgba(109,93,246,.13);border-top:1px solid rgba(255,184,0,.65);border-bottom:1px solid rgba(255,184,0,.65)}
       table.lbp-table tr.you td:first-child{border-left:3px solid var(--gold)}
       .lbp-you-tag{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#3A2700;background:var(--gold);border-radius:5px;padding:2px 6px;text-transform:uppercase}
+      /* Clickable leaderboard rows / podium → Player Profile modal */
+      .pod[data-pp-uid]{cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+      .pod[data-pp-uid]:hover{border-color:rgba(255,184,0,.65);box-shadow:0 10px 28px rgba(109,93,246,.28);transform:translateY(-2px)}
+      .pod-view{margin-top:9px;font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--gold);opacity:0;transition:opacity .15s}
+      .pod[data-pp-uid]:hover .pod-view{opacity:1}
+      table.lbp-table tr[data-pp-uid]{cursor:pointer}
+      table.lbp-table tr[data-pp-uid]:hover td{background:rgba(109,93,246,.12)}
+      .lb-row[data-pp-uid]{cursor:pointer;border-radius:10px;transition:background .15s}
+      .lb-row[data-pp-uid]:hover{background:rgba(109,93,246,.12)}
+      .lbp-view-hint{font-size:10px;font-weight:800;color:var(--gold);letter-spacing:.04em;opacity:0;transition:opacity .15s;margin-left:7px;white-space:nowrap}
+      tr[data-pp-uid]:hover .lbp-view-hint,.lb-row[data-pp-uid]:hover .lbp-view-hint{opacity:1}
+      /* ============ PLAYER PROFILE MODAL ============ */
+      .pp-modal{width:min(560px,100%);background:linear-gradient(180deg,#1B1533,var(--surface) 45%)}
+      .pp-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+      .pp-av{width:84px;height:84px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:32px;color:#fff;border:2.5px solid rgba(255,184,0,.6);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+      .pp-av img{width:100%;height:100%;object-fit:cover;display:block}
+      .pp-name{font-family:var(--font-disp);font-size:23px;font-weight:700;line-height:1.15;word-break:break-word}
+      .pp-status{font-size:12.5px;font-weight:800;margin-top:3px}
+      .pp-status .on{color:var(--green)}
+      .pp-status .off{color:var(--muted2)}
+      .pp-rank{display:inline-flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.07em;color:#3A2700;background:linear-gradient(120deg,#FFD34D,#FFB800);border-radius:99px;padding:3px 10px;margin-left:8px;vertical-align:middle;text-transform:uppercase}
+      .pp-badges{margin-top:7px;font-size:12px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+      .pp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:18px}
+      .pp-stat{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:12px 13px}
+      .pp-stat .k{font-size:9.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted2)}
+      .pp-stat .v{font-family:var(--font-disp);font-weight:700;font-size:16.5px;margin-top:4px;color:var(--text);line-height:1.25;word-break:break-word}
+      .pp-stat .v.gold{color:var(--gold)}
+      .pp-stat .s{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
+      .pp-member{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);font-weight:700}
+      .pp-copy{margin-left:auto;border:1px solid rgba(255,184,0,.55);background:rgba(255,184,0,.08);color:var(--gold);font-weight:800;font-size:12.5px;border-radius:9px;padding:8px 13px;min-height:38px;cursor:pointer;transition:background .15s}
+      .pp-copy:hover{background:rgba(255,184,0,.17)}
+      .pp-admin{margin-top:16px;border:1px solid rgba(255,184,0,.4);background:rgba(255,184,0,.05);border-radius:13px;padding:13px 14px}
+      .pp-admin .pa-t{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+      .pp-admin .admin-row{margin-top:9px}
+      /* ============ REQUEST ADMIN MODAL ============ */
+      .req-modal{width:min(520px,100%)}
+      .req-label{display:block;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:15px 0 7px}
+      .req-pills{display:flex;gap:7px;flex-wrap:wrap}
+      .req-pill{border:1px solid var(--input-edge);background:var(--input);color:var(--muted);font-weight:800;font-size:13px;border-radius:99px;padding:9px 15px;min-height:40px;cursor:pointer;transition:all .15s}
+      .req-pill.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(109,93,246,.4)}
+      .req-amt-pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+      .req-amt{border:1px solid rgba(255,184,0,.5);background:rgba(255,184,0,.07);color:var(--gold);font-weight:800;font-size:12.5px;border-radius:99px;padding:7px 13px;min-height:36px;cursor:pointer}
+      .req-amt:hover{background:rgba(255,184,0,.16)}
+      /* ============ ADMIN: PLAYER REQUESTS INBOX ============ */
+      .req-count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:#FF4D5E;color:#fff;font-size:12px;font-weight:800;vertical-align:middle;margin-left:7px;box-shadow:0 0 12px rgba(255,77,94,.5)}
+      .req-card{display:flex;gap:12px;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:12px 13px;align-items:flex-start}
+      .req-card .rq-main{flex:1;min-width:0}
+      .req-card .rq-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      .req-card .rq-name{font-weight:800;font-size:14.5px}
+      .rq-badge{font-size:9.5px;font-weight:800;letter-spacing:.09em;padding:3px 8px;border-radius:99px;text-transform:uppercase;background:rgba(109,93,246,.18);color:#CDBFFF;border:1px solid rgba(109,93,246,.45)}
+      .rq-badge.money{background:rgba(255,184,0,.13);color:var(--gold);border-color:rgba(255,184,0,.5)}
+      .rq-badge.bug{background:rgba(255,77,94,.12);color:#FF8A94;border-color:rgba(255,77,94,.45)}
+      .rq-amt{font-family:var(--font-disp);font-weight:800;font-size:17px;color:var(--gold);margin-top:3px}
+      .rq-reason{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45;word-break:break-word}
+      .rq-time{font-size:11px;color:var(--muted2);font-weight:700;margin-top:4px}
+      .rq-actions{display:flex;flex-direction:column;gap:7px;flex:0 0 auto}
+      .rq-accept{border:none;background:#00c853;color:#03240f;font-weight:800;font-size:13px;border-radius:9px;padding:9px 16px;min-height:38px;cursor:pointer}
+      .rq-accept:hover{filter:brightness(1.1)}
+      .rq-decline{border:1px solid var(--input-edge);background:var(--input);color:#FF8A94;font-weight:800;font-size:13px;border-radius:9px;padding:9px 16px;min-height:38px;cursor:pointer}
+      .rq-status{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
+      .rq-status.accepted{color:#5CFF62;border:1px solid rgba(0,231,1,.45);background:rgba(0,231,1,.07)}
+      .rq-status.declined{color:#FF8A94;border:1px solid rgba(255,77,94,.4);background:rgba(255,77,94,.06)}
+      /* ============ PWA INSTALL ============ */
+      .install-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,184,0,.6);background:linear-gradient(120deg,rgba(109,93,246,.28),rgba(255,184,0,.16));color:#FFE08A;font-weight:800;font-size:12.5px;letter-spacing:.02em;border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;white-space:nowrap;transition:box-shadow .15s,background .15s}
+      .install-btn:hover{box-shadow:0 0 16px rgba(124,58,237,.55)}
+      #profilePill{cursor:pointer}
+      #profilePill:hover{box-shadow:0 0 0 2px rgba(255,184,0,.4),0 0 18px rgba(124,58,237,.5)}
+      #iosInstallTip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:130;width:min(430px,calc(100vw - 24px));background:#1B1533;border:1px solid rgba(255,184,0,.55);border-radius:15px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.65);font-size:13.5px;line-height:1.55}
+      #iosInstallTip b{color:var(--gold)}
+      #iosInstallTip .tip-row{display:flex;gap:10px;align-items:flex-start}
+      #iosTipClose{margin-left:auto;flex:0 0 auto}
+      @media (max-width:640px){ .rq-actions{flex-direction:row} .req-card{flex-wrap:wrap} }
       @media (max-width:760px){
         .lbp-podium{flex-direction:column;align-items:stretch}
         .pod{max-width:none}
@@ -1474,13 +1553,18 @@
       @media (min-width:901px){
         .games-sheet{border-left:1px solid var(--line);border-right:1px solid var(--line)}
       }
-      /* ============ DRAGON TOWER — STAKE-STYLE SLATE TOWER ============
-         Stake's Dragon Tower layout recoloured onto APEX.BET: a dark
-         slate control panel (#213743) beside a deep-navy tower frame
-         (#0f212e), flat #2f4553 tiles with a #213743 bevel lip, the
-         active row lit #3d5564 with a pulsing border, golden dragon
-         eggs on safe picks, crimson skull tiles, and the floating
-         green-bordered Stake win card on cashout. */
+      /* ============ DRAGON TOWER — DUNGEON CAVERN & STONE TOWER ============
+         The control panel keeps the Stake-style slate look (#213743);
+         the stage is now a dark dungeon cavern (#0f1c24 → #162630)
+         with a layered SVG backdrop (boulders, cracked eggshell,
+         chains, bones) behind a sculpted light-slate stone fortress
+         frame (#566773) with battlements and a grey stone dragon
+         crest perched on top, glowing cyan eyes and nostrils.
+         Tiles are carved stone blocks (#2c3d47); safe picks reveal a
+         glowing golden egg in a cracked shell nest, skull picks turn
+         deep crimson with a white skull engulfed in flames. The
+         external ROW labels are gone — the active row's multiplier
+         shows inside its tiles. */
       .dt-panel{background:#213743;border-color:#2f4553;color:#E7EEF3}
       .dt-panel label{color:#B1BAD3}
       .dt-panel .stat-row{border-color:rgba(255,255,255,.08);color:#B1BAD3}
@@ -1505,27 +1589,28 @@
       .dt-rand-btn:hover:not(:disabled){background:#3d5564}
       .dt-rand-btn:disabled{opacity:.5;cursor:not-allowed}
       .dt-auto-status{font-size:12.5px;color:#8FA3B8;margin-top:9px;line-height:1.5;min-height:18px}
-      .dt-stage{background:#0f212e;border-color:#213743;background-image:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(255,150,40,.09),transparent 62%);padding:20px 18px 16px;display:flex;flex-direction:column;align-items:center}
-      .dt-dragon{width:118px;height:auto;margin:2px auto 12px;filter:drop-shadow(0 4px 14px rgba(255,150,40,.35))}
-      .dt-tower{width:100%;max-width:560px;display:flex;flex-direction:column;gap:7px}
-      .dt-row{display:flex;gap:7px;align-items:stretch}
-      .dt-rowlabel{flex:0 0 52px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding-right:2px;line-height:1.15}
-      .dt-rowlabel .rl-n{font-size:10px;font-weight:800;letter-spacing:.1em;color:#5B7186}
-      .dt-rowlabel .rl-m{font-family:var(--font-disp);font-size:12.5px;font-weight:700;color:#8FA3B8}
-      .dt-row.active .dt-rowlabel .rl-m{color:#FFD34D}
-      .dt-row.done .dt-rowlabel .rl-m{color:#7EE2A0}
-      .dt-tile{flex:1 1 0;min-width:0;height:52px;border:none;border-bottom:4px solid #213743;border-radius:9px;background:#2f4553;color:#fff;display:flex;align-items:center;justify-content:center;position:relative;padding:0;transition:transform .12s,background .15s,box-shadow .15s;cursor:default}
+      .dt-stage{background:linear-gradient(180deg,#162630 0%,#101d26 55%,#0f1c24 100%);border-color:#1e2f3a;padding:22px 18px 16px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+      .dt-stage>*:not(.dt-cavern):not(.dt-wincard){position:relative;z-index:1}
+      .dt-cavern{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+      .dt-dragon{width:min(252px,74%);height:auto;margin:4px auto -16px;position:relative;z-index:3;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+      .dt-tower{width:100%;max-width:560px;display:flex;flex-direction:column;gap:7px;position:relative;margin-top:14px;padding:20px 16px 16px;border-radius:10px;background:linear-gradient(165deg,#647482 0%,#566773 34%,#495863 72%,#3a4750 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.30),inset 0 -6px 0 rgba(0,0,0,.38),inset 3px 0 0 rgba(255,255,255,.07),inset -3px 0 0 rgba(0,0,0,.18),0 16px 36px rgba(0,0,0,.55)}
+      .dt-tower::before{content:"";position:absolute;inset:11px;border-radius:6px;background:linear-gradient(180deg,#141f27,#0d161d);box-shadow:inset 0 0 0 2px #1e2b33,inset 0 6px 16px rgba(0,0,0,.75)}
+      .dt-tower::after{content:"";position:absolute;top:-12px;left:34px;right:34px;height:15px;border-radius:3px 3px 0 0;background:repeating-linear-gradient(90deg,#5d6d79 0 30px,rgba(0,0,0,0) 30px 49px);filter:drop-shadow(0 -1px 0 rgba(255,255,255,.18))}
+      .dt-row{display:flex;gap:7px;align-items:stretch;position:relative;z-index:1}
+      .dt-tile{flex:1 1 0;min-width:0;height:52px;border:1px solid #1e2b33;border-bottom:4px solid #1e2b33;border-radius:7px;background-color:#2c3d47;background-image:linear-gradient(118deg,transparent 44%,rgba(0,0,0,.28) 45%,rgba(0,0,0,.28) 46%,transparent 47%),linear-gradient(24deg,transparent 63%,rgba(255,255,255,.05) 64%,rgba(255,255,255,.05) 65%,transparent 66%),linear-gradient(180deg,rgba(255,255,255,.06),transparent 55%);color:#fff;display:flex;align-items:center;justify-content:center;position:relative;padding:0;transition:transform .12s,background-color .15s,box-shadow .15s;cursor:default}
       .dt-tile svg{width:30px;height:30px;pointer-events:none}
-      .dt-row.active .dt-tile{background:#3d5564;cursor:pointer;animation:dtRowPulse 1.5s ease-in-out infinite}
-      .dt-row.active .dt-tile:hover{transform:translateY(-2px);background:#476478}
+      .dt-row.active .dt-tile{background-color:#3b505c;cursor:pointer;animation:dtRowPulse 1.5s ease-in-out infinite}
+      .dt-row.active .dt-tile:hover{transform:translateY(-2px);background-color:#476578}
+      .dt-row.active .dt-tile::after{content:attr(data-mult);position:absolute;right:5px;bottom:3px;font-size:9.5px;font-weight:800;letter-spacing:.02em;color:#FFD34D;opacity:.92;pointer-events:none}
       @keyframes dtRowPulse{0%,100%{box-shadow:inset 0 0 0 1.5px rgba(140,190,230,.35)}50%{box-shadow:inset 0 0 0 2px rgba(160,210,250,.85),0 0 10px rgba(110,170,225,.25)}}
       @media (prefers-reduced-motion: reduce){ .dt-row.active .dt-tile{animation:none} }
       .dt-row.locked .dt-tile{opacity:.45}
-      .dt-tile.safe{background:#1a2c38;border-bottom-color:#0f212e}
-      .dt-tile.dim-safe{background:#1a2c38;border-bottom-color:#0f212e;opacity:.42}
-      .dt-tile.skull{background:#3a1d24;border:1.5px solid #FF4D6D;border-bottom:4px solid #2a1218}
-      .dt-tile.skull svg{filter:drop-shadow(0 0 7px rgba(255,77,109,.9))}
-      .dt-tile.dim-skull{background:#2a161d;border-bottom-color:#1a0d11;opacity:.55}
+      .dt-tile.safe{background-color:#1a262e;border-bottom-color:#0d151a}
+      .dt-tile.safe svg{filter:drop-shadow(0 0 8px rgba(255,176,0,.8))}
+      .dt-tile.dim-safe{background-color:#1a262e;border-bottom-color:#0d151a;opacity:.42}
+      .dt-tile.skull{background-color:#8b1e24;border:1.5px solid #ff7a3c;border-bottom:4px solid #4d0f14}
+      .dt-tile.skull svg{filter:drop-shadow(0 0 8px rgba(255,140,0,.95))}
+      .dt-tile.dim-skull{background-color:#571219;border-bottom-color:#2a090d;opacity:.6}
       .dt-tile .dt-mult{position:absolute;top:4px;right:6px;font-size:10px;font-weight:800;letter-spacing:.03em;color:#FFD34D;background:rgba(0,0,0,.35);padding:1px 5px;border-radius:99px;pointer-events:none}
       .dt-tile.xray-egg{box-shadow:inset 0 0 0 2px rgba(0,231,1,.75),0 0 8px rgba(0,231,1,.3)}
       .dt-tile.xray-skull{box-shadow:inset 0 0 0 2px rgba(255,77,94,.85),0 0 8px rgba(255,77,94,.35)}
@@ -1534,13 +1619,13 @@
       .dt-wincard .wc-m{font-family:var(--font-disp);font-weight:800;font-size:27px;color:#00e701;line-height:1.1}
       .dt-wincard .wc-div{height:1.5px;background:rgba(255,255,255,.22);margin:11px 4px}
       .dt-wincard .wc-p{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--font-disp);font-weight:800;font-size:19px;color:#FFD34D}
-      .dt-hint{color:#5B7186;font-size:12.5px;margin:14px 2px 0;text-align:center;line-height:1.55;max-width:560px}
-      .dt-hint b{color:#8FA3B8}
+      .dt-hint{color:#71879a;font-size:12.5px;margin:14px 2px 0;text-align:center;line-height:1.55;max-width:560px}
+      .dt-hint b{color:#a8bdd0}
       @media (max-width:640px){
         .dt-tile{height:48px}
         .dt-tile svg{width:26px;height:26px}
-        .dt-rowlabel{flex-basis:44px}
-        .dt-dragon{width:92px}
+        .dt-dragon{width:min(200px,78%)}
+        .dt-tower{padding:16px 11px 12px}
       }
     </style>
   </head>
@@ -1579,12 +1664,16 @@
             </div>
             <div class="vip-bar"><div class="vip-fill" id="vipFill"></div></div>
           </div>
+          <button class="install-btn" id="installAppBtn" style="display:none" title="Install APEX.BET as an app">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Install App
+          </button>
           <div class="auth-btns" id="authButtons">
             <button class="signin-btn" id="signInBtn">Sign In</button>
             <button class="register-btn" id="registerBtn">Register</button>
           </div>
           <div class="profile-wrap" id="profileWrap" style="display:none">
-            <button class="profile" id="profilePill" aria-haspopup="menu" aria-expanded="false" title="Account menu">
+            <button class="profile" id="profilePill" aria-haspopup="menu" aria-expanded="false" title="Request Admin">
               <div class="avatar" id="headerAvatar">S</div>
               <div>
                 <div class="profile-name" id="headerUserName">Sooks2013</div>
@@ -1593,6 +1682,10 @@
               <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="profile-menu" id="profileMenu" role="menu" aria-label="Account menu">
+              <button id="menuRequestAdmin" role="menuitem">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Request Admin
+              </button>
               <button id="menuProfile" role="menuitem">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 Profile
@@ -1726,130 +1819,262 @@
 
           <div class="section-title" id="originals"><h2>Apex Originals</h2><span>Click a game to play it instantly</span></div>
           <div class="games-grid">
-            <button class="game-card" data-open="crash">
+            <button class="game-card" data-open="crash" style="--acc:#38bdf8;--accsoft:rgba(14,165,233,.4)">
               <div class="card-art art-crash"><span class="live-tag">LIVE</span>
-                <svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                <svg class="banner-svg" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="bnCrash" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0b192c"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs>
+                  <rect width="320" height="128" fill="url(#bnCrash)"/>
+                  <g stroke="rgba(255,255,255,.13)" stroke-width="1"><path d="M40 0v128M80 0v128M120 0v128M160 0v128M200 0v128M240 0v128M280 0v128M0 32h320M0 64h320M0 96h320"/></g>
+                  <path d="M8 118 C90 112 150 96 205 66 C240 47 268 28 304 11" fill="none" stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #38bdf8)"/>
+                  <path d="M304 11 l-13 1 M304 11 l-4 12 M304 11 l-12 -6" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="304" cy="11" r="4.5" fill="#fff"/>
+                  <text x="196" y="50" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#e0f2fe">2.45x</text>
+                  <circle cx="60" cy="110" r="2.5" fill="#bae6fd"/><circle cx="150" cy="92" r="2.5" fill="#bae6fd"/><circle cx="228" cy="52" r="2.5" fill="#bae6fd"/>
+                </svg>
               </div>
               <div class="card-body"><div class="t">Crash</div><div class="d">Ride the rising curve and bail before it busts.</div><div class="play">PLAY →</div></div>
             </button>
-            <button class="game-card" data-open="mines">
+            <button class="game-card" data-open="mines" style="--acc:#34d399;--accsoft:rgba(16,185,129,.4)">
               <div class="card-art art-mines"><span class="live-tag">LIVE</span>
-                <svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#CDBFFF" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z" fill="rgba(0,231,1,.14)"/><path d="M2 9h20M12 21 8 9l2.5-6L14 9l-2 12"/></svg>
+                <svg class="banner-svg" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="bnMines" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#062c22"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs>
+                  <rect width="320" height="128" fill="url(#bnMines)"/>
+                  <g stroke="rgba(0,0,0,.30)" stroke-width="2"><path d="M64 0v128M128 0v128M192 0v128M256 0v128M0 64h320"/></g>
+                  <g transform="translate(96 66)" style="filter:drop-shadow(0 0 10px rgba(52,211,153,.85))">
+                    <path d="M0 -30 L21 -12 L14 26 L0 36 L-14 26 L-21 -12 Z" fill="#34d399" stroke="#a7f3d0" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M-21 -12 H21 M0 36 L-7 -12 L0 -30 L7 -12 L0 36 M-7 -12 H7" fill="none" stroke="#065f46" stroke-width="1.6"/>
+                  </g>
+                  <g transform="translate(196 44) scale(.62)" opacity=".95" style="filter:drop-shadow(0 0 8px rgba(52,211,153,.8))">
+                    <path d="M0 -30 L21 -12 L14 26 L0 36 L-14 26 L-21 -12 Z" fill="#6ee7b7" stroke="#d1fae5" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M-21 -12 H21 M0 36 L-7 -12 L0 -30 L7 -12 L0 36" fill="none" stroke="#065f46" stroke-width="1.6"/>
+                  </g>
+                  <g transform="translate(252 92) scale(.5)" opacity=".9" style="filter:drop-shadow(0 0 8px rgba(52,211,153,.8))">
+                    <path d="M0 -30 L21 -12 L14 26 L0 36 L-14 26 L-21 -12 Z" fill="#34d399" stroke="#a7f3d0" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M-21 -12 H21 M0 36 L-7 -12 L0 -30 L7 -12 L0 36" fill="none" stroke="#065f46" stroke-width="1.6"/>
+                  </g>
+                  <path d="M40 30 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 Z" fill="#d1fae5"/>
+                  <path d="M282 22 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8 Z" fill="#d1fae5"/>
+                </svg>
               </div>
               <div class="card-body"><div class="t">Mines</div><div class="d">Flip tiles for gems — one bomb ends it all.</div><div class="play">PLAY →</div></div>
             </button>
-            <button class="game-card" data-open="plinko">
+            <button class="game-card" data-open="plinko" style="--acc:#e879f9;--accsoft:rgba(217,70,239,.38)">
               <div class="card-art art-plinko"><span class="live-tag">LIVE</span>
-                <svg width="74" height="74" viewBox="0 0 24 24" fill="#E4DCFF"><circle cx="12" cy="3.4" r="1.7"/><circle cx="8" cy="8.4" r="1.7"/><circle cx="16" cy="8.4" r="1.7"/><circle cx="4.5" cy="13.4" r="1.7"/><circle cx="12" cy="13.4" r="1.7"/><circle cx="19.5" cy="13.4" r="1.7"/><circle cx="8" cy="18.6" r="1.7"/><circle cx="16" cy="18.6" r="1.7"/><circle cx="12" cy="21" r="2.3" fill="#FFB800"/></svg>
+                <svg class="banner-svg" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="bnPlinko" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#d946ef"/></linearGradient></defs>
+                  <rect width="320" height="128" fill="url(#bnPlinko)"/>
+                  <circle cx="160" cy="10" r="6" fill="#FFB800" stroke="#FFE9A8" stroke-width="2"/>
+                  <g fill="#fff" style="filter:drop-shadow(0 0 4px rgba(255,255,255,.9))">
+                    <circle cx="160" cy="28" r="3.6"/>
+                    <circle cx="142" cy="46" r="3.6"/><circle cx="178" cy="46" r="3.6"/>
+                    <circle cx="124" cy="64" r="3.6"/><circle cx="160" cy="64" r="3.6"/><circle cx="196" cy="64" r="3.6"/>
+                    <circle cx="106" cy="82" r="3.6"/><circle cx="142" cy="82" r="3.6"/><circle cx="178" cy="82" r="3.6"/><circle cx="214" cy="82" r="3.6"/>
+                  </g>
+                  <circle cx="169" cy="56" r="5" fill="#FFB800" stroke="#FFE9A8" stroke-width="1.6"/>
+                  <g>
+                    <rect x="52" y="102" width="34" height="22" rx="3" fill="#ef4444"/><rect x="89" y="102" width="34" height="22" rx="3" fill="#f97316"/><rect x="126" y="102" width="34" height="22" rx="3" fill="#eab308"/><rect x="163" y="102" width="34" height="22" rx="3" fill="#22c55e"/><rect x="200" y="102" width="34" height="22" rx="3" fill="#0ea5e9"/><rect x="237" y="102" width="34" height="22" rx="3" fill="#ef4444"/>
+                    <text x="69" y="117" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">130x</text>
+                    <text x="254" y="117" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">130x</text>
+                  </g>
+                </svg>
               </div>
               <div class="card-body"><div class="t">Plinko</div><div class="d">Drop the ball — edge slots pay up to 130×.</div><div class="play">PLAY →</div></div>
             </button>
-            <button class="game-card" data-open="cases">
+            <button class="game-card" data-open="cases" style="--acc:#fbbf24;--accsoft:rgba(234,179,8,.42)">
               <div class="card-art art-cases"><span class="live-tag">NEW</span>
-                <svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#FFE08A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" fill="rgba(255,184,0,.14)"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20M12 13v3"/></svg>
+                <svg class="banner-svg" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="bnCases" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#271c0c"/><stop offset="1" stop-color="#eab308"/></linearGradient></defs>
+                  <rect width="320" height="128" fill="url(#bnCases)"/>
+                  <g fill="rgba(255,255,255,.10)">
+                    <path d="M160 58 L146 -30 L174 -30 Z"/><path d="M160 58 L146 -30 L174 -30 Z" transform="rotate(35 160 58)"/><path d="M160 58 L146 -30 L174 -30 Z" transform="rotate(-35 160 58)"/><path d="M160 58 L146 -30 L174 -30 Z" transform="rotate(70 160 58)"/><path d="M160 58 L146 -30 L174 -30 Z" transform="rotate(-70 160 58)"/>
+                  </g>
+                  <ellipse cx="160" cy="106" rx="110" ry="10" fill="rgba(0,0,0,.35)"/>
+                  <g transform="translate(52 62)">
+                    <rect x="-26" y="-16" width="52" height="36" rx="4" fill="#172554" stroke="#60a5fa" stroke-width="2.5"/>
+                    <path d="M-26 -4 H26 M0 -16 V20" stroke="#60a5fa" stroke-width="2.5"/>
+                    <rect x="-6" y="-9" width="12" height="11" rx="2" fill="#60a5fa"/>
+                  </g>
+                  <g transform="translate(262 58)">
+                    <rect x="-26" y="-16" width="52" height="36" rx="4" fill="#2e1065" stroke="#c084fc" stroke-width="2.5"/>
+                    <path d="M-26 -4 H26 M0 -16 V20" stroke="#c084fc" stroke-width="2.5"/>
+                    <rect x="-6" y="-9" width="12" height="11" rx="2" fill="#c084fc"/>
+                  </g>
+                  <g transform="translate(160 56)" style="filter:drop-shadow(0 0 14px rgba(255,211,77,.75))">
+                    <rect x="-36" y="-24" width="72" height="52" rx="5" fill="#3f2d08" stroke="#FFD34D" stroke-width="3"/>
+                    <path d="M-36 -6 H36 M0 -24 V28" stroke="#FFD34D" stroke-width="3"/>
+                    <rect x="-8" y="-13" width="16" height="15" rx="2.5" fill="#FFD34D"/>
+                    <circle cx="0" cy="-5" r="2.6" fill="#3f2d08"/>
+                  </g>
+                </svg>
               </div>
               <div class="card-body"><div class="t">Case Unbox</div><div class="d">Spin the reel for Gold Legendary loot.</div><div class="play">PLAY →</div></div>
             </button>
-            <button class="game-card" data-open="blackjack">
+            <button class="game-card" data-open="blackjack" style="--acc:#4ade80;--accsoft:rgba(21,128,61,.5)">
               <div class="card-art art-blackjack"><span class="live-tag">NEW</span>
-                <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                  <g transform="rotate(-10 46 62)">
-                    <rect x="16" y="22" width="60" height="84" rx="9" fill="#3B1E78" stroke="#FBBF24" stroke-width="3"/>
-                    <path d="M46 44l9 10-9 10-9-10z" fill="#FBBF24" opacity=".9"/>
-                    <path d="M30 82l6 7-6 7-6-7z M62 30l6 7-6 7-6-7z" fill="#FBBF24" opacity=".45"/>
+                <svg class="banner-svg" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="bnBj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#064e3b"/><stop offset="1" stop-color="#15803d"/></linearGradient></defs>
+                  <rect width="320" height="128" fill="url(#bnBj)"/>
+                  <g fill="none" stroke="rgba(255,255,255,.20)" stroke-width="2">
+                    <ellipse cx="160" cy="168" rx="215" ry="104"/><ellipse cx="160" cy="168" rx="160" ry="72"/><ellipse cx="160" cy="168" rx="105" ry="42"/>
                   </g>
-                  <g transform="rotate(10 76 60)">
-                    <rect x="46" y="18" width="60" height="84" rx="9" fill="#F8FAFC" stroke="#FBBF24" stroke-width="3"/>
-                    <text x="56" y="42" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="24" fill="#DC2626">A</text>
-                    <path d="M76 52c7 9.5 16 15.5 16 23.5 0 5.6-4.4 9.5-9.7 9.5-2.5 0-4.8-1-6.3-2.7-1.5 1.7-3.8 2.7-6.3 2.7C64.4 85 60 81.1 60 75.5 60 67.5 69 61.5 76 52z" fill="#DC2626"/>
-                    <path d="M76 82c-.4 3.4-1.8 6.4-4.2 9h8.4c-2.4-2.6-3.8-5.6-4.2-9z" fill="#DC2626"/>
+                  <g>
+                    <circle cx="46" cy="102" r="17" fill="#DC2626" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>
+                    <circle cx="46" cy="88" r="17" fill="#1D4ED8" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>
+                    <circle cx="46" cy="74" r="17" fill="#111827" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>
+                    <circle cx="278" cy="104" r="15" fill="#111827" stroke="#FFD34D" stroke-width="3" stroke-dasharray="6 5"/>
+                    <circle cx="278" cy="91" r="15" fill="#DC2626" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>
+                  </g>
+                  <g transform="rotate(-11 138 62)">
+                    <rect x="110" y="22" width="56" height="80" rx="8" fill="#F8FAFC" stroke="#d6b25e" stroke-width="2.5"/>
+                    <text x="119" y="45" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="23" fill="#111827">A</text>
+                    <path d="M138 52c6.5 8.8 14.8 14.3 14.8 21.7 0 5.2-4.1 8.8-9 8.8-2.3 0-4.4-.9-5.8-2.5-1.4 1.6-3.5 2.5-5.8 2.5-4.9 0-9-3.6-9-8.8 0-7.4 8.3-12.9 14.8-21.7z" fill="#111827"/>
+                    <path d="M138 80c-.4 3.1-1.7 5.9-3.9 8.3h7.8c-2.2-2.4-3.5-5.2-3.9-8.3z" fill="#111827"/>
+                  </g>
+                  <g transform="rotate(11 182 60)">
+                    <rect x="154" y="20" width="56" height="80" rx="8" fill="#F8FAFC" stroke="#d6b25e" stroke-width="2.5"/>
+                    <text x="163" y="43" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="23" fill="#DC2626">K</text>
+                    <path d="M182 50c7 9.5 16 15.5 16 23.5 0 5.6-4.4 9.5-9.7 9.5-2.5 0-4.8-1-6.3-2.7-1.5 1.7-3.8 2.7-6.3 2.7C168.4 83 164 79.1 164 73.5 164 65.5 173 59.5 182 50z" fill="#DC2626"/>
                   </g>
                 </svg>
               </div>
               <div class="card-body"><div class="t">Blackjack</div><div class="d">Beat the dealer to 21 — naturals pay 3 to 2.</div><div class="play">PLAY →</div></div>
             </button>
-            <button class="game-card" data-open="olympus">
+            <button class="game-card" data-open="olympus" style="--acc:#fbbf24;--accsoft:rgba(245,158,11,.42)">
               <div class="card-art art-olympus"><span class="live-tag">LIVE</span><span class="hot-tag">HOT</span>
-                <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                  <path d="M14 96 L60 22 L106 96 Z" fill="rgba(13,11,26,.35)" stroke="#FBBF24" stroke-width="3" stroke-linejoin="round"/>
-                  <path d="M34 96 L60 52 L86 96 Z" fill="rgba(255,184,0,.16)" stroke="rgba(255,211,77,.8)" stroke-width="2" stroke-linejoin="round"/>
-                  <path d="M64 8 L44 44 h12 L52 66 L76 30 H63 L64 8z" fill="#FFD34D" stroke="#B45309" stroke-width="2" stroke-linejoin="round"/>
-                  <circle cx="30" cy="34" r="7" fill="#7C3AED" stroke="#FBBF24" stroke-width="2"/>
-                  <circle cx="92" cy="40" r="5.5" fill="#7C3AED" stroke="#FBBF24" stroke-width="2"/>
-                  <path d="M22 104h76" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+                <svg class="banner-svg" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="bnOly" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e1065"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+                  <rect width="320" height="128" fill="url(#bnOly)"/>
+                  <g fill="rgba(255,255,255,.15)">
+                    <ellipse cx="66" cy="20" rx="42" ry="12"/><ellipse cx="98" cy="14" rx="30" ry="10"/><ellipse cx="238" cy="16" rx="38" ry="11"/><ellipse cx="266" cy="24" rx="28" ry="9"/>
+                  </g>
+                  <g fill="#e7dcc3">
+                    <rect x="16" y="26" width="34" height="9" rx="2"/><rect x="21" y="35" width="24" height="66"/><rect x="16" y="101" width="34" height="9" rx="2"/>
+                    <rect x="270" y="26" width="34" height="9" rx="2"/><rect x="275" y="35" width="24" height="66"/><rect x="270" y="101" width="34" height="9" rx="2"/>
+                  </g>
+                  <g stroke="rgba(90,70,30,.45)" stroke-width="2"><path d="M27 40v56M33 40v56M39 40v56M281 40v56M287 40v56M293 40v56"/></g>
+                  <path d="M168 6 L138 52 h15 L146 78 L182 34 H165 L168 6z" fill="#FFD34D" stroke="#B45309" stroke-width="2" stroke-linejoin="round" style="filter:drop-shadow(0 0 9px rgba(255,211,77,.9))"/>
+                  <g style="filter:drop-shadow(0 0 8px rgba(255,211,77,.85))">
+                    <circle cx="94" cy="90" r="18" fill="#7C3AED" stroke="#FFD34D" stroke-width="2.5"/>
+                    <text x="94" y="95" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">100x</text>
+                    <circle cx="232" cy="86" r="13" fill="#7C3AED" stroke="#FFD34D" stroke-width="2.5"/>
+                    <text x="232" y="90.5" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">50x</text>
+                  </g>
+                  <path d="M60 116h200" stroke="rgba(255,211,77,.55)" stroke-width="3" stroke-linecap="round"/>
                 </svg>
               </div>
               <div class="card-body"><div class="t">Apex Olympus</div><div class="d">16:9 widescreen temple slot — 6×5 pay-anywhere tumbles, Multiplier Orbs to 500× and 15 Free Spins.</div><div class="play">PLAY →</div></div>
             </button>
-            <button class="game-card" data-open="baccarat">
+            <button class="game-card" data-open="baccarat" style="--acc:#f59e0b;--accsoft:rgba(190,18,60,.5)">
               <div class="card-art art-baccarat"><span class="live-tag">NEW</span>
-                <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                  <g transform="rotate(-10 42 62)">
-                    <rect x="12" y="22" width="60" height="84" rx="9" fill="#1D4ED8" stroke="#93C5FD" stroke-width="3"/>
-                    <text x="22" y="46" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="24" fill="#FFFFFF">9</text>
-                    <circle cx="42" cy="72" r="13" fill="#FFFFFF" opacity=".92"/>
-                    <text x="42" y="78" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="16" fill="#1D4ED8" text-anchor="middle">P</text>
+                <svg class="banner-svg" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bnBac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c0519"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+                    <radialGradient id="bnGold" cx=".35" cy=".35" r=".9"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".6" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/></radialGradient>
+                  </defs>
+                  <rect width="320" height="128" fill="url(#bnBac)"/>
+                  <path d="M0 8 H320 M0 120 H320" stroke="#FFD34D" stroke-width="2" opacity=".55"/>
+                  <path d="M0 14 H320 M0 114 H320" stroke="#FFD34D" stroke-width="1" opacity=".3"/>
+                  <g transform="rotate(-11 140 58)">
+                    <rect x="112" y="20" width="56" height="78" rx="8" fill="#F8FAFC" stroke="#FFD34D" stroke-width="2.5"/>
+                    <text x="121" y="43" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="23" fill="#111827">4</text>
+                    <path d="M140 52 l6.5 9.5 -6.5 9.5 -6.5 -9.5 Z" fill="#111827"/>
                   </g>
-                  <g transform="rotate(10 78 60)">
-                    <rect x="48" y="18" width="60" height="84" rx="9" fill="#F8FAFC" stroke="#FBBF24" stroke-width="3"/>
-                    <text x="58" y="42" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="24" fill="#DC2626">K</text>
-                    <path d="M78 50c7 9.5 16 15.5 16 23.5 0 5.6-4.4 9.5-9.7 9.5-2.5 0-4.8-1-6.3-2.7-1.5 1.7-3.8 2.7-6.3 2.7C66.4 83 62 79.1 62 73.5 62 65.5 71 59.5 78 50z" fill="#DC2626"/>
+                  <g transform="rotate(9 178 56)">
+                    <rect x="150" y="18" width="56" height="78" rx="8" fill="#F8FAFC" stroke="#FFD34D" stroke-width="2.5"/>
+                    <text x="159" y="41" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="23" fill="#DC2626">5</text>
+                    <path d="M178 48c6.5 8.8 14.8 14.3 14.8 21.7 0 5.2-4.1 8.8-9 8.8-2.3 0-4.4-.9-5.8-2.5-1.4 1.6-3.5 2.5-5.8 2.5-4.9 0-9-3.6-9-8.8 0-7.4 8.3-12.9 14.8-21.7z" fill="#DC2626"/>
                   </g>
-                  <circle cx="60" cy="104" r="9" fill="#F59E0B" stroke="#FFD34D" stroke-width="2"/>
+                  <g style="filter:drop-shadow(0 0 9px rgba(255,211,77,.8))">
+                    <circle cx="160" cy="16" r="12" fill="url(#bnGold)" stroke="#FFE9A8" stroke-width="1.6"/>
+                    <text x="160" y="21.5" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="15" fill="#4c0519" text-anchor="middle">9</text>
+                  </g>
+                  <g>
+                    <circle cx="52" cy="98" r="17" fill="url(#bnGold)" stroke="#FFE9A8" stroke-width="1.6"/>
+                    <text x="52" y="104" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="16" fill="#4c0519" text-anchor="middle">P</text>
+                    <circle cx="268" cy="98" r="17" fill="url(#bnGold)" stroke="#FFE9A8" stroke-width="1.6"/>
+                    <text x="268" y="104" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="16" fill="#4c0519" text-anchor="middle">B</text>
+                  </g>
                 </svg>
               </div>
               <div class="card-body"><div class="t">Baccarat</div><div class="d">Player, Banker or Tie — bet all three spots, closest to 9 wins. Tie pays 9.00×.</div><div class="play">PLAY →</div></div>
             </button>
-            <button class="game-card" data-open="roulette">
+            <button class="game-card" data-open="roulette" style="--acc:#ef4444;--accsoft:rgba(153,27,27,.5)">
               <div class="card-art art-roulette"><span class="live-tag">NEW</span>
-                <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                  <circle cx="60" cy="60" r="46" fill="rgba(13,11,26,.45)" stroke="#FFB800" stroke-width="3"/>
-                  <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
-                  <g stroke-width="7">
-                    <path d="M60 17a43 43 0 0 1 30 13" stroke="#DC2626" fill="none"/>
-                    <path d="M90 30a43 43 0 0 1 13 30" stroke="#17141F" fill="none"/>
-                    <path d="M103 60a43 43 0 0 1-13 30" stroke="#DC2626" fill="none"/>
-                    <path d="M90 90a43 43 0 0 1-30 13" stroke="#17141F" fill="none"/>
-                    <path d="M60 103a43 43 0 0 1-30-13" stroke="#0A8A44" fill="none"/>
-                    <path d="M30 90a43 43 0 0 1-13-30" stroke="#DC2626" fill="none"/>
-                    <path d="M17 60a43 43 0 0 1 13-30" stroke="#17141F" fill="none"/>
-                    <path d="M30 30a43 43 0 0 1 30-13" stroke="#DC2626" fill="none"/>
+                <svg class="banner-svg" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="bnRou" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111827"/><stop offset=".55" stop-color="#991b1b"/><stop offset="1" stop-color="#065f46"/></linearGradient></defs>
+                  <rect width="320" height="128" fill="url(#bnRou)"/>
+                  <g transform="translate(100 4)">
+                    <path d="M60 60 L104 60 A44 44 0 0 1 91.1 91.1 Z" fill="#0A8A44"/>
+                    <path d="M60 60 L91.1 91.1 A44 44 0 0 1 60 104 Z" fill="#DC2626"/>
+                    <path d="M60 60 L60 104 A44 44 0 0 1 28.9 91.1 Z" fill="#17141F"/>
+                    <path d="M60 60 L28.9 91.1 A44 44 0 0 1 16 60 Z" fill="#DC2626"/>
+                    <path d="M60 60 L16 60 A44 44 0 0 1 28.9 28.9 Z" fill="#17141F"/>
+                    <path d="M60 60 L28.9 28.9 A44 44 0 0 1 60 16 Z" fill="#DC2626"/>
+                    <path d="M60 60 L60 16 A44 44 0 0 1 91.1 28.9 Z" fill="#17141F"/>
+                    <path d="M60 60 L91.1 28.9 A44 44 0 0 1 104 60 Z" fill="#DC2626"/>
                   </g>
-                  <path d="M60 40v40M40 60h40" stroke="#FFD34D" stroke-width="5" stroke-linecap="round"/>
-                  <circle cx="60" cy="60" r="11" fill="#FFB800" stroke="#FFE9A8" stroke-width="2.5"/>
-                  <circle cx="88" cy="26" r="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                  <circle cx="160" cy="64" r="49" fill="none" stroke="#FFD34D" stroke-width="4"/>
+                  <circle cx="160" cy="64" r="26" fill="#1f2937" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+                  <path d="M160 44v40M140 64h40" stroke="#FFD34D" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="160" cy="64" r="10" fill="#FFB800" stroke="#FFE9A8" stroke-width="2.5"/>
+                  <circle cx="197" cy="29" r="5.5" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" style="filter:drop-shadow(0 0 6px rgba(255,255,255,.95))"/>
+                  <g fill="rgba(255,255,255,.14)"><circle cx="52" cy="34" r="3"/><circle cx="272" cy="102" r="3"/><circle cx="66" cy="104" r="2.4"/></g>
                 </svg>
               </div>
               <div class="card-body"><div class="t">Roulette</div><div class="d">Pick your numbers, colors, or dozens — spin the wheel for up to 36x.</div><div class="play">PLAY →</div></div>
             </button>
-            <button class="game-card" data-open="chicken">
+            <button class="game-card" data-open="chicken" style="--acc:#facc15;--accsoft:rgba(245,184,46,.4)">
               <div class="card-art art-chicken"><span class="live-tag">NEW</span>
-                <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                  <polygon points="26,112 51,52 69,52 94,112" fill="rgba(13,11,26,.5)"/>
-                  <path d="M60 56v10M60 76v10M60 96v9" stroke="#FFD34D" stroke-width="3.5" stroke-linecap="round"/>
-                  <path d="M38 112 54 52M82 112 66 52" stroke="rgba(255,255,255,.4)" stroke-width="2"/>
-                  <g transform="rotate(-6 58 36)">
-                    <ellipse cx="56" cy="38" rx="19" ry="14.5" fill="#FFF7E0" stroke="#FFB800" stroke-width="2.5"/>
-                    <path d="M44 30c-4-4.5-9.5-5.5-13-4 2.5 1.8 3.8 3.8 4.4 6.2C38 31 41 30.4 44 30z" fill="#E4DCFF"/>
-                    <path d="M50 46c3.5 2.5 9 2.5 12.5 0-1.8 3.4-5 5-8 5s-3.8-1.4-4.5-5z" fill="#E4DCFF" opacity=".8"/>
-                    <circle cx="72" cy="27" r="9" fill="#FFF7E0" stroke="#FFB800" stroke-width="2.5"/>
-                    <circle cx="67" cy="17.5" r="3" fill="#FF4D5E"/><circle cx="72.5" cy="15.5" r="3.4" fill="#FF4D5E"/><circle cx="77.5" cy="17.5" r="2.8" fill="#FF4D5E"/>
-                    <path d="M80.5 25.5 88 28l-7.5 3.4z" fill="#F59E0B"/>
-                    <circle cx="74.5" cy="26" r="1.7" fill="#17141F"/>
-                    <path d="M52 52v5M63 52v5" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+                <svg class="banner-svg" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="bnChk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#334155"/></linearGradient></defs>
+                  <rect width="320" height="128" fill="url(#bnChk)"/>
+                  <rect x="0" y="34" width="320" height="94" fill="#262f3d"/>
+                  <g stroke="#fff" stroke-width="4" stroke-dasharray="22 16" opacity=".85"><path d="M0 62 H320"/><path d="M0 100 H320"/></g>
+                  <g transform="translate(196 22)">
+                    <rect x="0" y="0" width="58" height="15" rx="2" fill="#F5B82E"/>
+                    <path d="M6 15 L18 0 M22 15 L34 0 M38 15 L50 0" stroke="#3B4252" stroke-width="6"/>
+                    <rect x="7" y="15" width="5" height="9" fill="#9aa3ad"/><rect x="46" y="15" width="5" height="9" fill="#9aa3ad"/>
+                  </g>
+                  <g>
+                    <circle cx="112" cy="81" r="23" fill="#4b5563" stroke="#8FB38A" stroke-width="4.5"/>
+                    <g stroke="#23272e" stroke-width="3.4"><path d="M100 63v36M112 60v42M124 63v36"/></g>
+                    <rect x="90" y="70" width="44" height="21" rx="10.5" fill="rgba(20,26,34,.55)"/>
+                    <text x="112" y="85" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#d9f2d9" text-anchor="middle">1.55x</text>
+                  </g>
+                  <g transform="rotate(-5 258 74)">
+                    <ellipse cx="252" cy="82" rx="21" ry="15.5" fill="#FFF7E0" stroke="#FFB800" stroke-width="2.5"/>
+                    <path d="M240 74c-4-4.5-9.5-5.5-13-4 2.5 1.8 3.8 3.8 4.4 6.2C234 75 237 74.4 240 74z" fill="#E4DCFF"/>
+                    <circle cx="268" cy="70" r="9.5" fill="#FFF7E0" stroke="#FFB800" stroke-width="2.5"/>
+                    <circle cx="263" cy="60.5" r="3" fill="#FF4D5E"/><circle cx="268.5" cy="58.5" r="3.4" fill="#FF4D5E"/><circle cx="273.5" cy="60.5" r="2.8" fill="#FF4D5E"/>
+                    <path d="M276.5 68.5 284 71l-7.5 3.4z" fill="#F59E0B"/>
+                    <circle cx="270.5" cy="69" r="1.8" fill="#17141F"/>
+                    <path d="M248 97v6M259 97v6" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
                   </g>
                 </svg>
               </div>
               <div class="card-body"><div class="t">Chicken</div><div class="d">Guide the chicken across traffic lane by lane — cash out before getting hit.</div><div class="play">PLAY →</div></div>
             </button>
-            <button class="game-card" data-open="dragontower">
+            <button class="game-card" data-open="dragontower" style="--acc:#5ce1e6;--accsoft:rgba(92,225,230,.32)">
               <div class="card-art art-dragon"><span class="live-tag">NEW</span>
-                <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                  <path d="M60 8 L74 30 L96 22 L84 42 L102 40 L86 56 C92 66 90 78 82 84 L74 70 L62 82 L54 68 L40 78 C34 68 36 54 44 46 L28 44 L44 32 L32 16 L52 24 Z" fill="rgba(255,150,40,.2)" stroke="#FFB800" stroke-width="2.5" stroke-linejoin="round"/>
-                  <ellipse cx="38" cy="98" rx="11" ry="14" fill="#FFB800" stroke="#FFE9A8" stroke-width="2"/>
-                  <ellipse cx="62" cy="102" rx="11" ry="14" fill="#F59E0B" stroke="#FFE9A8" stroke-width="2"/>
-                  <ellipse cx="86" cy="98" rx="11" ry="14" fill="#FFB800" stroke="#FFE9A8" stroke-width="2"/>
-                  <path d="M33 92l3 3M60 97l3 3M84 93l3 3" stroke="#8a5c00" stroke-width="2" stroke-linecap="round"/>
+                <svg class="banner-svg" viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="bnDt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1c24"/><stop offset="1" stop-color="#1e293b"/></linearGradient></defs>
+                  <rect width="320" height="128" fill="url(#bnDt)"/>
+                  <path d="M118 34 C96 12 66 6 40 14 C58 18 72 24 82 32 C70 30 60 33 52 38 C76 44 102 42 118 38 Z" fill="#495863"/>
+                  <path d="M202 34 C224 12 254 6 280 14 C262 18 248 24 238 32 C250 30 260 33 268 38 C244 44 218 42 202 38 Z" fill="#495863"/>
+                  <g>
+                    <rect x="124" y="30" width="72" height="86" fill="#3d4c57" stroke="#566773" stroke-width="3"/>
+                    <g fill="#566773"><rect x="124" y="20" width="13" height="13"/><rect x="143.5" y="20" width="13" height="13"/><rect x="163" y="20" width="13" height="13"/><rect x="183" y="20" width="13" height="13"/></g>
+                    <g stroke="rgba(0,0,0,.35)" stroke-width="2"><path d="M124 52 H196 M124 74 H196 M124 96 H196 M160 30 V52 M142 52 V74 M178 74 V96"/></g>
+                    <path d="M148 116 v-16 a12 12 0 0 1 24 0 v16 Z" fill="#0f1c24"/>
+                  </g>
+                  <circle cx="150" cy="42" r="3.2" fill="#5ce1e6" style="filter:drop-shadow(0 0 5px #5ce1e6)"/>
+                  <circle cx="170" cy="42" r="3.2" fill="#5ce1e6" style="filter:drop-shadow(0 0 5px #5ce1e6)"/>
+                  <g style="filter:drop-shadow(0 0 6px rgba(255,176,0,.7))">
+                    <ellipse cx="98" cy="106" rx="10" ry="13" fill="#FFB800" stroke="#FFE9A8" stroke-width="2"/>
+                    <ellipse cx="224" cy="106" rx="10" ry="13" fill="#F59E0B" stroke="#FFE9A8" stroke-width="2"/>
+                  </g>
+                  <g fill="#ff9a3c"><circle cx="70" cy="112" r="2.4"/><circle cx="248" cy="96" r="2"/><circle cx="262" cy="116" r="2.6"/><circle cx="56" cy="94" r="1.8"/><circle cx="238" cy="118" r="1.8"/></g>
+                  <g fill="#ffb35c" opacity=".85"><circle cx="84" cy="118" r="1.6"/><circle cx="206" cy="118" r="1.6"/><circle cx="276" cy="104" r="1.5"/></g>
                 </svg>
               </div>
               <div class="card-body"><div class="t">Dragon Tower</div><div class="d">Climb 9 rows of dragon eggs, dodge the skulls — Master pays up to 220,449.60×.</div><div class="play">PLAY →</div></div>
@@ -2428,13 +2653,45 @@
               </div>
             </div>
             <div class="stage dt-stage" id="dtStage">
-              <svg class="dt-dragon" viewBox="0 0 120 64" aria-hidden="true">
-                <defs>
-                  <linearGradient id="dtDragonG" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#FFD34D"/><stop offset=".55" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/>
-                  </linearGradient>
-                </defs>
-                <path fill="url(#dtDragonG)" d="M10 33 L22 25 L18 15 L28 21 L34 10 L37 22 C44 17 52 15 59 17 L76 3 L73 18 L87 10 L81 25 C90 28 97 34 100 42 L88 39 C85 34 79 31 71 31 L42 31 C34 31 27 33 21 37 L14 41 L17 35 Z M71 38 L66 47 L60 39 C54 43 46 44 39 42 L45 36 Z M100 42 L112 36 L108 46 L114 48 L103 52 Z"/>
+              <svg class="dt-cavern" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <ellipse cx="450" cy="105" rx="200" ry="62" fill="#5ce1e6" opacity=".05"/>
+                <path d="M0 0 L150 0 L110 90 L150 170 L60 210 L0 260 Z" fill="#0c161e" opacity=".7"/>
+                <path d="M900 0 L900 150 L820 95 L760 150 L700 80 L640 0 Z" fill="#0c161e" opacity=".8"/>
+                <path d="M330 0 L348 46 L366 0 Z M520 0 L536 36 L552 0 Z" fill="#0c161e" opacity=".8"/>
+                <g stroke="#05090d" stroke-width="7" stroke-linecap="round" stroke-dasharray="11 7" opacity=".8" fill="none"><path d="M268 -10 L392 300"/><path d="M660 -10 L548 320"/></g>
+                <g stroke="#1d2c37" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="11 7" fill="none"><path d="M268 -10 L392 300"/><path d="M660 -10 L548 320"/></g>
+                <g transform="translate(52 30)">
+                  <path d="M6 74 C2 40 20 12 52 10 C84 12 102 40 98 74 L84 62 L72 76 L58 60 L46 76 L32 62 L20 76 Z" fill="#263a46" stroke="#41596a" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M26 66 C30 44 42 30 52 28" fill="none" stroke="#5ce1e6" stroke-width="2.5" opacity=".28" stroke-linecap="round"/>
+                  <ellipse cx="52" cy="52" rx="20" ry="15" fill="#5ce1e6" opacity=".06"/>
+                </g>
+                <path d="M0 700 L0 470 L70 520 L120 450 L185 540 L240 500 L300 700 Z" fill="#0a141b" opacity=".85"/>
+                <path d="M900 700 L900 430 L830 500 L775 445 L705 545 L655 505 L600 700 Z" fill="#0a141b" opacity=".85"/>
+                <g fill="#d7dee2" opacity=".10" transform="translate(96 622) rotate(-18)"><rect x="-26" y="-5" width="52" height="10" rx="5"/><circle cx="-28" cy="-6" r="8"/><circle cx="-28" cy="6" r="8"/><circle cx="28" cy="-6" r="8"/><circle cx="28" cy="6" r="8"/></g>
+                <path d="M812 640 C790 606 792 576 812 552 C806 584 814 612 834 632 C826 640 818 642 812 640 Z" fill="#d7dee2" opacity=".10"/>
+              </svg>
+              <svg class="dt-dragon" viewBox="0 0 260 92" aria-hidden="true">
+                <path d="M126 34 C94 4 46 0 6 14 C28 17 44 25 54 36 C40 33 27 37 17 46 C46 54 88 52 116 45 Z" fill="#6b7c88"/>
+                <path d="M126 34 C100 12 62 2 30 10 C52 14 74 24 90 36 C70 34 52 38 40 44 C66 48 96 47 116 45 Z" fill="#495863" opacity=".8"/>
+                <g transform="translate(260 0) scale(-1 1)">
+                  <path d="M126 34 C94 4 46 0 6 14 C28 17 44 25 54 36 C40 33 27 37 17 46 C46 54 88 52 116 45 Z" fill="#6b7c88"/>
+                  <path d="M126 34 C100 12 62 2 30 10 C52 14 74 24 90 36 C70 34 52 38 40 44 C66 48 96 47 116 45 Z" fill="#495863" opacity=".8"/>
+                </g>
+                <path d="M112 44 L148 44 L146 66 L114 66 Z" fill="#5a6a75"/>
+                <path d="M118 52 h24 M120 59 h20" stroke="#495863" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M113 22 C102 10 90 6 80 8 C90 12 98 18 104 27 Z" fill="#495863"/>
+                <path d="M147 22 C158 10 170 6 180 8 C170 12 162 18 156 27 Z" fill="#495863"/>
+                <path d="M107 30 L94 24 L103 40 Z" fill="#495863"/>
+                <path d="M153 30 L166 24 L157 40 Z" fill="#495863"/>
+                <path d="M108 36 C106 20 118 10 130 10 C142 10 154 20 152 36 L154 50 C154 60 146 66 130 66 C114 66 106 60 106 50 Z" fill="#6b7c88"/>
+                <path d="M108 36 C112 24 121 18 130 18 C139 18 148 24 152 36 C144 29 137 27 130 27 C123 27 116 29 108 36 Z" fill="#495863" opacity=".65"/>
+                <path d="M114 52 L146 52 L144 64 C137 68 123 68 116 64 Z" fill="#7d8f9b"/>
+                <path d="M110 64 L150 64 L147 78 C139 82 121 82 113 78 Z" fill="#55636e"/>
+                <path d="M118 64 l3 6 3-6 M132 64 l3 6 3-6" stroke="#c7d2da" stroke-width="2" fill="none" stroke-linejoin="round"/>
+                <circle cx="120" cy="40" r="3.4" fill="#5ce1e6" style="filter:drop-shadow(0 0 5px #5ce1e6)"/>
+                <circle cx="140" cy="40" r="3.4" fill="#5ce1e6" style="filter:drop-shadow(0 0 5px #5ce1e6)"/>
+                <circle cx="124" cy="57" r="1.7" fill="#5ce1e6" style="filter:drop-shadow(0 0 4px #5ce1e6)"/>
+                <circle cx="136" cy="57" r="1.7" fill="#5ce1e6" style="filter:drop-shadow(0 0 4px #5ce1e6)"/>
               </svg>
               <div class="dt-tower" id="dtTower" aria-label="Dragon Tower board"></div>
               <div class="dt-wincard" id="dtWinCard" role="status">
@@ -2834,6 +3091,12 @@
         </div>
 
         <div class="admin-sec">
+          <h3>Player Requests<span class="req-count-badge" id="reqPendingBadge" style="display:none">0</span></h3>
+          <p>Live from Firebase <b>/adminRequests</b> — players send these from their profile menu (Request Admin). Accepting a Money request pays the exact amount straight into that player's Coin balance and logs it in the Admin Audit Log.</p>
+          <div id="adminRequestsList" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <div class="admin-sec">
           <h3>Member &amp; Rank Manager</h3>
           <p>Live from Firebase — every real registered account appears below. Pick a member, or type any username / email / account ID to manage them. Ranks never auto-level — Bronze is the default until you change it here.</p>
           <div class="admin-row">
@@ -2967,6 +3230,76 @@
     </div>
 
     <!-- ================= BAN / UNBAN CONFIRM MODAL (admin only) ================= -->
+    <!-- ================= PLAYER PROFILE MODAL (from Leaderboard) ================= -->
+    <div class="modal-back" id="playerProfileBack">
+      <div class="modal pp-modal" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+        <div class="modal-head">
+          <h2 id="ppTitle">Player Profile</h2>
+          <button class="icon-btn" id="ppClose" aria-label="Close player profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <div id="ppBody"></div>
+        <div class="pp-admin" id="ppAdmin" style="display:none">
+          <div class="pa-t">Admin Controls</div>
+          <div class="admin-row">
+            <input class="admin-input" id="ppGiftAmt" type="number" min="1" step="1" value="1000" aria-label="Coins to gift" />
+            <button type="button" class="admin-gold-btn" id="ppGiftBtn" style="flex:0 0 auto">Gift Coins</button>
+          </div>
+          <div class="admin-row">
+            <button type="button" class="mgr-ban-btn" id="ppBanBtn" style="flex:1">Ban</button>
+            <button type="button" class="mgr-remove-btn" id="ppRemoveBtn" style="flex:1">Remove Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= REQUEST ADMIN MODAL ================= -->
+    <div class="modal-back" id="requestBack">
+      <div class="modal req-modal" role="dialog" aria-modal="true" aria-labelledby="requestTitle">
+        <div class="modal-head">
+          <h2 id="requestTitle">Request Admin</h2>
+          <button class="icon-btn" id="requestClose" aria-label="Close request dialog">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </button>
+        </div>
+        <p style="margin:0;line-height:1.55;color:var(--muted)">Send a request straight to the site admin. Money requests are paid into your Coin balance as soon as an admin accepts.</p>
+        <label class="req-label" id="reqTypeLabel">For what?</label>
+        <div class="req-pills" id="reqTypePills" role="group" aria-labelledby="reqTypeLabel">
+          <button type="button" class="req-pill active" data-reqtype="money">Money (Coins)</button>
+          <button type="button" class="req-pill" data-reqtype="bug">Bug Report</button>
+          <button type="button" class="req-pill" data-reqtype="rank">Rank / Role</button>
+          <button type="button" class="req-pill" data-reqtype="other">Other</button>
+        </div>
+        <div id="reqAmountWrap">
+          <label class="req-label" for="reqAmount">Amount of Coins</label>
+          <input class="admin-input" id="reqAmount" type="number" min="1" step="1" placeholder="e.g. 5000" style="width:100%" inputmode="numeric" />
+          <div class="req-amt-pills">
+            <button type="button" class="req-amt" data-reqamt="500">500</button>
+            <button type="button" class="req-amt" data-reqamt="1000">1,000</button>
+            <button type="button" class="req-amt" data-reqamt="5000">5,000</button>
+            <button type="button" class="req-amt" data-reqamt="10000">10,000</button>
+          </div>
+        </div>
+        <label class="req-label" for="reqReason">Note / Reason (optional)</label>
+        <input class="admin-input" id="reqReason" type="text" maxlength="200" placeholder="Need more Coins to play" style="width:100%" autocomplete="off" />
+        <div class="admin-row" style="margin-top:17px">
+          <button type="button" class="admin-gold-btn" id="reqSubmitBtn" style="flex:1">Submit Request</button>
+          <button type="button" class="admin-add-btn" id="reqCancelBtn" style="flex:0 0 auto">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- iOS install instructions (Safari has no beforeinstallprompt) -->
+    <div id="iosInstallTip" style="display:none" role="dialog" aria-label="Install APEX.BET on iOS">
+      <div class="tip-row">
+        <div>To install <b>APEX.BET</b> on iPhone / iPad: tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>.</div>
+        <button class="icon-btn" id="iosTipClose" aria-label="Dismiss install tip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+        </button>
+      </div>
+    </div>
+
     <div class="modal-back" id="banBack">
       <div class="modal mod-modal" role="dialog" aria-modal="true" aria-labelledby="banTitle">
         <div class="modal-head">
@@ -3948,6 +4281,17 @@
             auditEntries = Object.keys(v).map(k => v[k]).filter(e => e && typeof e === 'object').sort((a, b) => (+b.at || 0) - (+a.at || 0));
           } catch(e){}
           try { if (typeof renderAuditLog === 'function') renderAuditLog(); } catch(e){}
+        });
+      } catch(e){}
+      /* Player Requests — /adminRequests feeds the Admin Panel inbox
+         (rendered only for the owner) and watches each signed-in
+         player's OWN requests so an Accept pops their real-time
+         "+Coins added" toast the moment the status flips. */
+      try {
+        dbOnValue(dbRef(db, 'adminRequests'), function(snap){
+          adminRequestsMap = snap.val() || {};
+          try { if (typeof renderAdminRequests === 'function') renderAdminRequests(); } catch(e){}
+          try { if (typeof checkMyRequestUpdates === 'function') checkMyRequestUpdates(adminRequestsMap); } catch(e){}
         });
       } catch(e){}
       /* Empty states show immediately if no data has arrived yet. */
@@ -5450,9 +5794,9 @@
           el.innerHTML = sorted.slice(0, 3).map((p,i) => {
             const verified = p.isVerified ? ' <span style="color:var(--gold);font-weight:800" title="Verified Member">✓</span>' : '';
             const onlineDot = p.online ? ' <span style="color:var(--green);font-size:10px">● online</span>' : '';
-            return '<div class="lb-row"><span class="lb-rank' + (i<3 ? ' top' : '') + '">' + (i+1) + '</span>' +
+            return '<div class="lb-row" data-pp-uid="' + escHtml(p.uid) + '"><span class="lb-rank' + (i<3 ? ' top' : '') + '">' + (i+1) + '</span>' +
               lbAvatarHTML(p, 'lb-av') +
-              '<span style="min-width:0"><span class="lb-name">' + escHtml(p.username) + (p.you ? ' (you)' : '') + verified + '</span><br /><span class="lb-tier">' + tierLabelHTML(p.vipTier, true) + (p.isVerified ? ' · ✓ Verified' : '') + onlineDot + '</span></span>' +
+              '<span style="min-width:0"><span class="lb-name">' + escHtml(p.username) + (p.you ? ' (you)' : '') + verified + '<span class="lbp-view-hint">View Profile →</span></span><br /><span class="lb-tier">' + tierLabelHTML(p.vipTier, true) + (p.isVerified ? ' · ✓ Verified' : '') + onlineDot + '</span></span>' +
               '<span class="lb-wag"><b class="num">' + fmt(p.totalWagered) + '</b> wagered</span></div>';
           }).join('');
         }
@@ -5466,13 +5810,14 @@
       if (list.length){
         podium.style.display = '';
         podium.innerHTML = list.slice(0, 3).map((p,i) => {
-          return '<div class="pod pod-' + (i+1) + '">' +
+          return '<div class="pod pod-' + (i+1) + '" data-pp-uid="' + escHtml(p.uid) + '">' +
             '<div class="pod-medal">' + medal[i] + '</div>' +
             lbAvatarHTML(p, 'pod-av') +
             '<div class="pod-name">' + escHtml(p.username) + (p.you ? ' <span class="lbp-you-tag">You</span>' : '') + (p.isVerified ? ' <span style="color:var(--gold)" title="Verified Member">✓</span>' : '') + '</div>' +
             '<div class="pod-badges">' + lbBadgesHTML(p) + '</div>' +
             '<div class="pod-status">' + (p.online ? '<span class="on">● online</span>' : '<span class="off">○ offline</span>') + '</div>' +
             '<div class="pod-bal num">' + fmt(p.balance) + '<small>Coins Balance</small></div>' +
+            '<div class="pod-view">View Profile →</div>' +
           '</div>';
         }).join('');
       } else {
@@ -5491,10 +5836,10 @@
       tbody.innerHTML = list.map((p,i) => {
         const netCls = p.netProfit > 0 ? 'lbp-net-pos' : (p.netProfit < 0 ? 'lbp-net-neg' : 'lbp-net-zero');
         const netTxt = (p.netProfit > 0 ? '+' : (p.netProfit < 0 ? '−' : '')) + fmt(Math.abs(p.netProfit));
-        return '<tr' + (p.you ? ' class="you"' : '') + '>' +
+        return '<tr data-pp-uid="' + escHtml(p.uid) + '"' + (p.you ? ' class="you"' : '') + '>' +
           '<td><span class="lbp-rank' + (i<3 ? ' r' + (i+1) : '') + '">#' + (i+1) + '</span></td>' +
           '<td><div class="lbp-player">' + lbAvatarHTML(p, 'lb-av') +
-            '<span style="min-width:0"><span class="lbp-pname">' + escHtml(p.username) + '</span>' + (p.you ? ' <span class="lbp-you-tag">You</span>' : '') +
+            '<span style="min-width:0"><span class="lbp-pname">' + escHtml(p.username) + '</span>' + (p.you ? ' <span class="lbp-you-tag">You</span>' : '') + '<span class="lbp-view-hint">View Profile →</span>' +
             '<div class="lbp-pmeta">' + lbBadgesHTML(p) + ' · ' + (p.online ? '<span class="lbp-on">● online</span>' : '<span class="lbp-off">○ offline</span>') + '</div></span>' +
           '</div></td>' +
           '<td class="r num">' + fmt(p.totalWagered) + '</td>' +
@@ -5502,6 +5847,8 @@
           '<td class="r num lbp-bal">' + fmt(p.balance) + '</td>' +
         '</tr>';
       }).join('');
+      /* Keep an open Player Profile modal live while /users streams in. */
+      try { if (window.__ppUid && typeof fillPlayerProfile === 'function') fillPlayerProfile(window.__ppUid); } catch(e){}
     }
     /* Leaderboard page controls */
     (function(){
@@ -5517,6 +5864,355 @@
       });
       const sortSel = $('lbSort');
       if (sortSel) sortSel.addEventListener('change', () => { lbSortMode = sortSel.value; Sound.click(); renderLeaderboard(); });
+    })();
+
+    /* ==================== PLAYER PROFILE MODAL (Leaderboard) ====================
+       Clicking any leaderboard row, lobby Top-3 row or podium card
+       opens this profile. Everything renders live from the same
+       /users data allUsersList() already streams — balance, wagered,
+       rank and badges can never drift from the leaderboard itself.
+       Admin quick-actions reuse the existing moderation plumbing
+       (adminUpdateUser for gifts, openBanModal / openRemoveModal
+       with their own confirmations and protections). */
+    function ppMemberFor(uid){
+      try { const m = mgrMembers().find(x => x.uid === uid); if (m) return m; } catch(e){}
+      const raw = (typeof allUsersMap !== 'undefined' && allUsersMap && allUsersMap[uid]) || {};
+      return { uid: uid, username: raw.username || 'Player', email: raw.email || '', vipTier: raw.vipTier || 'Bronze', banned: raw.banned === true, banReason: raw.banReason || '', isSelf: !!(currentUser && uid === currentUser.uid) };
+    }
+    function fillPlayerProfile(uid){
+      const body = $('ppBody');
+      if (!body) return;
+      const list = allUsersList();
+      const p = list.find(x => x.uid === uid);
+      if (!p){ closePlayerProfile(); return; }
+      const rank = list.indexOf(p) + 1;
+      const raw = (typeof allUsersMap !== 'undefined' && allUsersMap && allUsersMap[uid]) || {};
+      const isSelf = !!(currentUser && uid === currentUser.uid);
+      const bets = +raw.totalBets || (isSelf ? +S.bets || 0 : 0);
+      const wins = (typeof raw.wins === 'number') ? raw.wins : (isSelf ? +S.wins || 0 : null);
+      const fav = (raw.favoriteGame && raw.favoriteGame !== '-') ? raw.favoriteGame : (isSelf ? (favoriteGameCalc() || '—') : '—');
+      const bigWin = +p.biggestWin || 0;
+      const bigMult = +p.biggestMult || 0;
+      let joined = raw.joinedAt || (isSelf ? (function(){ try { return localStorage.getItem('apex_joined_at'); } catch(e){ return null; } })() : null);
+      let joinedTxt = '';
+      if (joined){ const dt = new Date(joined); if (!isNaN(dt)) joinedTxt = 'Joined ' + dt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }); }
+      body.innerHTML =
+        '<div class="pp-head">' + lbAvatarHTML(p, 'pp-av') +
+          '<div style="min-width:0;flex:1">' +
+            '<div class="pp-name">' + escHtml(p.username) + '<span class="pp-rank">#' + rank + ' on Leaderboard</span></div>' +
+            '<div class="pp-status">' + (p.online ? '<span class="on">● Online</span>' : '<span class="off">○ Offline</span>') + (p.you ? ' · <span style="color:var(--gold)">This is you</span>' : '') + '</div>' +
+            '<div class="pp-badges">' + lbBadgesHTML(p) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pp-stats">' +
+          '<div class="pp-stat"><div class="k">Coin Balance</div><div class="v gold num">' + fmt(p.balance) + '</div><div class="s">Coins</div></div>' +
+          '<div class="pp-stat"><div class="k">Total Wagered</div><div class="v num">' + fmt(p.totalWagered) + '</div><div class="s">Lifetime Coins wagered</div></div>' +
+          '<div class="pp-stat"><div class="k">Wins / Games Played</div><div class="v num">' + (wins !== null ? wins.toLocaleString('en-US') + ' / ' + bets.toLocaleString('en-US') : bets.toLocaleString('en-US')) + '</div><div class="s">' + (wins !== null ? 'Rounds won / played' : 'Games played') + '</div></div>' +
+          '<div class="pp-stat"><div class="k">Biggest Win</div><div class="v gold num">' + (bigWin > 0 ? fmt(bigWin) : (bigMult > 0 ? fmtX(bigMult) : '—')) + '</div><div class="s">' + (bigWin > 0 ? 'Coins payout · ' : '') + 'Favorite: ' + escHtml(fav) + '</div></div>' +
+        '</div>' +
+        '<div class="pp-member"><span>' + (joinedTxt ? escHtml(joinedTxt) : 'APEX.BET member') + '</span>' +
+          '<button type="button" class="pp-copy" data-pp-copy="' + escHtml(p.username) + '">Copy Username</button>' +
+        '</div>';
+      const adm = $('ppAdmin');
+      if (adm){
+        let show = false;
+        if (isAdmin() && !isSelf){
+          const m = ppMemberFor(uid);
+          if (m && !isProtectedAdminMember(m)){
+            show = true;
+            const banBtn = $('ppBanBtn');
+            if (banBtn) banBtn.textContent = m.banned ? 'Unban' : 'Ban';
+          }
+        }
+        adm.style.display = show ? '' : 'none';
+      }
+    }
+    function openPlayerProfile(uid){
+      if (!uid) return;
+      window.__ppUid = uid;
+      fillPlayerProfile(uid);
+      if (window.__ppUid) $('playerProfileBack').classList.add('open');
+      Sound.click();
+    }
+    function closePlayerProfile(){
+      window.__ppUid = null;
+      const b = $('playerProfileBack');
+      if (b) b.classList.remove('open');
+    }
+    document.addEventListener('click', e => {
+      const t = (e.target && e.target.closest) ? e.target.closest('[data-pp-uid]') : null;
+      if (t) openPlayerProfile(t.getAttribute('data-pp-uid'));
+      const cp = (e.target && e.target.closest) ? e.target.closest('[data-pp-copy]') : null;
+      if (cp){
+        const name = cp.getAttribute('data-pp-copy') || '';
+        const done = () => toast('Username copied: ' + name, 'gold');
+        if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(name).then(done).catch(done); }
+        else {
+          try { const ta = document.createElement('textarea'); ta.value = name; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch(err){}
+          done();
+        }
+        Sound.click();
+      }
+    });
+    $('ppClose').addEventListener('click', closePlayerProfile);
+    $('playerProfileBack').addEventListener('click', e => { if (e.target === $('playerProfileBack')) closePlayerProfile(); });
+    $('ppGiftBtn').addEventListener('click', async () => {
+      if (!isAdmin()) return;
+      const uid = window.__ppUid;
+      if (!uid) return;
+      const m = ppMemberFor(uid);
+      if (isProtectedAdminMember(m)){ toast('Admin accounts are protected.', 'red'); return; }
+      const amt = Math.round((parseFloat($('ppGiftAmt').value) || 0) * 100) / 100;
+      if (!(amt > 0)){ toast('Enter a Coin amount to gift.', 'red'); Sound.thud(); return; }
+      const raw = (allUsersMap && allUsersMap[uid]) || {};
+      const nb = Math.round(((+raw.balance || 0) + amt) * 100) / 100;
+      await adminUpdateUser(uid, { balance: nb });
+      if (allUsersMap[uid]) allUsersMap[uid].balance = nb;
+      toast('Admin: gifted +' + fmt(amt) + ' Coins to ' + (m.username || 'player') + '.', 'gold');
+      Sound.coinCascade(false);
+      fillPlayerProfile(uid);
+      try { renderLeaderboard(); } catch(e){}
+    });
+    $('ppBanBtn').addEventListener('click', () => {
+      const uid = window.__ppUid;
+      if (!uid) return;
+      const m = ppMemberFor(uid);
+      closePlayerProfile();
+      openBanModal(m);
+    });
+    $('ppRemoveBtn').addEventListener('click', () => {
+      const uid = window.__ppUid;
+      if (!uid) return;
+      const m = ppMemberFor(uid);
+      closePlayerProfile();
+      openRemoveModal(m);
+    });
+
+    /* ==================== REQUEST ADMIN ====================
+       Players send requests from their header profile menu; each one
+       lands in Firebase /adminRequests as { uid, username, avatar,
+       type, amount, reason, status:'pending', createdAt }. The
+       /adminRequests listener (startRtdbListeners) feeds the Admin
+       Panel inbox and watches the player's OWN requests so an
+       approval pops a real-time toast the moment it lands. */
+    var adminRequestsMap = {};
+    let reqType = 'money';
+    const REQ_TYPE_LABELS = { money: 'Money Request', bug: 'Bug Report', rank: 'Rank / Role', other: 'Other' };
+    function openRequestModal(){
+      if (!currentUser){ toast('Sign in first to send a request to the admin.', 'red'); return; }
+      reqType = 'money';
+      document.querySelectorAll('#reqTypePills .req-pill').forEach(b => b.classList.toggle('active', b.dataset.reqtype === 'money'));
+      $('reqAmountWrap').style.display = '';
+      $('reqAmount').value = '';
+      $('reqReason').value = '';
+      $('requestBack').classList.add('open');
+      Sound.click();
+    }
+    function closeRequestModal(){ $('requestBack').classList.remove('open'); }
+    $('menuRequestAdmin').addEventListener('click', () => { closeProfileMenu(); openRequestModal(); });
+    $('requestClose').addEventListener('click', closeRequestModal);
+    $('reqCancelBtn').addEventListener('click', closeRequestModal);
+    $('requestBack').addEventListener('click', e => { if (e.target === $('requestBack')) closeRequestModal(); });
+    document.querySelectorAll('#reqTypePills .req-pill').forEach(b => {
+      b.addEventListener('click', () => {
+        reqType = b.dataset.reqtype || 'money';
+        document.querySelectorAll('#reqTypePills .req-pill').forEach(x => x.classList.toggle('active', x === b));
+        $('reqAmountWrap').style.display = reqType === 'money' ? '' : 'none';
+        Sound.click();
+      });
+    });
+    document.querySelectorAll('.req-amt').forEach(b => {
+      b.addEventListener('click', () => { $('reqAmount').value = b.dataset.reqamt || ''; Sound.click(); });
+    });
+    const MY_REQ_KEY = 'apex_my_requests';
+    function loadMyRequests(){ try { const o = JSON.parse(localStorage.getItem(MY_REQ_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch(e){ return {}; } }
+    function saveMyRequests(o){ try { localStorage.setItem(MY_REQ_KEY, JSON.stringify(o)); } catch(e){} }
+    $('reqSubmitBtn').addEventListener('click', () => {
+      if (!currentUser){ toast('Sign in first to send a request to the admin.', 'red'); return; }
+      if (currentUser.isDemo || !db || !dbRef || !dbPush){ toast('Requests need a Google sign-in — Demo accounts cannot send them.', 'red'); Sound.thud(); return; }
+      let amount = 0;
+      if (reqType === 'money'){
+        amount = Math.round((parseFloat($('reqAmount').value) || 0) * 100) / 100;
+        if (!(amount > 0)){ toast('Enter a Coin amount greater than 0.', 'red'); Sound.thud(); return; }
+      }
+      const payload = {
+        uid: currentUser.uid,
+        username: myDisplayName(),
+        avatar: myPhotoUrlForDb(),
+        type: reqType,
+        amount: amount,
+        reason: ($('reqReason').value || '').trim(),
+        status: 'pending',
+        createdAt: dbServerTimestamp ? dbServerTimestamp() : Date.now()
+      };
+      try {
+        const ref = dbPush(dbRef(db, 'adminRequests'), payload);
+        const rid = ref && ref.key ? ref.key : null;
+        if (rid){ const mine = loadMyRequests(); mine[rid] = { status: 'pending', amount: amount, type: reqType }; saveMyRequests(mine); }
+      } catch(e){ toast('Could not send the request — please try again.', 'red'); return; }
+      closeRequestModal();
+      toast('Request sent to Admin!', 'gold');
+      Sound.pop();
+    });
+    function checkMyRequestUpdates(map){
+      if (!currentUser) return;
+      const mine = loadMyRequests();
+      let changed = false;
+      Object.keys(mine).forEach(rid => {
+        const r = map[rid];
+        if (!r || typeof r !== 'object') return;
+        const prev = mine[rid].status;
+        if (prev === 'pending' && r.status === 'accepted'){
+          mine[rid].status = 'accepted'; changed = true;
+          toast('Admin approved your request! +' + fmt(+r.amount || +mine[rid].amount || 0) + ' Coins added.', 'gold');
+          Sound.coinCascade(false);
+        } else if (prev === 'pending' && r.status === 'declined'){
+          mine[rid].status = 'declined'; changed = true;
+          toast('Your admin request was declined.', 'red');
+          Sound.thud();
+        } else if (prev !== r.status && r.status){
+          mine[rid].status = r.status; changed = true;
+        }
+      });
+      if (changed) saveMyRequests(mine);
+    }
+    function renderAdminRequests(){
+      const box = $('adminRequestsList');
+      const badge = $('reqPendingBadge');
+      if (!box) return;
+      const entries = Object.keys(adminRequestsMap || {}).map(id => {
+        const r = adminRequestsMap[id];
+        return (r && typeof r === 'object') ? Object.assign({ id: id }, r) : null;
+      }).filter(Boolean);
+      const pending = entries.filter(r => r.status === 'pending');
+      if (badge){
+        badge.style.display = pending.length ? '' : 'none';
+        badge.textContent = String(pending.length);
+      }
+      if (!isAdmin()){ box.innerHTML = ''; return; }
+      if (!entries.length){ box.innerHTML = '<div class="empty-state">No player requests yet — new requests appear here live.</div>'; return; }
+      entries.sort((a, b) => {
+        const pa = a.status === 'pending' ? 0 : 1, pb = b.status === 'pending' ? 0 : 1;
+        if (pa !== pb) return pa - pb;
+        return (+b.createdAt || 0) - (+a.createdAt || 0);
+      });
+      box.innerHTML = entries.slice(0, 25).map(r => {
+        const when = r.createdAt ? new Date(+r.createdAt).toLocaleString('en-US') : '';
+        const actions = r.status === 'pending'
+          ? '<div class="rq-actions"><button type="button" class="rq-accept" data-req-accept="' + escHtml(r.id) + '">Accept</button><button type="button" class="rq-decline" data-req-decline="' + escHtml(r.id) + '">Decline</button></div>'
+          : '<span class="rq-status ' + (r.status === 'accepted' ? 'accepted' : 'declined') + '">' + escHtml(r.status || '') + '</span>';
+        return '<div class="req-card">' +
+          lbAvatarHTML({ username: r.username || 'Player', photoUrl: r.avatar || '' }, 'lb-av') +
+          '<div class="rq-main"><div class="rq-top"><span class="rq-name">' + escHtml(r.username || 'Player') + '</span>' +
+          '<span class="rq-badge ' + escHtml(r.type || 'other') + '">' + escHtml(REQ_TYPE_LABELS[r.type] || 'Other') + '</span></div>' +
+          (r.type === 'money' && +r.amount > 0 ? '<div class="rq-amt num">+' + fmt(+r.amount) + ' Coins</div>' : '') +
+          (r.reason ? '<div class="rq-reason">' + escHtml(r.reason) + '</div>' : '') +
+          (when ? '<div class="rq-time">' + escHtml(when) + '</div>' : '') +
+          '</div>' + actions + '</div>';
+      }).join('');
+    }
+    async function acceptAdminRequest(id){
+      if (!isAdmin()) return;
+      const r = adminRequestsMap[id];
+      if (!r || r.status !== 'pending') return;
+      const amount = Math.round((+r.amount || 0) * 100) / 100;
+      if (r.type === 'money' && amount > 0 && r.uid){
+        let paid = false;
+        if (db && dbRef && dbRunTransaction){
+          try {
+            await dbRunTransaction(dbRef(db, 'users/' + r.uid + '/balance'), cur => Math.round(((+cur || 0) + amount) * 100) / 100);
+            paid = true;
+          } catch(e){}
+        }
+        if (!paid){
+          const cur = (allUsersMap && allUsersMap[r.uid] && typeof allUsersMap[r.uid].balance === 'number') ? allUsersMap[r.uid].balance : 0;
+          await adminUpdateUser(r.uid, { balance: Math.round((cur + amount) * 100) / 100 });
+        }
+        if (allUsersMap && allUsersMap[r.uid]) allUsersMap[r.uid].balance = Math.round(((+allUsersMap[r.uid].balance || 0) + amount) * 100) / 100;
+        if (currentUser && r.uid === currentUser.uid && !currentUser.isDemo){ S.balance = Math.round(((+S.balance || 0) + amount) * 100) / 100; saveUserData(); refreshWallet(); }
+      }
+      if (db && dbRef && dbUpdate){ try { await dbUpdate(dbRef(db, 'adminRequests/' + id), { status: 'accepted', resolvedAt: dbServerTimestamp ? dbServerTimestamp() : Date.now() }); } catch(e){} }
+      r.status = 'accepted';
+      logAdminAction('REQUEST ACCEPTED', { uid: r.uid || '', username: r.username || 'Player' }, (r.type === 'money' && amount > 0 ? '+' + fmt(amount) + ' Coins · ' : '') + (REQ_TYPE_LABELS[r.type] || 'Other') + (r.reason ? ' · ' + r.reason : ''));
+      renderAdminRequests();
+      try { renderLeaderboard(); } catch(e){}
+      toast('Request accepted' + (r.type === 'money' && amount > 0 ? ' — +' + fmt(amount) + ' Coins to ' + (r.username || 'player') : '') + '.', 'gold');
+      Sound.coinCascade(false);
+    }
+    async function declineAdminRequest(id){
+      if (!isAdmin()) return;
+      const r = adminRequestsMap[id];
+      if (!r || r.status !== 'pending') return;
+      if (db && dbRef && dbUpdate){ try { await dbUpdate(dbRef(db, 'adminRequests/' + id), { status: 'declined', resolvedAt: dbServerTimestamp ? dbServerTimestamp() : Date.now() }); } catch(e){} }
+      r.status = 'declined';
+      logAdminAction('REQUEST DECLINED', { uid: r.uid || '', username: r.username || 'Player' }, (REQ_TYPE_LABELS[r.type] || 'Other') + (r.reason ? ' · ' + r.reason : ''));
+      renderAdminRequests();
+      toast('Request from ' + (r.username || 'player') + ' declined.', 'gold');
+      Sound.click();
+    }
+    (function(){
+      const box = $('adminRequestsList');
+      if (!box) return;
+      box.addEventListener('click', e => {
+        const a = (e.target && e.target.closest) ? e.target.closest('[data-req-accept]') : null;
+        if (a){ acceptAdminRequest(a.getAttribute('data-req-accept')); return; }
+        const d = (e.target && e.target.closest) ? e.target.closest('[data-req-decline]') : null;
+        if (d) declineAdminRequest(d.getAttribute('data-req-decline'));
+      });
+    })();
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if ($('playerProfileBack').classList.contains('open')) closePlayerProfile();
+      if ($('requestBack').classList.contains('open')) closeRequestModal();
+    });
+
+    /* ==================== PWA — INSTALL APP ====================
+       Registers ./sw.js (kept as its own repo file next to
+       manifest.json — Firebase traffic always passes straight to
+       the network inside the worker, so balances, chat and presence
+       are never served stale). The header Install App pill appears
+       when the browser offers beforeinstallprompt, or on iOS Safari
+       (which shows the Share → Add to Home Screen tip instead), and
+       hides for good once the app runs standalone / is installed. */
+    (function initPWA(){
+      if ('serviceWorker' in navigator){
+        try { navigator.serviceWorker.register('./sw.js').catch(function(){}); } catch(e){}
+      }
+      let deferredPrompt = null;
+      const btn = $('installAppBtn');
+      function isStandalone(){ try { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch(e){ return false; } }
+      function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent || ''); }
+      function refreshBtn(){
+        if (!btn) return;
+        if (isStandalone()){ btn.style.display = 'none'; return; }
+        if (deferredPrompt || isIOS()) btn.style.display = '';
+      }
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredPrompt = e;
+        refreshBtn();
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        if (btn) btn.style.display = 'none';
+        toast('APEX.BET installed — find it in your apps!', 'gold');
+      });
+      if (btn) btn.addEventListener('click', async () => {
+        Sound.click();
+        if (deferredPrompt){
+          try {
+            deferredPrompt.prompt();
+            const choice = await deferredPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted'){ deferredPrompt = null; btn.style.display = 'none'; }
+          } catch(e){}
+          return;
+        }
+        if (isIOS()){ const tip = $('iosInstallTip'); if (tip) tip.style.display = ''; }
+        else toast('Use your browser menu → “Install APEX.BET” to add the app.', 'gold');
+      });
+      const tipClose = $('iosTipClose');
+      if (tipClose) tipClose.addEventListener('click', () => { const tip = $('iosInstallTip'); if (tip) tip.style.display = 'none'; });
+      refreshBtn();
     })();
 
     /* ==================== LIVE BETS TABLE (REAL — from /liveBets) ==================== */
@@ -9365,8 +10061,8 @@
        Wagers funnel through placeBet() and every ending settles once
        through settle(), so balance, Stats & Fairness, Live Bets and
        the Firebase sync all move exactly like every other game. */
-    const DT_EGG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="dtEggG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".55" stop-color="#FFB800"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><path d="M12 2.6c3.1 0 6.3 5.4 6.3 10.1a6.3 6.3 0 1 1-12.6 0C5.7 8 8.9 2.6 12 2.6z" fill="url(#dtEggG)"/><circle cx="9.2" cy="10.5" r="1" fill="#B45309" opacity=".55"/><circle cx="14.6" cy="13.8" r="1.2" fill="#B45309" opacity=".45"/><circle cx="10.8" cy="16.6" r=".8" fill="#B45309" opacity=".5"/><ellipse cx="9.6" cy="7.6" rx="1.6" ry="2.4" fill="#FFF7D6" opacity=".65" transform="rotate(-18 9.6 7.6)"/></svg>';
-    const DT_SKULL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4a8.1 8.1 0 0 0-8.1 8.1c0 3 1.7 5.6 4.1 7v3a1.6 1.6 0 0 0 1.6 1.6h4.8A1.6 1.6 0 0 0 16 20.5v-3c2.4-1.4 4.1-4 4.1-7A8.1 8.1 0 0 0 12 2.4z" fill="#FF8FA3"/><circle cx="8.6" cy="11" r="1.9" fill="#3a1d24"/><circle cx="15.4" cy="11" r="1.9" fill="#3a1d24"/><path d="M12 13.4l1.3 2.4h-2.6z" fill="#3a1d24"/><path d="M10 18.6v2M12 18.6v2M14 18.6v2" stroke="#3a1d24" stroke-width="1.1" stroke-linecap="round"/></svg>';
+    const DT_EGG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="dtEggG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".55" stop-color="#FFB800"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><path d="M3.4 20.6 L6.2 15.9 L9 18.7 L12 15.7 L15 18.7 L17.8 15.9 L20.6 20.6 Z" fill="#E9E1CF" stroke="#B3A582" stroke-width=".8" stroke-linejoin="round"/><path d="M12 2.4c3.1 0 6.3 5.4 6.3 10.1a6.3 6.3 0 1 1-12.6 0C5.7 7.8 8.9 2.4 12 2.4z" fill="url(#dtEggG)"/><circle cx="9.2" cy="10.5" r="1" fill="#B45309" opacity=".55"/><circle cx="14.6" cy="13.8" r="1.2" fill="#B45309" opacity=".45"/><circle cx="10.8" cy="16.6" r=".8" fill="#B45309" opacity=".5"/><ellipse cx="9.6" cy="7.6" rx="1.6" ry="2.4" fill="#FFF7D6" opacity=".65" transform="rotate(-18 9.6 7.6)"/></svg>';
+    const DT_SKULL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="dtFlameG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD93B"/><stop offset=".55" stop-color="#FF8A00"/><stop offset="1" stop-color="#F43F1E"/></linearGradient></defs><path d="M12 1.2c1.9 3.4 6.4 5.6 7.3 10 .7 3.6-.6 6.6-2.9 8.6-1.5 1.3-3 2-4.4 2s-2.9-.7-4.4-2C5.3 17.8 4 14.8 4.7 11.2c.5-2.7 2.2-4.4 3.6-6.2.4 1.3 1 2.2 2 2.9-.3-2.9.3-5.7 1.7-7.7z" fill="url(#dtFlameG)"/><path d="M12 8.2c1.2 1.9 3.4 3 3.8 5.4.3 2-.4 3.7-1.7 4.9-.7.6-1.4.9-2.1.9s-1.4-.3-2.1-.9c-1.3-1.2-2-2.9-1.7-4.9.3-1.7 1.3-2.7 2.2-3.9.2.8.6 1.4 1.1 1.9-.1-1.7.1-3.2.5-4.4z" fill="#FFE066" opacity=".85"/><g transform="translate(3.1 4.6) scale(0.745)"><path d="M12 2.4a8.1 8.1 0 0 0-8.1 8.1c0 3 1.7 5.6 4.1 7v3a1.6 1.6 0 0 0 1.6 1.6h4.8A1.6 1.6 0 0 0 16 20.5v-3c2.4-1.4 4.1-4 4.1-7A8.1 8.1 0 0 0 12 2.4z" fill="#F5F7FA"/><circle cx="8.6" cy="11" r="1.9" fill="#571219"/><circle cx="15.4" cy="11" r="1.9" fill="#571219"/><path d="M12 13.4l1.3 2.4h-2.6z" fill="#571219"/><path d="M10 18.6v2M12 18.6v2M14 18.6v2" stroke="#571219" stroke-width="1.1" stroke-linecap="round"/></g></svg>';
     const DT_DIFFS = {
       easy:   { label:'Easy',   cols:4, eggs:3, mults:[1.31, 1.71, 2.24, 2.94, 3.84, 5.03, 6.58, 8.61, 11.27] },
       medium: { label:'Medium', cols:3, eggs:2, mults:[1.47, 2.16, 3.19, 4.69, 6.91, 10.17, 14.98, 22.06, 32.48] },
@@ -9390,15 +10086,12 @@
       for (let r = 9; r >= 1; r--){
         const rowEl = document.createElement('div');
         rowEl.className = 'dt-row';
-        const lab = document.createElement('div');
-        lab.className = 'dt-rowlabel';
-        lab.innerHTML = '<span class="rl-n">ROW ' + r + '</span><span class="rl-m">' + fmtX(d.mults[r - 1]) + '</span>';
-        rowEl.appendChild(lab);
         const tiles = [];
         for (let c = 0; c < d.cols; c++){
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'dt-tile';
           b.setAttribute('aria-label', 'Row ' + r + ' tile ' + (c + 1));
+          b.setAttribute('data-mult', fmtX(d.mults[r - 1]));
           b.disabled = true;
           ((rr, cc) => { b.addEventListener('click', () => dtPick(rr, cc)); })(r, c);
           rowEl.appendChild(b);
