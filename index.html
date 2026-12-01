@@ -1766,6 +1766,47 @@
       .cb-win-s{font-size:13.5px;color:var(--text);margin-top:3px}
       .cb-win-s b{color:var(--gold)}
       .cb-again{margin:14px auto 0;background:var(--gold);color:#3A2700;box-shadow:0 6px 22px rgba(255,184,0,.25),inset 0 -3px 0 rgba(0,0,0,.18);max-width:300px}
+      /* ---------- CASE BATTLES PvP (online player challenges) ---------- */
+      .cb-select{width:100%;min-height:48px;border-radius:11px;background:var(--input);border:1.5px solid var(--input-edge);color:var(--text);font-weight:700;font-size:14px;padding:10px 12px;cursor:pointer}
+      .cb-select:focus{outline:none;border-color:var(--gold)}
+      .cb-select:disabled{opacity:.55;cursor:not-allowed}
+      .cb-pvp-hint{color:var(--muted);font-size:12px;margin-top:7px;line-height:1.45}
+      .cb-wait{margin-bottom:14px;background:rgba(255,184,0,.07);border:1.5px dashed rgba(255,184,0,.55);border-radius:13px;padding:14px;text-align:center}
+      .cb-wait-t{font-family:var(--font-disp);font-weight:700;font-size:16px;color:#FFE9A8}
+      .cb-wait-t b{color:var(--gold)}
+      .cb-wait-s{color:var(--muted);font-size:12.5px;margin-top:5px;line-height:1.5}
+      .cb-cancel{margin-top:11px;border:1px solid rgba(255,77,94,.5);background:rgba(255,77,94,.12);color:#FF8A94;font-weight:800;font-size:13px;border-radius:9px;padding:10px 18px;min-height:42px;cursor:pointer}
+      .cb-cancel:hover{background:rgba(255,77,94,.24)}
+      .cb-open{margin-bottom:14px}
+      .cb-open-list{display:flex;gap:8px;flex-wrap:wrap}
+      .cb-open-card{display:flex;align-items:center;gap:10px;background:rgba(13,11,26,.75);border:1px solid rgba(255,184,0,.4);border-radius:11px;padding:8px 10px;flex:1 1 270px}
+      .cb-open-card .cb-avatar{width:30px;height:30px;font-size:13px}
+      .cb-open-info{flex:1;min-width:0;font-size:12px;color:var(--muted);line-height:1.4;word-break:break-word}
+      .cb-open-info b{color:var(--text);font-size:13px}
+      .cb-open-cost{color:var(--gold);font-weight:800}
+      .cb-join{flex:0 0 auto;border:none;background:linear-gradient(150deg,#00c701,#00e701);color:#03170a;font-weight:900;font-size:12.5px;border-radius:9px;padding:9px 14px;min-height:40px;cursor:pointer}
+      .cb-join:hover{filter:brightness(1.08)}
+      /* PvP challenge invite popups — pinned bottom-right like the admin
+         request cards: no auto-dismiss, they stay until Accept / Decline
+         or until Firebase shows the battle was handled. */
+      #cbInvitePopups{position:fixed;bottom:20px;right:20px;z-index:9998;display:flex;flex-direction:column;gap:10px;width:min(360px,calc(100vw - 32px));pointer-events:none;max-height:calc(100dvh - 110px);overflow-y:auto;scrollbar-width:thin}
+      body.mobile-mode #cbInvitePopups{bottom:calc(62px + env(safe-area-inset-bottom) + 14px);right:12px}
+      .cb-pop{pointer-events:auto;background:linear-gradient(160deg,#1D1738,#14102A);border:1.5px solid rgba(255,184,0,.75);border-radius:15px;padding:13px 14px;box-shadow:0 18px 48px rgba(0,0,0,.65),0 0 22px rgba(255,184,0,.28);animation:reqPopIn .32s cubic-bezier(.2,.9,.3,1.2)}
+      .cb-pop.leaving{animation:reqPopOut .26s ease forwards}
+      .cb-pop-head{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--gold);margin-bottom:9px}
+      .cb-pop-body{display:flex;gap:11px;align-items:flex-start}
+      .cb-pop-main{flex:1;min-width:0}
+      .cb-pop-from{font-size:13px;color:var(--muted)}
+      .cb-pop-from b{color:var(--text);font-size:14.5px}
+      .cb-pop-cases{font-size:12.5px;color:var(--text);margin-top:3px;line-height:1.45;word-break:break-word}
+      .cb-pop-cost{font-family:var(--font-disp);font-weight:800;font-size:17px;color:var(--gold);margin-top:3px}
+      .cb-pop-cost small{display:block;font-family:var(--font-body);font-weight:800;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+      .cb-pop-actions{display:flex;gap:8px;margin-top:11px}
+      .cb-pop-yes{flex:1;border:none;background:#00c853;color:#03240f;font-weight:900;font-size:13.5px;border-radius:9px;padding:10px 12px;min-height:42px;cursor:pointer}
+      .cb-pop-yes:hover{filter:brightness(1.1)}
+      .cb-pop-no{flex:1;border:1px solid var(--input-edge);background:#232038;color:#FF8A94;font-weight:800;font-size:13.5px;border-radius:9px;padding:10px 12px;min-height:42px;cursor:pointer}
+      .cb-pop-no:hover{background:#2B2447}
+      @media (prefers-reduced-motion: reduce){ .cb-pop{animation:none} .cb-pop.leaving{animation:none;opacity:0} }
       @media (max-width:820px){ .cb-section{margin:4px 8px 16px;padding:14px} .cb-start{flex:1 1 100%} }
 
       /* ---------- 5. BLACKJACK — curved emerald felt table ---------- */
@@ -2546,7 +2587,7 @@
                 <div class="cb-head">
                   <div>
                     <div class="cb-title">Case Battles</div>
-                    <div class="cb-sub">Build a case lineup, out-unbox the bots across every round — highest total loot takes the whole pot.</div>
+                    <div class="cb-sub">Build a case lineup, out-unbox the bots — or challenge a real online player in real-time PvP. Highest total loot takes the whole pot.</div>
                   </div>
                   <span class="cb-badge">PVP / BOT BATTLE</span>
                 </div>
@@ -2556,7 +2597,13 @@
                     <div class="cb-modes">
                       <button type="button" class="cb-mode active" data-cbmode="1v1">1v1 <small>You vs. 1 Bot</small></button>
                       <button type="button" class="cb-mode" data-cbmode="1v1v1">1v1v1 <small>3-Way Free-For-All</small></button>
+                      <button type="button" class="cb-mode" data-cbmode="pvp">1v1 PvP <small>Challenge an online player</small></button>
                     </div>
+                  </div>
+                  <div class="cb-row" id="cbPvpPanel" style="display:none">
+                    <span class="cb-label">Challenge Player <small>live — from Firebase presence</small></span>
+                    <select class="cb-select" id="cbTargetSelect" aria-label="Choose an online player to challenge"></select>
+                    <div class="cb-pvp-hint" id="cbPvpHint">Pick a player (or Open Lobby), build your lineup, then Send Challenge — your entry Coins are held in the battle room until they accept.</div>
                   </div>
                   <div class="cb-row">
                     <span class="cb-label">Case Lineup <small id="cbRoundCount">(0 / 4 rounds)</small></span>
@@ -2567,6 +2614,15 @@
                     <div class="cb-total">Total Entry Cost <b class="num" id="cbTotalCost">0.00 Coins</b></div>
                     <button type="button" class="action-btn cb-start" id="cbStart" disabled>START BATTLE</button>
                   </div>
+                </div>
+                <div class="cb-wait" id="cbWaitPanel" style="display:none">
+                  <div class="cb-wait-t">Waiting for <b id="cbWaitName">a challenger</b> to accept&hellip;</div>
+                  <div class="cb-wait-s">Your entry Coins are held in the battle room. If they decline or you cancel, the full entry is refunded to your balance.</div>
+                  <button type="button" class="cb-cancel" id="cbCancelChallenge">CANCEL CHALLENGE</button>
+                </div>
+                <div class="cb-open" id="cbOpenStrip" style="display:none">
+                  <span class="cb-label">Live Open Battles <small>waiting for a challenger</small></span>
+                  <div class="cb-open-list" id="cbOpenList"></div>
                 </div>
                 <div class="cb-arena" id="cbArena" style="display:none">
                   <div class="cb-round-bar">Round <b class="num" id="cbRoundNow">1</b> of <b class="num" id="cbRoundTotal">1</b> &middot; <span id="cbRoundCase"></span></div>
@@ -3737,6 +3793,7 @@
 
     <div class="toast-zone" id="toastZone"></div>
     <div id="adminReqPopups" aria-live="polite"></div>
+    <div id="cbInvitePopups" aria-live="polite"></div>
     <script>
     'use strict';
     /* ==================== SITE UPDATES / CHANGELOG ====================
@@ -3748,6 +3805,11 @@
        localStorage under apex_updates_seen). Admin-added entries are
        stored on top of this list under apex_custom_updates. */
     const SITE_UPDATES = [
+      { version: '1.13.0', date: '2026-11-30', category: 'NEW', title: 'Case Battles — Real-Time PvP', changes: [
+        'Case Battles go live PvP: challenge any online player 1v1 — or open an Open Lobby battle anyone online can join — right from the Case Battles setup bar. Results are pre-rolled and synced through Firebase, so both screens spin and land on the exact same items in lockstep.',
+        'Challenges land as a pinned bottom-right invite card showing the cases and entry cost: Accept & Join deducts your entry and drops both players straight into the split-lane arena, Decline refunds the host in full, and the host can Cancel while waiting for a full refund.',
+        'Winner takes all, paid automatically: the combined loot value of both players is credited to the winner behind a one-time payout lock so the pot can never pay twice, and finished battle rooms clean themselves up.'
+      ]},
       { version: '1.12.0', date: '2026-11-30', category: 'NEW', title: 'Case Battles + Blackjack Table Layout', changes: [
         'Case Battles arrive in Case Unbox: build a lineup of up to 4 cases (Starter Box, Cyber Vault, Apex Royal Case), face Apex Bots 1v1 or in a 3-way free-for-all, and the highest total loot takes the whole pot — every player\'s unboxed value, winner takes all.',
         'Blackjack table re-dealt to real casino positions: Dealer top-center above the "Blackjack pays 3 to 2" arc, your hand bottom-center above the betting circle, split hands side-by-side, the result banner in the open felt between the hands, and the discard tray and APEX SHOE clear in their corners.',
@@ -4503,6 +4565,7 @@
           allUsersMap = snap.val() || {};
           updateOnlineCounters();
           try { renderLeaderboard(); } catch(e){}
+          try { if (typeof cbRefreshTargets === 'function') cbRefreshTargets(); } catch(e){}
           try { if (typeof renderMgrList === 'function' && isAdmin()) renderMgrList(); } catch(e){}
           try { if (typeof renderRstList === 'function' && isAdmin()) renderRstList(); } catch(e){}
         });
@@ -4515,6 +4578,7 @@
           presenceMap = snap.val() || {};
           updateOnlineCounters();
           try { renderLeaderboard(); } catch(e){}
+          try { if (typeof cbRefreshTargets === 'function') cbRefreshTargets(); } catch(e){}
           try { if (typeof renderMgrList === 'function' && isAdmin()) renderMgrList(); } catch(e){}
           try { if (typeof renderRstList === 'function' && isAdmin()) renderRstList(); } catch(e){}
         });
@@ -4588,6 +4652,14 @@
           try { if (typeof renderAdminRequests === 'function') renderAdminRequests(); } catch(e){}
           try { if (typeof syncAdminRequestPopups === 'function') syncAdminRequestPopups(); } catch(e){}
           try { if (typeof checkMyRequestUpdates === 'function') checkMyRequestUpdates(adminRequestsMap); } catch(e){}
+        });
+      } catch(e){}
+      /* Case Battles PvP — /caseBattles feeds the challenge invite
+         popups, the Live Open Battles strip, the host's waiting state
+         and the synchronized arena start for both players. */
+      try {
+        dbOnValue(dbRef(db, 'caseBattles'), function(snap){
+          try { if (typeof cbOnBattlesSnapshot === 'function') cbOnBattlesSnapshot(snap.val() || {}); } catch(e){}
         });
       } catch(e){}
       /* Empty states show immediately if no data has arrived yet. */
@@ -5449,6 +5521,10 @@
          pinned across navigation — re-sync on every view change so a
          pending card is always present, never timed out. */
       try { if (typeof syncAdminRequestPopups === 'function') syncAdminRequestPopups(); } catch(e){}
+      /* Case Battle invites are pinned bottom-right too — re-sync on
+         navigation, and keep the PvP target list fresh on the Cases view. */
+      try { if (typeof cbSyncInvites === 'function') cbSyncInvites(); } catch(e){}
+      try { if (name === 'cases' && typeof cbRefreshTargets === 'function') cbRefreshTargets(); } catch(e){}
       window.scrollTo({ top:0, behavior:'smooth' });
     }
     document.querySelectorAll('[data-game]').forEach(tab => {
@@ -8491,8 +8567,15 @@
     const CB_BOT_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EDE9FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1" fill="#EDE9FF"/><circle cx="9" cy="14" r="1.2" fill="#EDE9FF"/><circle cx="15" cy="14" r="1.2" fill="#EDE9FF"/><path d="M9.5 17.5h5"/></svg>';
     const CB_CROWN = '<svg width="42" height="42" viewBox="0 0 24 24" fill="rgba(255,184,0,.18)" stroke="#FFB800" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M4 17l-1.2-9L8 12l4-7.5L16 12l5.2-4L20 17z"/></svg>';
     const cbState = { mode:'1v1', lineup:[], running:false };
+    /* PvP session state (in-memory only — the battle rooms themselves
+       live in Firebase /caseBattles): the room I'm hosting and waiting
+       on, the room currently animating in my arena, and the set of
+       rooms whose arena I have already started (never twice). */
+    const cbPvp = { waitingId:null, activeId:null, started:{} };
+    function cbBusy(){ return cbState.running || !!cbPvp.waitingId; }
     function cbTotalCost(){ return cbState.lineup.reduce((a, c) => a + c.price, 0); }
     function cbRenderSetup(){
+      const busy = cbBusy();
       $('cbTotalCost').textContent = fmt(cbTotalCost()) + ' Coins';
       $('cbRoundCount').textContent = '(' + cbState.lineup.length + ' / 4 rounds)';
       const lin = $('cbLineup'); lin.innerHTML = '';
@@ -8503,10 +8586,10 @@
         const chip = document.createElement('div');
         chip.className = 'cb-chip';
         chip.innerHTML = CB_CASE_ICON + '<span class="cb-chip-n">' + escHtml(c.name) + '</span><span class="cb-chip-p num">' + fmt(c.price) + '</span>' +
-          (cbState.running ? '' : '<button type="button" class="cb-chip-x" aria-label="Remove ' + escHtml(c.name) + ' from the lineup">&times;</button>');
+          (busy ? '' : '<button type="button" class="cb-chip-x" aria-label="Remove ' + escHtml(c.name) + ' from the lineup">&times;</button>');
         const x = chip.querySelector('.cb-chip-x');
         if (x) x.addEventListener('click', () => {
-          if (cbState.running) return;
+          if (cbBusy()) return;
           cbState.lineup.splice(i, 1);
           Sound.click();
           cbRenderSetup();
@@ -8518,10 +8601,10 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'cb-add';
-        b.disabled = cbState.running || cbState.lineup.length >= 4;
+        b.disabled = busy || cbState.lineup.length >= 4;
         b.innerHTML = '+ Add Case &middot; ' + escHtml(c.name) + ' <span class="num">' + fmt(c.price) + ' Coins</span>';
         b.addEventListener('click', () => {
-          if (cbState.running || cbState.lineup.length >= 4) return;
+          if (cbBusy() || cbState.lineup.length >= 4) return;
           cbState.lineup.push(c);
           Sound.click();
           cbRenderSetup();
@@ -8529,17 +8612,23 @@
         addRow.appendChild(b);
       });
       const start = $('cbStart');
-      start.disabled = cbState.running || !cbState.lineup.length;
-      start.textContent = cbState.lineup.length ? 'START BATTLE · ' + fmt(cbTotalCost()) + ' Coins' : 'START BATTLE';
+      start.disabled = busy || !cbState.lineup.length;
+      start.textContent = !cbState.lineup.length ? 'START BATTLE'
+        : cbState.mode === 'pvp' ? 'SEND CHALLENGE · ' + fmt(cbTotalCost()) + ' Coins'
+        : 'START BATTLE · ' + fmt(cbTotalCost()) + ' Coins';
       document.querySelectorAll('.cb-mode').forEach(m => {
         m.classList.toggle('active', m.getAttribute('data-cbmode') === cbState.mode);
-        m.disabled = cbState.running;
+        m.disabled = busy;
       });
+      const pvPanel = $('cbPvpPanel');
+      if (pvPanel) pvPanel.style.display = cbState.mode === 'pvp' ? '' : 'none';
+      const pvSel = $('cbTargetSelect');
+      if (pvSel) pvSel.disabled = busy;
     }
     function cbBuildPlayers(){
       const players = [{ name: myDisplayName(), you: true, total: 0 }];
       const bots = cbState.mode === '1v1v1' ? 2 : 1;
-      for (let i = 0; i < bots; i++) players.push({ name: 'Apex Bot #' + (i + 1), you: false, total: 0 });
+      for (let i = 0; i < bots; i++) players.push({ name: 'Apex Bot #' + (i + 1), you: false, bot: true, total: 0 });
       return players;
     }
     function cbBuildLanes(players){
@@ -8557,17 +8646,22 @@
         wrap.appendChild(lane);
         const av = $('cbAv' + i);
         if (p.you){ paintAvatarEl(av, S.customAvatar); }
-        else { av.style.background = 'linear-gradient(150deg,#3B1D78,#6D5DF6)'; av.innerHTML = CB_BOT_ICON; }
+        else if (p.avatarUrl){ av.innerHTML = '<img src="' + escHtml(p.avatarUrl) + '" alt="" referrerpolicy="no-referrer" />'; }
+        else if (p.bot){ av.style.background = 'linear-gradient(150deg,#3B1D78,#6D5DF6)'; av.innerHTML = CB_BOT_ICON; }
+        else { av.style.background = 'linear-gradient(150deg,#3B1D78,#6D5DF6)'; av.textContent = (p.name || 'P').charAt(0).toUpperCase(); }
       });
     }
-    function cbSpinRound(players, roundIdx, done){
-      const c = cbState.lineup[roundIdx];
+    function cbSpinRound(players, roundIdx, done, fixed, caseObj){
+      const c = caseObj || cbState.lineup[roundIdx];
       $('cbRoundNow').textContent = String(roundIdx + 1);
       $('cbRoundCase').textContent = c.name + ' · ' + fmt(c.price) + ' Coins';
       const WIN_AT = 30, TOTAL = 38;
       const lanes = players.map((p, i) => {
-        const winItem = weightedItem(c);
-        const value = Math.floor(c.price * winItem.mult * 100) / 100;
+        /* PvP passes `fixed` — the pre-rolled shared results from
+           Firebase — so both players' reels land on the exact same
+           items. Bot battles roll locally with weightedItem(). */
+        const winItem = fixed ? fixed[i].item : weightedItem(c);
+        const value = fixed ? fixed[i].value : Math.floor(c.price * winItem.mult * 100) / 100;
         const track = $('cbTrack' + i);
         track.style.transition = 'none';
         track.style.transform = 'translateX(0px)';
@@ -8629,7 +8723,7 @@
       cbRenderSetup();
     }
     function cbStartBattle(){
-      if (cbState.running || !cbState.lineup.length) return;
+      if (cbBusy() || !cbState.lineup.length) return;
       const entry = cbTotalCost();
       const placed = placeBet(entry, 'Case Battles', null);
       if (placed === false) return;
@@ -8654,19 +8748,452 @@
     }
     document.querySelectorAll('.cb-mode').forEach(m => {
       m.addEventListener('click', () => {
-        if (cbState.running) return;
+        if (cbBusy()) return;
         cbState.mode = m.getAttribute('data-cbmode');
         Sound.click();
+        if (cbState.mode === 'pvp') cbRefreshTargets();
         cbRenderSetup();
       });
     });
-    $('cbStart').addEventListener('click', () => { Sound.click(); cbStartBattle(); });
+    $('cbStart').addEventListener('click', () => {
+      Sound.click();
+      if (cbState.mode === 'pvp') cbSendChallenge();
+      else cbStartBattle();
+    });
     $('cbAgain').addEventListener('click', () => {
       Sound.click();
       $('cbArena').style.display = 'none';
       $('caseBattles').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     cbRenderSetup();
+
+    /* ==================== CASE BATTLES — REAL-TIME PvP ================
+       1v1 battles against real online players, synced through Firebase
+       Realtime Database /caseBattles/{battleId}. The host's entry is
+       deducted through placeBet() and held in the room; the exact item
+       index + Coin value of EVERY round for BOTH players is pre-rolled
+       at creation and stored on the room (preRolledResults + results),
+       so when the challenger accepts, both browsers spin the shared
+       results and land on identical items in lockstep. Accept also
+       funnels through placeBet(); the room's waiting → active flip is
+       claimed with a transaction so only one challenger can ever join.
+       Decline refunds the host's balance via transaction and deletes
+       the room; the host can Cancel while waiting for a local refund.
+       At the end the winner's client claims the pot behind the
+       payoutClaimed transaction flag (false → true exactly once), so
+       the combined loot of both players is credited exactly once, and
+       the finished room is removed after a short delay. Demo / signed-
+       out sessions keep bot battles; PvP needs a real Firebase login. */
+    var caseBattlesMap = {};
+    function cbAsArray(x){
+      if (Array.isArray(x)) return x;
+      if (x && typeof x === 'object') return Object.keys(x).sort((a, b) => (+a) - (+b)).map(k => x[k]);
+      return [];
+    }
+    function cbCaseById(id){ return CASES.find(c => c.id === id) || null; }
+    function cbRoomCases(room){ return cbAsArray(room.cases).map(cbCaseById).filter(Boolean); }
+    function cbRoomCaseNames(room){ return cbRoomCases(room).map(c => c.name).join(' · ') || 'No cases'; }
+    function cbPreRoll(lineup){
+      return lineup.map(c => {
+        const roll = () => { const it = weightedItem(c); return { i: c.items.indexOf(it), v: Math.floor(c.price * it.mult * 100) / 100 }; };
+        return { p1: roll(), p2: roll() };
+      });
+    }
+    function cbPvpAvailable(){ return !!(db && dbRef && dbPush && dbSet && currentUser && !currentUser.isDemo); }
+    function cbRefundLocal(entry){
+      if (!(entry > 0)) return;
+      S.balance = Math.round((S.balance + entry) * 100) / 100;
+      saveUserData();
+      refreshWallet();
+    }
+    /* Adopt a Firebase-side balance that is HIGHER than the local one
+       (e.g. a decline refund credited by the other player's client) —
+       never lowers the local balance, so it cannot eat a live bet. */
+    async function cbReconcileBalance(){
+      if (!db || !dbRef || !dbGet || !currentUser || currentUser.isDemo) return;
+      try {
+        const snap = await dbGet(dbRef(db, 'users/' + currentUser.uid + '/balance'));
+        const bal = snap && typeof snap.val === 'function' ? +snap.val() : NaN;
+        if (!isNaN(bal) && bal > S.balance + 0.001){
+          S.balance = Math.round(bal * 100) / 100;
+          saveUserData();
+          refreshWallet();
+        }
+      } catch(e){}
+    }
+    /* Live dropdown of online players from /users + /presence (the
+       same unified presence picture as the leaderboard), excluding
+       yourself and banned accounts, plus the Open Lobby option. */
+    function cbRefreshTargets(){
+      const sel = $('cbTargetSelect');
+      if (!sel) return;
+      const prev = sel.value;
+      const online = [];
+      try {
+        Object.keys(allUsersMap || {}).forEach(uid => {
+          if (currentUser && uid === currentUser.uid) return;
+          const u = allUsersMap[uid];
+          if (!u || typeof u !== 'object' || u.banned === true) return;
+          if (isUserOnline({ uid: uid, online: u.online, lastSeen: u.lastSeen })) online.push({ uid: uid, name: u.username || 'Player' });
+        });
+      } catch(e){}
+      online.sort((a, b) => a.name.localeCompare(b.name));
+      let html = '<option value="open">Open Lobby — any online player can join</option>';
+      online.forEach(p => { html += '<option value="' + escHtml(p.uid) + '">' + escHtml(p.name) + ' — online now</option>'; });
+      sel.innerHTML = html;
+      if (prev && (prev === 'open' || online.some(p => p.uid === prev))) sel.value = prev;
+      const hint = $('cbPvpHint');
+      if (hint) hint.textContent = online.length
+        ? online.length + ' player' + (online.length === 1 ? '' : 's') + ' online now. Pick one (or Open Lobby), build your lineup, then Send Challenge — your entry Coins are held in the battle room until they accept.'
+        : 'Nobody else is online right now — pick Open Lobby and any online player can join from the Live Open Battles strip, or wait for a friend to sign in.';
+    }
+    async function cbSendChallenge(){
+      if (cbBusy() || !cbState.lineup.length) return;
+      if (!currentUser){ openAuthModal(); toast('Sign in with Google to challenge a player.', 'gold'); return; }
+      if (!cbPvpAvailable()){ toast('Real-time PvP needs a live Firebase connection — bot battles still work in the demo.', 'red'); Sound.thud(); return; }
+      const sel = $('cbTargetSelect');
+      const targetVal = sel ? sel.value : 'open';
+      const isOpen = !targetVal || targetVal === 'open';
+      let targetName = 'Open Lobby';
+      if (!isOpen){
+        const rec = (allUsersMap || {})[targetVal];
+        targetName = (rec && rec.username) || 'Player';
+      }
+      const entry = cbTotalCost();
+      const placed = placeBet(entry, 'Case Battles', null);
+      if (placed === false) return;
+      const results = cbPreRoll(cbState.lineup);
+      const room = {
+        hostUid: currentUser.uid,
+        hostName: myDisplayName(),
+        hostAvatar: myPhotoUrlForDb(),
+        targetUid: isOpen ? null : targetVal,
+        targetName: isOpen ? '' : targetName,
+        cases: cbState.lineup.map(c => c.id),
+        entryCost: entry,
+        status: 'waiting',
+        preRolledResults: results,
+        results: results,
+        payoutClaimed: false,
+        createdAt: dbServerTimestamp ? dbServerTimestamp() : Date.now()
+      };
+      let ref = null;
+      try {
+        ref = dbPush(dbRef(db, 'caseBattles'));
+        await dbSet(ref, room);
+      } catch(e){
+        /* The room never landed — hand the held entry straight back. */
+        cbRefundLocal(entry);
+        toast('Could not create the battle room — entry refunded.', 'red');
+        Sound.thud();
+        return;
+      }
+      cbPvp.waitingId = ref.key;
+      /* If the host's tab dies while waiting, the room dies with it
+         instead of stranding a challenge nobody can answer. */
+      try { if (dbOnDisconnect) dbOnDisconnect(ref).remove(); } catch(e){}
+      $('cbWaitName').textContent = isOpen ? 'any online player' : targetName;
+      $('cbWaitPanel').style.display = '';
+      cbRenderSetup();
+      toast('Challenge sent to ' + (isOpen ? 'the Open Lobby' : targetName) + ' — waiting for them to accept.', 'gold');
+      Sound.pop();
+    }
+    async function cbCancelChallenge(){
+      const id = cbPvp.waitingId;
+      if (!id) return;
+      const room = caseBattlesMap[id];
+      cbPvp.waitingId = null;
+      $('cbWaitPanel').style.display = 'none';
+      cbRenderSetup();
+      if (room && room.status === 'waiting' && currentUser && room.hostUid === currentUser.uid){
+        const entry = Math.round((+room.entryCost || 0) * 100) / 100;
+        try { if (dbOnDisconnect && dbRef) dbOnDisconnect(dbRef(db, 'caseBattles/' + id)).cancel(); } catch(e){}
+        try { if (dbRemove) await dbRemove(dbRef(db, 'caseBattles/' + id)); } catch(e){}
+        cbRefundLocal(entry);
+        toast('Challenge cancelled — ' + fmt(entry) + ' Coins refunded.', 'gold');
+      }
+    }
+    async function cbAcceptBattle(id){
+      const room = caseBattlesMap[id];
+      if (!room || room.status !== 'waiting') return;
+      if (!currentUser){ openAuthModal(); toast('Sign in with Google to join a Case Battle.', 'gold'); return; }
+      if (!cbPvpAvailable()){ toast('PvP battles need a live Firebase connection.', 'red'); return; }
+      if (room.hostUid === currentUser.uid){ toast('That is your own battle — it is waiting for a challenger.', 'gold'); return; }
+      if (cbBusy() || cbPvp.activeId) return;
+      const entry = Math.round((+room.entryCost || 0) * 100) / 100;
+      const placed = placeBet(entry, 'Case Battles', null);
+      if (placed === false) return;
+      /* Claim the room atomically: only the first accepter flips
+         waiting → active; any other claim aborts and refunds. */
+      let claimed = false;
+      if (dbRunTransaction){
+        try {
+          const res = await dbRunTransaction(dbRef(db, 'caseBattles/' + id + '/status'), cur => cur === 'waiting' ? 'active' : undefined);
+          claimed = !!(res && res.committed);
+        } catch(e){}
+      }
+      if (!claimed){
+        cbRefundLocal(entry);
+        toast('That battle was just taken by another player — entry refunded.', 'red');
+        Sound.thud();
+        return;
+      }
+      try {
+        await dbUpdate(dbRef(db, 'caseBattles/' + id), {
+          challengerUid: currentUser.uid,
+          challengerName: myDisplayName(),
+          challengerAvatar: myPhotoUrlForDb(),
+          startedAt: dbServerTimestamp ? dbServerTimestamp() : Date.now()
+        });
+      } catch(e){}
+      dismissCbInvite(id);
+      showView('cases');
+      setTimeout(() => { const el = $('caseBattles'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+      toast('Battle accepted — good luck!', 'green');
+      Sound.pop();
+    }
+    async function cbDeclineBattle(id){
+      const room = caseBattlesMap[id];
+      dismissCbInvite(id);
+      if (!room || room.status !== 'waiting' || !db || !dbRef) return;
+      const entry = Math.round((+room.entryCost || 0) * 100) / 100;
+      try { await dbUpdate(dbRef(db, 'caseBattles/' + id), { status: 'declined', declinedAt: dbServerTimestamp ? dbServerTimestamp() : Date.now() }); } catch(e){}
+      /* Refund the host's held entry straight into their Firebase
+         Coin balance, then delete the room (the host's client sees
+         the declined status flash first and reconciles its balance). */
+      if (entry > 0 && room.hostUid && dbRunTransaction){
+        try { await dbRunTransaction(dbRef(db, 'users/' + room.hostUid + '/balance'), cur => Math.round(((+cur || 0) + entry) * 100) / 100); } catch(e){}
+      }
+      setTimeout(() => { try { if (dbRemove) dbRemove(dbRef(db, 'caseBattles/' + id)); } catch(e){} }, 700);
+      toast('Challenge declined — ' + (room.hostName || 'the host') + ' was refunded ' + fmt(entry) + ' Coins.', 'gold');
+      Sound.click();
+    }
+    /* ---------- Invite popups (pinned bottom-right, never timed) ---------- */
+    var cbInviteSeen = {};
+    function cbSyncInvites(){
+      const wrap = $('cbInvitePopups');
+      if (!wrap) return;
+      if (!currentUser || currentUser.isDemo){
+        if (wrap.children.length) wrap.innerHTML = '';
+        cbInviteSeen = {};
+        return;
+      }
+      const myUid = currentUser.uid;
+      const keep = {};
+      Object.keys(caseBattlesMap).forEach(id => {
+        const r = caseBattlesMap[id];
+        if (r && r.status === 'waiting' && r.targetUid === myUid && r.hostUid !== myUid) keep[id] = true;
+      });
+      Array.prototype.slice.call(wrap.children).forEach(card => {
+        const cid = card.getAttribute('data-cb-invite');
+        if (cid && !keep[cid]) dismissCbInvite(cid);
+      });
+      Object.keys(keep).forEach(id => {
+        if (cbInviteSeen[id]){
+          /* Still challenged = still pinned; re-pin if the card was
+             ever lost from the DOM. */
+          if (!wrap.querySelector('[data-cb-invite="' + id + '"]')) wrap.appendChild(buildCbInvite(caseBattlesMap[id], id));
+          return;
+        }
+        cbInviteSeen[id] = true;
+        wrap.appendChild(buildCbInvite(caseBattlesMap[id], id));
+        try { Sound.chime(2); } catch(e){}
+      });
+    }
+    function buildCbInvite(room, id){
+      const card = document.createElement('div');
+      card.className = 'cb-pop';
+      card.setAttribute('data-cb-invite', id);
+      const entry = Math.round((+room.entryCost || 0) * 100) / 100;
+      card.innerHTML =
+        '<div class="cb-pop-head">⚔️ CASE BATTLE CHALLENGE</div>' +
+        '<div class="cb-pop-body">' +
+          lbAvatarHTML({ username: room.hostName || 'Player', photoUrl: room.hostAvatar || '' }, 'lb-av') +
+          '<div class="cb-pop-main"><div class="cb-pop-from">from <b>' + escHtml(room.hostName || 'Player') + '</b></div>' +
+          '<div class="cb-pop-cases">' + escHtml(cbRoomCaseNames(room)) + '</div>' +
+          '<div class="cb-pop-cost num"><small>Entry Cost</small>' + fmt(entry) + ' Coins</div></div></div>' +
+        '<div class="cb-pop-actions">' +
+          '<button type="button" class="cb-pop-yes" data-cb-accept="' + escHtml(id) + '">Accept &amp; Join</button>' +
+          '<button type="button" class="cb-pop-no" data-cb-decline="' + escHtml(id) + '">Decline</button>' +
+        '</div>';
+      return card;
+    }
+    function dismissCbInvite(id){
+      const wrap = $('cbInvitePopups');
+      if (!wrap) return;
+      const card = wrap.querySelector('[data-cb-invite="' + id + '"]');
+      delete cbInviteSeen[id];
+      if (!card || card.classList.contains('leaving')) return;
+      card.classList.add('leaving');
+      setTimeout(() => { if (card.parentNode) card.parentNode.removeChild(card); }, 280);
+    }
+    /* ---------- Live Open Battles strip ---------- */
+    function cbRenderOpenStrip(){
+      const strip = $('cbOpenStrip'), list = $('cbOpenList');
+      if (!strip || !list) return;
+      const myUid = currentUser && !currentUser.isDemo ? currentUser.uid : null;
+      const rows = Object.keys(caseBattlesMap).map(id => ({ id: id, room: caseBattlesMap[id] }))
+        .filter(x => x.room && x.room.status === 'waiting' && x.room.hostUid !== myUid && (!x.room.targetUid || x.room.targetUid === myUid))
+        .sort((a, b) => (+a.room.createdAt || 0) - (+b.room.createdAt || 0));
+      if (!rows.length){ strip.style.display = 'none'; list.innerHTML = ''; return; }
+      strip.style.display = '';
+      list.innerHTML = '';
+      rows.forEach(x => {
+        const r = x.room;
+        const entry = Math.round((+r.entryCost || 0) * 100) / 100;
+        const card = document.createElement('div');
+        card.className = 'cb-open-card';
+        card.innerHTML =
+          '<span class="cb-avatar">' + (r.hostAvatar ? '<img src="' + escHtml(r.hostAvatar) + '" alt="" referrerpolicy="no-referrer" />' : escHtml((r.hostName || 'P').charAt(0).toUpperCase())) + '</span>' +
+          '<span class="cb-open-info"><b>' + escHtml(r.hostName || 'Player') + '</b>' + (r.targetUid ? ' challenged you' : ' · Open Lobby') + '<br />' +
+          escHtml(cbRoomCaseNames(r)) + ' · <span class="cb-open-cost num">' + fmt(entry) + ' Coins</span></span>' +
+          '<button type="button" class="cb-join" data-cb-join="' + escHtml(x.id) + '">JOIN</button>';
+        list.appendChild(card);
+      });
+    }
+    /* ---------- Snapshot driver: invites, strip, host state, arena ---------- */
+    function cbOnBattlesSnapshot(val){
+      caseBattlesMap = val || {};
+      try { cbSyncInvites(); } catch(e){}
+      try { cbRenderOpenStrip(); } catch(e){}
+      try { cbWatchMyBattles(); } catch(e){}
+    }
+    function cbWatchMyBattles(){
+      if (!currentUser || currentUser.isDemo) return;
+      const myUid = currentUser.uid;
+      if (cbPvp.waitingId){
+        const wid = cbPvp.waitingId;
+        const room = caseBattlesMap[wid];
+        if (!room){
+          cbPvp.waitingId = null;
+          $('cbWaitPanel').style.display = 'none';
+          cbRenderSetup();
+          cbReconcileBalance();
+          toast('Your Case Battle challenge ended — any held entry has been refunded.', 'gold');
+        } else if (room.status === 'declined'){
+          cbPvp.waitingId = null;
+          $('cbWaitPanel').style.display = 'none';
+          cbRenderSetup();
+          cbReconcileBalance();
+          toast('Your Case Battle challenge was declined — entry refunded.', 'red');
+          Sound.thud();
+        } else if (room.status === 'active'){
+          cbPvp.waitingId = null;
+          $('cbWaitPanel').style.display = 'none';
+          try { if (dbOnDisconnect && dbRef) dbOnDisconnect(dbRef(db, 'caseBattles/' + wid)).cancel(); } catch(e){}
+        }
+      }
+      /* The moment a battle I'm in flips to active (with a challenger
+         attached), both clients start the same arena off the shared
+         pre-rolled results — started{} guarantees it fires once. */
+      Object.keys(caseBattlesMap).forEach(id => {
+        const room = caseBattlesMap[id];
+        if (!room || room.status !== 'active' || !room.challengerUid) return;
+        if (room.hostUid !== myUid && room.challengerUid !== myUid) return;
+        if (cbPvp.started[id] || cbPvp.activeId || cbState.running) return;
+        cbPvp.started[id] = true;
+        cbStartPvpArena(id, room);
+      });
+    }
+    function cbStartPvpArena(id, room){
+      cbPvp.activeId = id;
+      cbState.running = true;
+      cbRenderSetup();
+      const lineup = cbRoomCases(room);
+      const myUid = currentUser ? currentUser.uid : '';
+      const players = [
+        { name: room.hostName || 'Host', you: room.hostUid === myUid, avatarUrl: room.hostAvatar || '', total: 0 },
+        { name: room.challengerName || 'Challenger', you: room.challengerUid === myUid, avatarUrl: room.challengerAvatar || '', total: 0 }
+      ];
+      showView('cases');
+      $('cbArena').style.display = '';
+      $('cbWinner').style.display = 'none';
+      $('cbAgain').style.display = 'none';
+      $('cbRoundTotal').textContent = String(lineup.length);
+      cbBuildLanes(players);
+      setTimeout(() => { const el = $('cbArena'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 90);
+      const results = cbAsArray(room.results).length ? cbAsArray(room.results) : cbAsArray(room.preRolledResults);
+      let round = 0;
+      const next = () => {
+        if (round < lineup.length){
+          const c = lineup[round];
+          const res = results[round] || {};
+          const fixed = [res.p1, res.p2].map(r => {
+            const rr = r || {};
+            const item = c.items[typeof rr.i === 'number' ? rr.i : 0] || c.items[0];
+            return { item: item, value: Math.round((+rr.v || 0) * 100) / 100 };
+          });
+          cbSpinRound(players, round, () => { round++; next(); }, fixed, c);
+        } else {
+          cbPvpFinish(id, room, players);
+        }
+      };
+      setTimeout(next, 500);
+    }
+    async function cbPvpFinish(id, room, players){
+      cbState.running = false;
+      cbPvp.activeId = null;
+      const entry = Math.round((+room.entryCost || 0) * 100) / 100;
+      let winIdx = 0;
+      players.forEach((p, i) => { if (p.total > players[winIdx].total) winIdx = i; });
+      const winner = players[winIdx];
+      const pot = Math.round(players.reduce((a, p) => a + p.total, 0) * 100) / 100;
+      const laneEl = $('cbLane' + winIdx);
+      if (laneEl) laneEl.classList.add('winner');
+      const winBox = $('cbWinner');
+      winBox.style.display = '';
+      winBox.innerHTML = CB_CROWN + '<div class="cb-win-t">WINNER!</div>' +
+        '<div class="cb-win-s">' + escHtml(winner.name) + (winner.you ? ' — you take the whole pot: ' : ' takes the whole pot: ') +
+        '<b class="num">' + fmt(pot) + ' Coins</b></div>';
+      $('cbAgain').style.display = '';
+      cbRenderSetup();
+      const winnerUid = winIdx === 0 ? room.hostUid : room.challengerUid;
+      try {
+        if (db && dbRef && dbUpdate) dbUpdate(dbRef(db, 'caseBattles/' + id), { status: 'finished', winnerUid: winnerUid, finishedAt: dbServerTimestamp ? dbServerTimestamp() : Date.now() });
+      } catch(e){}
+      if (winner.you){
+        /* Only the winner's client claims the pot, and the
+           payoutClaimed transaction flips false → true exactly once —
+           the combined loot of both players can never be paid twice. */
+        let claimed = false;
+        if (db && dbRef && dbRunTransaction){
+          try {
+            const res = await dbRunTransaction(dbRef(db, 'caseBattles/' + id + '/payoutClaimed'), cur => cur ? undefined : true);
+            claimed = !!(res && res.committed);
+          } catch(e){}
+        }
+        if (claimed){
+          settle(pot, entry, 'Case Battles');
+          Sound.coinCascade(true);
+          toast('You won the Case Battle! +' + fmt(pot) + ' Coins', 'gold');
+        }
+      } else {
+        settle(0, entry, 'Case Battles');
+        Sound.thud();
+        toast(winner.name + ' won the Case Battle and took ' + fmt(pot) + ' Coins.', 'red');
+      }
+      /* Clean up the finished battle room after a short delay. */
+      setTimeout(() => { try { if (db && dbRef && dbRemove) dbRemove(dbRef(db, 'caseBattles/' + id)); } catch(e){} }, 20000);
+    }
+    (function(){
+      const wrap = $('cbInvitePopups');
+      if (wrap) wrap.addEventListener('click', e => {
+        const a = e.target && e.target.closest ? e.target.closest('[data-cb-accept]') : null;
+        if (a){ cbAcceptBattle(a.getAttribute('data-cb-accept')); return; }
+        const d = e.target && e.target.closest ? e.target.closest('[data-cb-decline]') : null;
+        if (d) cbDeclineBattle(d.getAttribute('data-cb-decline'));
+      });
+      const list = $('cbOpenList');
+      if (list) list.addEventListener('click', e => {
+        const j = e.target && e.target.closest ? e.target.closest('[data-cb-join]') : null;
+        if (j) cbAcceptBattle(j.getAttribute('data-cb-join'));
+      });
+      const cancel = $('cbCancelChallenge');
+      if (cancel) cancel.addEventListener('click', () => { Sound.click(); cbCancelChallenge(); });
+      const sel = $('cbTargetSelect');
+      if (sel) sel.addEventListener('change', () => Sound.click());
+    })();
+    cbRefreshTargets();
 
     /* ==================== BLACKJACK ====================
        Real-casino rules on a shuffled 6-deck shoe (312 cards, cut-card
