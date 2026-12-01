@@ -1744,8 +1744,11 @@
       .cb-lane{position:relative;background:rgba(10,8,20,.72);border:1.5px solid var(--input-edge);border-radius:14px;padding:11px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
       .cb-lane.you{border-color:rgba(109,93,246,.65)}
       .cb-lane.winner{border-color:var(--gold);box-shadow:0 0 26px rgba(255,184,0,.45),inset 0 0 24px rgba(255,184,0,.1)}
-      .cb-lane.winner::after{content:"WINNER!";position:absolute;top:10px;right:-30px;transform:rotate(38deg);background:linear-gradient(150deg,#FFE9A8,#FFB800);color:#3A2700;font-family:var(--font-disp);font-weight:700;font-size:10.5px;letter-spacing:.14em;padding:4px 34px;box-shadow:0 4px 12px rgba(0,0,0,.45);z-index:4}
-      .cb-lane-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+      .cb-lane.tied{border-color:#38BDF8;box-shadow:0 0 26px rgba(56,189,248,.4),inset 0 0 24px rgba(56,189,248,.1)}
+      .cb-lane-head{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+      .cb-win-badge{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;font-family:var(--font-disp);font-weight:700;font-size:10px;letter-spacing:.08em;line-height:1;padding:5px 9px;border-radius:999px;white-space:nowrap}
+      .cb-win-badge.winner{background:linear-gradient(150deg,#FFE9A8,#FFB800);color:#3A2700;box-shadow:0 3px 10px rgba(255,184,0,.35)}
+      .cb-win-badge.tied{background:linear-gradient(150deg,#BAE6FD,#38BDF8);color:#082F49;box-shadow:0 3px 10px rgba(56,189,248,.35)}
       .cb-avatar{flex:0 0 auto;width:36px;height:36px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:15px;color:#fff;border:2px solid rgba(255,255,255,.25)}
       .cb-avatar img{width:100%;height:100%;object-fit:cover}
       .cb-pname{font-weight:800;font-size:13.5px;line-height:1.2;word-break:break-word}
@@ -1762,6 +1765,9 @@
       .cb-landed b{color:var(--text)}
       .cb-win-tile{box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(255,184,0,.75)!important}
       .cb-winner{margin-top:14px;text-align:center;background:linear-gradient(160deg,rgba(255,184,0,.16),rgba(255,184,0,.05));border:1.5px solid var(--gold);border-radius:14px;padding:16px 14px;box-shadow:0 0 28px rgba(255,184,0,.3)}
+      .cb-winner.tie{background:linear-gradient(160deg,rgba(56,189,248,.16),rgba(109,93,246,.08));border-color:#38BDF8;box-shadow:0 0 28px rgba(56,189,248,.3)}
+      .cb-winner.tie .cb-win-t{color:#7DD3FC;text-shadow:0 0 20px rgba(56,189,248,.5)}
+      .cb-winner.tie .cb-win-s b{color:#7DD3FC}
       .cb-win-t{font-family:var(--font-disp);font-weight:700;font-size:26px;letter-spacing:.06em;color:var(--gold);text-shadow:0 0 20px rgba(255,184,0,.5);margin-top:4px}
       .cb-win-s{font-size:13.5px;color:var(--text);margin-top:3px}
       .cb-win-s b{color:var(--gold)}
@@ -8640,6 +8646,7 @@
         lane.innerHTML =
           '<div class="cb-lane-head"><span class="cb-avatar" id="cbAv' + i + '"></span>' +
           '<span class="cb-pname">' + escHtml(p.name) + (p.you ? ' <small>(You)</small>' : '') + '</span>' +
+          '<span class="cb-win-badge" id="cbBadge' + i + '" style="display:none"></span>' +
           '<span class="cb-loot">Total Loot <b class="num" id="cbLoot' + i + '">0.00 Coins</b></span></div>' +
           '<div class="cb-reel"><div class="cb-needle"></div><div class="reel-track" id="cbTrack' + i + '"></div></div>' +
           '<div class="cb-landed" id="cbLanded' + i + '">Waiting for Round 1&hellip;</div>';
@@ -8698,26 +8705,70 @@
         }, 4450);
       }); });
     }
+    /* Inline lane badge — sits next to the username on the LEFT of the
+       lane header, never over the TOTAL LOOT readout on the right. */
+    function cbMarkLane(i, isTie){
+      const lane = $('cbLane' + i);
+      if (lane) lane.classList.add(isTie ? 'tied' : 'winner');
+      const badge = $('cbBadge' + i);
+      if (badge){
+        badge.className = 'cb-win-badge ' + (isTie ? 'tied' : 'winner');
+        badge.textContent = isTie ? '🤝 TIED' : '👑 WINNER';
+        badge.style.display = '';
+      }
+    }
+    /* Exact-tie detection: totals are kept rounded to cents, so an
+       exact tie is an exact equality on the rounded total. Returns the
+       highest total, every index tied at it, and the combined pot. */
+    function cbOutcome(players){
+      const rounded = players.map(p => Math.round((+p.total || 0) * 100) / 100);
+      const maxTotal = rounded.length ? Math.max.apply(null, rounded) : 0;
+      const tiedIdx = [];
+      rounded.forEach((t, i) => { if (t === maxTotal) tiedIdx.push(i); });
+      const pot = Math.round(players.reduce((a, p) => a + (+p.total || 0), 0) * 100) / 100;
+      return { maxTotal: maxTotal, tiedIdx: tiedIdx, isTie: tiedIdx.length > 1, pot: pot };
+    }
     function cbFinish(players, entry){
       cbState.running = false;
-      let winIdx = 0;
-      players.forEach((p, i) => { if (p.total > players[winIdx].total) winIdx = i; });
-      const winner = players[winIdx];
-      const pot = Math.round(players.reduce((a, p) => a + p.total, 0) * 100) / 100;
-      $('cbLane' + winIdx).classList.add('winner');
+      const out = cbOutcome(players);
+      const pot = out.pot;
       const winBox = $('cbWinner');
       winBox.style.display = '';
-      winBox.innerHTML = CB_CROWN + '<div class="cb-win-t">WINNER!</div>' +
-        '<div class="cb-win-s">' + escHtml(winner.name) + (winner.you ? ' — you take the whole pot: ' : ' takes the whole pot: ') +
-        '<b class="num">' + fmt(pot) + ' Coins</b></div>';
-      if (winner.you){
-        settle(pot, entry, 'Case Battles');
-        Sound.coinCascade(true);
-        toast('You won the Case Battle! +' + fmt(pot) + ' Coins', 'gold');
+      if (out.isTie){
+        /* Exact tie at the top: split the combined pot evenly among
+           every tied player — never hand the whole pot to Player 1. */
+        const share = Math.round((pot / out.tiedIdx.length) * 100) / 100;
+        out.tiedIdx.forEach(i => cbMarkLane(i, true));
+        winBox.className = 'cb-winner tie';
+        winBox.innerHTML = '<div class="cb-win-t">🤝 TIE! SPLIT POT</div>' +
+          '<div class="cb-win-s">Tied at <b class="num">' + fmt(out.maxTotal) + ' Coins</b> — each player receives <b class="num">' + fmt(share) + ' Coins</b>!</div>';
+        const youTied = out.tiedIdx.some(i => players[i].you);
+        if (youTied){
+          settle(share, entry, 'Case Battles');
+          Sound.coinCascade(true);
+          toast('Tie! Split pot — you receive +' + fmt(share) + ' Coins', 'gold');
+        } else {
+          settle(0, entry, 'Case Battles');
+          Sound.thud();
+          toast('Tied battle — the tied players split the pot of ' + fmt(pot) + ' Coins.', 'gold');
+        }
       } else {
-        settle(0, entry, 'Case Battles');
-        Sound.thud();
-        toast(winner.name + ' won the Case Battle and took ' + fmt(pot) + ' Coins.', 'red');
+        const winIdx = out.tiedIdx[0];
+        const winner = players[winIdx];
+        cbMarkLane(winIdx, false);
+        winBox.className = 'cb-winner';
+        winBox.innerHTML = CB_CROWN + '<div class="cb-win-t">WINNER!</div>' +
+          '<div class="cb-win-s">' + escHtml(winner.name) + (winner.you ? ' — you take the whole pot: ' : ' takes the whole pot: ') +
+          '<b class="num">' + fmt(pot) + ' Coins</b></div>';
+        if (winner.you){
+          settle(pot, entry, 'Case Battles');
+          Sound.coinCascade(true);
+          toast('You won the Case Battle! +' + fmt(pot) + ' Coins', 'gold');
+        } else {
+          settle(0, entry, 'Case Battles');
+          Sound.thud();
+          toast(winner.name + ' won the Case Battle and took ' + fmt(pot) + ' Coins.', 'red');
+        }
       }
       $('cbAgain').style.display = '';
       cbRenderSetup();
@@ -9134,19 +9185,56 @@
       cbState.running = false;
       cbPvp.activeId = null;
       const entry = Math.round((+room.entryCost || 0) * 100) / 100;
-      let winIdx = 0;
-      players.forEach((p, i) => { if (p.total > players[winIdx].total) winIdx = i; });
-      const winner = players[winIdx];
-      const pot = Math.round(players.reduce((a, p) => a + p.total, 0) * 100) / 100;
-      const laneEl = $('cbLane' + winIdx);
-      if (laneEl) laneEl.classList.add('winner');
+      const out = cbOutcome(players);
+      const pot = out.pot;
       const winBox = $('cbWinner');
       winBox.style.display = '';
+      $('cbAgain').style.display = '';
+      cbRenderSetup();
+      if (out.isTie){
+        /* Exact tie: split the combined pot evenly. Each tied player's
+           own client claims ONLY its own share behind a per-player
+           transaction flag (tieClaims/{uid} false → true exactly once),
+           so each half is credited in Firebase exactly once and neither
+           player can claim the other player's half or the full pot. */
+        const share = Math.round((pot / out.tiedIdx.length) * 100) / 100;
+        out.tiedIdx.forEach(i => cbMarkLane(i, true));
+        winBox.className = 'cb-winner tie';
+        winBox.innerHTML = '<div class="cb-win-t">🤝 TIE! SPLIT POT</div>' +
+          '<div class="cb-win-s">Tied at <b class="num">' + fmt(out.maxTotal) + ' Coins</b> — each player receives <b class="num">' + fmt(share) + ' Coins</b>!</div>';
+        const tiedUids = out.tiedIdx.map(i => i === 0 ? room.hostUid : room.challengerUid).filter(Boolean);
+        try {
+          if (db && dbRef && dbUpdate) dbUpdate(dbRef(db, 'caseBattles/' + id), { status: 'finished', winnerUid: null, tied: true, tiedUids: tiedUids, splitShare: share, finishedAt: dbServerTimestamp ? dbServerTimestamp() : Date.now() });
+        } catch(e){}
+        const myIdx = players.findIndex(p => p.you);
+        const youTied = myIdx >= 0 && out.tiedIdx.indexOf(myIdx) !== -1;
+        if (youTied && currentUser){
+          let claimed = false;
+          if (db && dbRef && dbRunTransaction){
+            try {
+              const res = await dbRunTransaction(dbRef(db, 'caseBattles/' + id + '/tieClaims/' + currentUser.uid), cur => cur ? undefined : true);
+              claimed = !!(res && res.committed);
+            } catch(e){}
+          }
+          if (claimed){
+            settle(share, entry, 'Case Battles');
+            Sound.coinCascade(true);
+            toast('Tie! Split pot — you receive +' + fmt(share) + ' Coins', 'gold');
+          }
+        } else if (!youTied){
+          settle(0, entry, 'Case Battles');
+          Sound.thud();
+        }
+        setTimeout(() => { try { if (db && dbRef && dbRemove) dbRemove(dbRef(db, 'caseBattles/' + id)); } catch(e){} }, 20000);
+        return;
+      }
+      const winIdx = out.tiedIdx[0];
+      const winner = players[winIdx];
+      cbMarkLane(winIdx, false);
+      winBox.className = 'cb-winner';
       winBox.innerHTML = CB_CROWN + '<div class="cb-win-t">WINNER!</div>' +
         '<div class="cb-win-s">' + escHtml(winner.name) + (winner.you ? ' — you take the whole pot: ' : ' takes the whole pot: ') +
         '<b class="num">' + fmt(pot) + ' Coins</b></div>';
-      $('cbAgain').style.display = '';
-      cbRenderSetup();
       const winnerUid = winIdx === 0 ? room.hostUid : room.challengerUid;
       try {
         if (db && dbRef && dbUpdate) dbUpdate(dbRef(db, 'caseBattles/' + id), { status: 'finished', winnerUid: winnerUid, finishedAt: dbServerTimestamp ? dbServerTimestamp() : Date.now() });
