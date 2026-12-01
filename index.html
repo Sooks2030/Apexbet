@@ -1645,6 +1645,112 @@
         .dt-dragon{width:min(200px,78%)}
         .dt-tower{padding:16px 11px 12px}
       }
+
+      /* ================================================================
+         CASINO STAGE UPGRADES — Mines / Crash / Plinko / Case Unbox /
+         Blackjack / Baccarat / Roulette ONLY.
+         Apex Olympus, Chicken and Dragon Tower are intentionally NOT
+         referenced anywhere below and remain 100% untouched.
+         All betting math, payouts and X-Ray hooks are unchanged —
+         this block is presentation only.
+         ================================================================ */
+
+      /* ---------- 1. MINES — Stake-style slate polish ---------- */
+      #view-mines .stage{background:#0f212e;background-image:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(56,189,248,.08),transparent 60%);border-color:#213743}
+      .mines-pillbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:rgba(15,33,46,.92);border:1px solid #2f4553;border-radius:99px;padding:7px 10px;box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);width:min(480px,100%)}
+      .mines-pillbar .mp{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-disp);font-weight:700;font-size:12.5px;padding:4px 11px;border-radius:99px;background:#213743;color:#b1bad3;border:1px solid #2f4553;white-space:nowrap}
+      .mines-pillbar .mp b{color:#fff}
+      .mines-pillbar .mp.cur b{color:#00e701;text-shadow:0 0 10px rgba(0,231,1,.6)}
+      .mines-pillbar .mp.next b{color:#38bdf8;text-shadow:0 0 10px rgba(56,189,248,.55)}
+      .mines-pillbar .mp.pay b{color:#FFD34D}
+      #view-mines .tile{background:linear-gradient(180deg,#2f4553 0%,#2a3f4d 78%,#213743 100%);border:1px solid #3d5564;border-bottom:4px solid #213743;border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 10px rgba(0,0,0,.35);transition:transform .13s ease,box-shadow .15s ease,filter .15s ease}
+      #view-mines .tile:not(:disabled):hover{filter:brightness(1.22);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 18px rgba(0,0,0,.45),0 0 14px rgba(56,189,248,.28)}
+      #view-mines .tile.revealed{background:#0f212e;border-color:rgba(0,231,1,.55);border-bottom-color:#08141d;box-shadow:inset 0 2px 10px rgba(0,0,0,.65),0 0 14px rgba(0,231,1,.22)}
+      #view-mines .tile.revealed svg{filter:drop-shadow(0 0 9px rgba(0,231,1,.85)) drop-shadow(0 0 16px rgba(56,189,248,.4))}
+      #view-mines .tile.mine-hit{background:#3a1d24;border-color:#ff4d5e;border-bottom-color:#20090e;box-shadow:0 0 24px rgba(255,77,94,.55),inset 0 2px 10px rgba(0,0,0,.6)}
+      #view-mines .tile.mine-hit svg{filter:drop-shadow(0 0 10px rgba(255,77,94,.95))}
+      #view-mines .tile.mine-shown,#view-mines .tile.gem-dim{background:#0f212e;border-color:#213743;border-bottom-color:#08141d}
+      /* Admin X-Ray mine preview must stay visible over the new tile art */
+      #view-mines .tile.peek-mine{box-shadow:inset 0 0 0 3px rgba(255,77,94,.95),inset 0 0 16px rgba(255,77,94,.5)}
+
+      /* ---------- 2. CRASH — midnight telemetry stage ---------- */
+      #view-crash .stage{background:#070d1f;background-image:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(56,189,248,.07),transparent 60%);border-color:#16263f}
+      #view-crash .crash-history{padding:14px 16px 4px;flex-wrap:nowrap;overflow:hidden}
+      #view-crash .crash-wrap{background:radial-gradient(ellipse 120% 100% at 50% 100%,#0b1830 0%,#070d1f 70%);border-top:1px solid rgba(56,189,248,.12)}
+      #view-crash .crash-mult{font-size:clamp(52px,8vw,84px);font-weight:800;letter-spacing:.01em;color:#fff;text-shadow:0 0 18px rgba(155,81,224,.85),0 0 46px rgba(56,189,248,.5)}
+      #view-crash .crash-mult.cashed{color:#00e701;text-shadow:0 0 20px rgba(0,231,1,.9),0 0 52px rgba(0,231,1,.45)}
+      #view-crash .crash-mult.crashed{color:#ff4d5e;font-size:clamp(28px,5vw,52px);text-shadow:0 0 20px rgba(255,77,94,.9),0 0 52px rgba(255,77,94,.5);animation:crashShake .45s ease}
+      @keyframes crashShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px) rotate(-1deg)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+      .crash-flash{position:absolute;inset:0;background:radial-gradient(circle at 62% 38%,rgba(255,120,60,.55),rgba(255,77,94,.25) 42%,transparent 72%);opacity:0;pointer-events:none;z-index:2}
+      .crash-flash.go{animation:crashFlash .55s ease-out}
+      @keyframes crashFlash{0%{opacity:1}100%{opacity:0}}
+      @media (prefers-reduced-motion: reduce){#view-crash .crash-mult.crashed{animation:none}.crash-flash.go{animation:none}}
+
+      /* ---------- 3. PLINKO — slate stage (peg/bucket art is canvas) ---------- */
+      #view-plinko .stage{background:linear-gradient(180deg,#16222e 0%,#0f212e 55%,#0b1826 100%);border-color:#213743}
+      #view-plinko .plinko-wrap{padding:14px 10px 10px}
+
+      /* ---------- 4. CASE UNBOX — luxury metallic spinner ---------- */
+      #view-cases .reel-window{background:linear-gradient(180deg,#23232b 0%,#101016 12%,#17171f 88%,#0a0a0f 100%);border:1.5px solid #3f3f4d;border-radius:14px;height:168px;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -14px 28px rgba(0,0,0,.65),inset 0 14px 28px rgba(0,0,0,.55),0 14px 34px rgba(0,0,0,.5)}
+      #view-cases .reel-window::before{background:linear-gradient(90deg,rgba(8,8,12,.96),transparent)}
+      #view-cases .reel-window::after{background:linear-gradient(-90deg,rgba(8,8,12,.96),transparent)}
+      #view-cases .reel-pointer{width:3px;background:linear-gradient(180deg,#FFE9A8,#FFB800 30%,#FFB800 70%,#FFE9A8);box-shadow:0 0 18px rgba(255,184,0,.95),0 0 42px rgba(255,184,0,.45)}
+      #view-cases .reel-pointer::before{border-top-color:#FFD34D;filter:drop-shadow(0 0 6px rgba(255,184,0,.9))}
+      #view-cases .reel-pointer::after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);border:8px solid transparent;border-bottom:10px solid #FFD34D;filter:drop-shadow(0 0 6px rgba(255,184,0,.9))}
+      #view-cases .reel-item{position:relative;background:linear-gradient(165deg,#1d1d26,#12121a);border:1px solid #33333f;border-top:none;border-radius:11px;overflow:hidden}
+      #view-cases .reel-item::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--rar,#8d86b8);box-shadow:0 0 12px var(--rar,#8d86b8)}
+      #view-cases .reel-item::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 50% 88%,var(--rarg,rgba(141,134,184,.16)),transparent 70%);pointer-events:none}
+      #view-cases .reel-item.r-common{--rar:#4C8DFF;--rarg:rgba(76,141,255,.22);border-bottom:4px solid #4C8DFF}
+      #view-cases .reel-item.r-rare{--rar:#9B51E0;--rarg:rgba(155,81,224,.26);border-bottom:4px solid #9B51E0}
+      #view-cases .reel-item.r-epic{--rar:#E84393;--rarg:rgba(232,67,147,.26);border-bottom:4px solid #E84393}
+      #view-cases .reel-item.r-legendary{--rar:#FFB800;--rarg:rgba(255,184,0,.3);border-bottom:4px solid #FFB800;background:linear-gradient(160deg,#3A2A05,#1c1503)}
+      #view-cases .case-result .rw{text-shadow:0 0 22px rgba(255,184,0,.35)}
+
+      /* ---------- 5. BLACKJACK — curved emerald felt table ---------- */
+      #view-blackjack .bj-table{background:radial-gradient(ellipse 130% 95% at 50% -10%,#065f46 0%,#064e3b 52%,#04382a 100%);border:14px solid #1e1410;border-radius:26px;box-shadow:inset 0 0 0 2px rgba(255,184,0,.55),inset 0 0 60px rgba(0,0,0,.45),0 18px 44px rgba(0,0,0,.5)}
+      #view-blackjack .bj-table::before{inset:20px;border-color:rgba(255,215,130,.4)}
+      #view-blackjack .bj-felt-text{color:rgba(255,232,170,.4);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+      .bj-arc{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(560px,92%);pointer-events:none;z-index:1;opacity:.5}
+      .bj-arc text{font-family:var(--font-disp);font-weight:700;fill:rgba(255,232,170,.85);letter-spacing:.32em}
+      .bj-discard{position:absolute;top:14px;left:16px;width:52px;height:64px;border-radius:7px;background:linear-gradient(150deg,rgba(20,20,26,.9),rgba(8,8,12,.9));border:1px solid rgba(255,215,130,.45);box-shadow:inset 0 0 0 3px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-family:var(--font-disp);font-weight:700;font-size:9px;color:rgba(255,232,170,.8);letter-spacing:.08em;text-align:center;line-height:1.35;z-index:3}
+      #view-blackjack .bj-shoe{background:linear-gradient(150deg,#4b4b58,#1c1c24 55%,#33333f);border-color:rgba(255,215,130,.7);color:#FFE9A8;box-shadow:0 8px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 3px rgba(0,0,0,.45)}
+      #view-blackjack .bj-hand-label{color:rgba(255,244,214,.85)}
+      #view-blackjack .bj-spot{border-color:rgba(255,232,170,.95);background:radial-gradient(circle,rgba(255,232,170,.13) 0%,rgba(255,232,170,.03) 62%,transparent 72%)}
+
+      /* ---------- 6. BACCARAT — crimson VIP table ---------- */
+      #view-baccarat .bac-table{background:radial-gradient(ellipse 130% 95% at 50% -10%,#7f1d2e 0%,#4c0519 55%,#2b0310 100%);border:14px solid #170b08;border-radius:26px;box-shadow:inset 0 0 0 2px rgba(255,184,0,.6),inset 0 0 0 7px rgba(23,11,8,.9),inset 0 0 0 9px rgba(255,184,0,.35),inset 0 0 64px rgba(0,0,0,.5),0 18px 44px rgba(0,0,0,.5)}
+      #view-baccarat .bac-table::before{inset:22px;border:1.5px solid rgba(255,215,130,.5);border-radius:16px}
+      #view-baccarat .bac-hand-zone{background:rgba(20,4,10,.5);border-radius:14px}
+      #view-baccarat .bac-hand-zone.player{border:2px solid rgba(255,215,130,.85);box-shadow:inset 0 0 0 3px rgba(76,141,255,.28),inset 0 0 26px rgba(59,130,246,.14),0 0 16px rgba(255,184,0,.2)}
+      #view-baccarat .bac-hand-zone.banker{border:2px solid rgba(255,215,130,.85);box-shadow:inset 0 0 0 3px rgba(220,38,38,.3),inset 0 0 26px rgba(220,38,38,.16),0 0 16px rgba(255,184,0,.2)}
+      #view-baccarat .bac-score{width:42px;height:42px;font-size:19px;background:radial-gradient(circle at 35% 30%,#FFE9A8,#B45309);border:2px solid #FFE9A8;color:#2A1800;box-shadow:0 4px 12px rgba(0,0,0,.5),0 0 14px rgba(255,184,0,.45)}
+      #view-baccarat .bac-score.win{background:radial-gradient(circle at 35% 30%,#B6FF9E,#00c701);border-color:#B6FF9E;color:#03170a}
+      #view-baccarat .bac-spot{border-width:3px}
+      #view-baccarat .bac-spot-wrap.player .bac-spot{border-color:#FFD34D;box-shadow:0 0 0 3px rgba(59,130,246,.4),0 0 22px rgba(59,130,246,.35),inset 0 0 26px rgba(59,130,246,.16)}
+      #view-baccarat .bac-spot-wrap.tie .bac-spot{border-color:#FFD34D;box-shadow:0 0 0 3px rgba(0,231,1,.32),0 0 22px rgba(0,231,1,.3),inset 0 0 26px rgba(0,231,1,.12)}
+      #view-baccarat .bac-spot-wrap.banker .bac-spot{border-color:#FFD34D;box-shadow:0 0 0 3px rgba(220,38,38,.42),0 0 22px rgba(220,38,38,.35),inset 0 0 26px rgba(220,38,38,.16)}
+      #view-baccarat .bac-spot-txt{font-size:13px}
+      #view-baccarat .bac-spot-txt small{font-size:11px;color:#FFE9A8}
+
+      /* ---------- 7. ROULETTE — wooden wheel + green felt grid ---------- */
+      #view-roulette .roulette-stage{background:radial-gradient(ellipse 120% 80% at 50% 0%,#123528 0%,#0b2019 60%,#081711 100%);border-color:#1e1410}
+      #view-roulette .roulette-cam-viewport{background:radial-gradient(circle at 50% 42%,#3a2417 0%,#241610 46%,#170b08 78%);border:3px solid #8a6a35;box-shadow:inset 0 0 0 3px #1e1410,inset 0 0 44px rgba(0,0,0,.65),0 14px 34px rgba(0,0,0,.5)}
+      #view-roulette #rouWheelSvg{filter:drop-shadow(0 14px 30px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(255,184,0,.14))}
+      #view-roulette .roulette-board{background:linear-gradient(180deg,#065f46,#064e3b);border:10px solid #1e1410;border-radius:16px;padding:10px;box-shadow:inset 0 0 0 2px rgba(255,215,130,.5),inset 0 0 34px rgba(0,0,0,.4)}
+      #view-roulette .rou-cell{border-color:rgba(255,244,214,.4);background:rgba(4,40,28,.55)}
+      #view-roulette .rou-cell.red{background:radial-gradient(circle at 50% 32%,#D92640,#8F1226 78%)}
+      #view-roulette .rou-cell.black{background:radial-gradient(circle at 50% 32%,#2B2739,#0D0B16 78%)}
+      #view-roulette .rou-cell.zero{background:radial-gradient(circle at 50% 32%,#12B76A,#046C3E 78%)}
+      #view-roulette .rou-cell.outside{background:rgba(4,40,28,.72);color:#FFE9A8}
+      #view-roulette .rou-cell.win-flash{position:relative}
+      #view-roulette .rou-cell.win-flash::after{content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3C4,#FFB800 65%,#B45309);border:2px solid #FFE9A8;box-shadow:0 0 14px rgba(255,184,0,.95),0 3px 6px rgba(0,0,0,.5);z-index:4;pointer-events:none}
+      #view-roulette .rou-cell .cell-chip{box-shadow:0 4px 10px rgba(0,0,0,.65),0 0 0 2px rgba(255,255,255,.25)}
+      @media (max-width:820px){
+        #view-blackjack .bj-table,#view-baccarat .bac-table{border-width:9px;border-radius:20px}
+        #view-roulette .roulette-board{border-width:7px;padding:7px}
+        .bj-arc{display:none}
+        .bj-discard{width:44px;height:54px;font-size:8px}
+      }
     </style>
   </head>
   <body>
@@ -2207,6 +2313,7 @@
               <div class="crash-history" id="crashHistory" aria-label="Recent crash points"></div>
               <div class="crash-wrap">
                 <canvas id="crashCanvas" width="900" height="340"></canvas>
+                <div class="crash-flash" id="crashFlash" aria-hidden="true"></div>
                 <div class="crash-overlay">
                   <div class="crash-status" id="crashStatus">Place your bet</div>
                   <div class="crash-mult num" id="crashMult">1.00×</div>
@@ -2254,6 +2361,11 @@
             </div>
             <div class="stage">
               <div class="mines-wrap" id="minesWrap">
+                <div class="mines-pillbar" id="minesPillBar" aria-live="polite">
+                  <span class="mp cur">Multiplier <b class="num" id="minesPillMult">1.00×</b></span>
+                  <span class="mp next">Next tile <b class="num" id="minesPillNext">—</b></span>
+                  <span class="mp pay">Payout <b class="num" id="minesPillPay">—</b></span>
+                </div>
                 <div class="mines-grid" id="minesGrid" role="grid" aria-label="Mines board"></div>
                 <div class="mines-legend">
                   <span><span class="dotg"></span> Gem — safe tile</span>
@@ -2392,6 +2504,15 @@
             </div>
             <div class="stage bj-table" id="bjTable">
               <div class="bj-shoe" aria-hidden="true">APEX<br />SHOE</div>
+              <div class="bj-discard" aria-hidden="true">DISCARD<br />TRAY</div>
+              <svg class="bj-arc" viewBox="0 0 560 190" aria-hidden="true">
+                <defs>
+                  <path id="bjArcTop" d="M 40 168 A 265 265 0 0 1 520 168" />
+                  <path id="bjArcBot" d="M 90 178 A 215 215 0 0 1 470 178" />
+                </defs>
+                <text font-size="19"><textPath href="#bjArcTop" startOffset="50%" text-anchor="middle">BLACKJACK PAYS 3 TO 2</textPath></text>
+                <text font-size="12.5"><textPath href="#bjArcBot" startOffset="50%" text-anchor="middle">DEALER MUST STAND ON ALL 17s</textPath></text>
+              </svg>
               <div class="bj-felt-text" aria-hidden="true">Blackjack pays 3 to 2<br />Dealer stands on all 17s</div>
               <div class="bj-hand-zone">
                 <div class="bj-hand-label">Dealer <span class="bj-total num" id="bjDealerTotal">—</span></div>
@@ -7435,32 +7556,85 @@
       const { w, h } = sizeCrashCanvas();
       const ctx = crashCtx;
       ctx.clearRect(0,0,w,h);
-      ctx.strokeStyle = 'rgba(109,93,246,.09)'; ctx.lineWidth = 1;
-      for (let gx = 0; gx < w; gx += 56){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,h); ctx.stroke(); }
-      for (let gy = 0; gy < h; gy += 56){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(w,gy); ctx.stroke(); }
+      /* Midnight-navy telemetry backdrop */
+      const bg = ctx.createLinearGradient(0,0,0,h);
+      bg.addColorStop(0,'#0a1428'); bg.addColorStop(1,'#060b1a');
+      ctx.fillStyle = bg; ctx.fillRect(0,0,w,h);
+      const padL = 46, padB = 18, padT = 16, padR = 22;
+      const pts0 = crash.pts;
+      const mMax0 = Math.max(2.2, (crash.mult || 1) * 1.12);
+      const Y0 = m => h - padB - (Math.log(Math.max(m,1)) / Math.log(mMax0)) * (h - padB - padT);
+      /* Grid lines */
+      ctx.strokeStyle = 'rgba(56,189,248,.10)'; ctx.lineWidth = 1;
+      for (let gx = padL; gx < w; gx += 56){ ctx.beginPath(); ctx.moveTo(gx,padT); ctx.lineTo(gx,h-padB); ctx.stroke(); }
+      for (let gy = padT; gy < h - padB; gy += 44){ ctx.beginPath(); ctx.moveTo(padL,gy); ctx.lineTo(w-padR,gy); ctx.stroke(); }
+      /* Y-axis multiplier markers */
+      ctx.font = '700 11px "Chakra Petch", sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      [1.5, 2.0, 5.0, 10.0].forEach(mk => {
+        if (mk >= mMax0) return;
+        const yy = Y0(mk);
+        ctx.strokeStyle = 'rgba(155,81,224,.28)'; ctx.setLineDash([4,5]);
+        ctx.beginPath(); ctx.moveTo(padL,yy); ctx.lineTo(w-padR,yy); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(183,168,255,.85)';
+        ctx.fillText(mk.toFixed(1) + 'x', padL - 7, yy);
+      });
       const pts = crash.pts;
       if (pts.length < 2) return;
-      const padL = 14, padB = 16, padT = 14, padR = 14;
       const tMax = Math.max(pts[pts.length-1].t, 6);
-      const mMax = Math.max(2.2, crash.mult * 1.12);
+      const mMax = mMax0;
       const X = t => padL + (t / tMax) * (w - padL - padR);
       const Y = m => h - padB - (Math.log(m) / Math.log(mMax)) * (h - padB - padT);
+      const lineCol = crash.state === 'crashed' ? '#FF4D5E' : crash.state === 'cashed' ? '#00E701' : '#a855f7';
+      /* Gradient fill underneath the curve */
       ctx.beginPath();
       pts.forEach((p,i) => i === 0 ? ctx.moveTo(X(p.t), Y(p.m)) : ctx.lineTo(X(p.t), Y(p.m)));
-      const lineCol = crash.state === 'crashed' ? '#FF4D5E' : crash.state === 'cashed' ? '#00E701' : '#9B51E0';
+      ctx.lineTo(X(pts[pts.length-1].t), h - padB); ctx.lineTo(X(pts[0].t), h - padB); ctx.closePath();
+      const fg = ctx.createLinearGradient(0,padT,0,h-padB);
+      if (crash.state === 'crashed'){ fg.addColorStop(0,'rgba(255,77,94,.30)'); fg.addColorStop(1,'rgba(255,77,94,.02)'); }
+      else if (crash.state === 'cashed'){ fg.addColorStop(0,'rgba(0,231,1,.28)'); fg.addColorStop(1,'rgba(0,231,1,.02)'); }
+      else { fg.addColorStop(0,'rgba(168,85,247,.34)'); fg.addColorStop(.6,'rgba(56,189,248,.14)'); fg.addColorStop(1,'rgba(56,189,248,.02)'); }
+      ctx.fillStyle = fg; ctx.fill();
+      /* Glowing exponential curve */
+      ctx.beginPath();
+      pts.forEach((p,i) => i === 0 ? ctx.moveTo(X(p.t), Y(p.m)) : ctx.lineTo(X(p.t), Y(p.m)));
       ctx.strokeStyle = lineCol;
-      ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      ctx.shadowColor = '#FFB800'; ctx.shadowBlur = 12;
+      ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.shadowColor = lineCol; ctx.shadowBlur = 14;
       ctx.stroke();
       ctx.shadowBlur = 0;
-      ctx.lineTo(X(pts[pts.length-1].t), h - padB); ctx.lineTo(X(0), h - padB); ctx.closePath();
-      ctx.fillStyle = crash.state === 'crashed' ? 'rgba(255,77,94,.06)' : 'rgba(109,93,246,.10)';
-      ctx.fill();
+      /* APEX Rocket riding the tip, with purple/cyan plasma trail */
       const last = pts[pts.length-1];
-      ctx.beginPath(); ctx.arc(X(last.t), Y(last.m), 5.5, 0, Math.PI*2);
-      ctx.fillStyle = '#FFB800'; ctx.fill();
-      ctx.beginPath(); ctx.arc(X(last.t), Y(last.m), 10, 0, Math.PI*2);
-      ctx.strokeStyle = '#FFB800'; ctx.lineWidth = 2; ctx.stroke();
+      const prev = pts[Math.max(0, pts.length-4)];
+      const tipX = X(last.t), tipY = Y(last.m);
+      const ang = Math.atan2(tipY - Y(prev.m), tipX - X(prev.t));
+      const trail = ctx.createLinearGradient(tipX - Math.cos(ang)*64, tipY - Math.sin(ang)*64, tipX, tipY);
+      trail.addColorStop(0,'rgba(56,189,248,0)'); trail.addColorStop(.55,'rgba(168,85,247,.5)'); trail.addColorStop(1,'rgba(56,189,248,.95)');
+      ctx.strokeStyle = trail; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(tipX - Math.cos(ang)*64, tipY - Math.sin(ang)*64); ctx.lineTo(tipX - Math.cos(ang)*12, tipY - Math.sin(ang)*12); ctx.stroke();
+      ctx.save();
+      ctx.translate(tipX, tipY); ctx.rotate(ang);
+      ctx.shadowColor = 'rgba(168,85,247,.9)'; ctx.shadowBlur = 12;
+      /* Flame */
+      ctx.beginPath(); ctx.moveTo(-11,0); ctx.lineTo(-19,-3.4); ctx.lineTo(-16.5,0); ctx.lineTo(-19,3.4); ctx.closePath();
+      ctx.fillStyle = '#38bdf8'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-11,0); ctx.lineTo(-15.5,-1.8); ctx.lineTo(-14,0); ctx.lineTo(-15.5,1.8); ctx.closePath();
+      ctx.fillStyle = '#FFD34D'; ctx.fill();
+      /* Fins */
+      ctx.fillStyle = '#a855f7';
+      ctx.beginPath(); ctx.moveTo(-6,-4); ctx.lineTo(-12,-10); ctx.lineTo(-11,-3); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-6,4); ctx.lineTo(-12,10); ctx.lineTo(-11,3); ctx.closePath(); ctx.fill();
+      /* Body — sleek silver teardrop pointing along the curve */
+      ctx.beginPath(); ctx.moveTo(15,0); ctx.quadraticCurveTo(6,-6.5,-10,-4.6); ctx.lineTo(-10,4.6); ctx.quadraticCurveTo(6,6.5,15,0); ctx.closePath();
+      const bodyG = ctx.createLinearGradient(0,-7,0,7);
+      bodyG.addColorStop(0,'#f4f6ff'); bodyG.addColorStop(.5,'#c7cdf5'); bodyG.addColorStop(1,'#7c83c9');
+      ctx.fillStyle = bodyG; ctx.fill();
+      ctx.shadowBlur = 0;
+      /* Window */
+      ctx.beginPath(); ctx.arc(4.5,0,2.9,0,Math.PI*2); ctx.fillStyle = '#38bdf8'; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = '#5b4bc4'; ctx.stroke();
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(tipX, tipY, 4.5, 0, Math.PI*2);
+      ctx.fillStyle = '#fff'; ctx.fill();
     }
     function drawCrashIdle(){
       if (!crash.running && crash.pts.length === 0){
@@ -7550,8 +7724,9 @@
       crash.mult = crash.point;
       crash.pts.push({ t: crash.pts[crash.pts.length-1].t + 0.15, m: crash.point });
       settle(0, crash.bet, 'Crash');
-      $('crashMult').textContent = fmtX(crash.point);
+      $('crashMult').textContent = 'CRASHED @ ' + fmtX(crash.point);
       $('crashMult').className = 'crash-mult num crashed';
+      const cf = $('crashFlash'); if (cf){ cf.classList.remove('go'); void cf.offsetWidth; cf.classList.add('go'); }
       $('crashStatus').textContent = 'Crashed';
       $('crashSub').innerHTML = 'Crashed at <b>' + fmtX(crash.point) + '</b> — bet lost';
       $('crashPotential').textContent = '0.00';
@@ -7568,8 +7743,8 @@
     window.addEventListener('resize', () => { drawCrashCurve(); });
 
     /* ==================== MINES ==================== */
-    const GEM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#00E701" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z" fill="rgba(0,231,1,.16)"/><path d="M2 9h20M12 21 8 9l2.5-6L14 9l-2 12"/></svg>';
-    const BOMB_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#FF4D5E" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="13.5" r="7" fill="rgba(255,77,94,.2)"/><path d="M14.5 7.5c.8-2 2.4-3.2 4.5-3.5"/><path d="M19.5 2.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#FF4D5E" stroke="none"/></svg>';
+    const GEM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round"><path d="M6.5 3h11L21 8.5 12 21 3 8.5z" fill="#0e3a2e" stroke="#00E701" stroke-width="1.4"/><path d="M3 8.5h18M12 21 8.2 8.5 10.4 3M12 21l3.8-12.5L13.6 3" stroke="#38bdf8" stroke-width="1.1"/><path d="M8.2 8.5 12 12.6l3.8-4.1" stroke="#00E701" stroke-width="1.1"/><path d="M7 5.2 8.6 6.8M16.4 5.4l-1.3 1.5" stroke="#a7f3d0" stroke-width="1.3" stroke-linecap="round"/></svg>';
+    const BOMB_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><circle cx="10.5" cy="14" r="6.8" fill="#2b0d13" stroke="#FF4D5E" stroke-width="1.5"/><circle cx="8.2" cy="11.4" r="2" fill="rgba(255,255,255,.28)"/><path d="M14.8 8.2c.7-2.1 2.3-3.4 4.6-3.9" stroke="#FFB800" stroke-width="1.6"/><path d="M20.6 1.6l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="#FFD34D"/><path d="M17.2 7.4l.35.95.95.35-.95.35-.35.95-.35-.95-.95-.35.95-.35z" fill="#FF8A3C"/></svg>';
     const mines = { active:false, bet:0, count:3, mineSet:new Set(), revealed:new Set(), over:false, hasCashedOut:false };
     function comb(n, k){
       if (k < 0 || k > n) return 0;
@@ -7601,6 +7776,10 @@
       const cur = minesMult(found, mines.count);
       $('minesGems').textContent = found;
       $('minesMult').textContent = fmtX(cur);
+      const pm = $('minesPillMult'), pn = $('minesPillNext'), pp = $('minesPillPay');
+      if (pm) pm.textContent = fmtX(cur);
+      if (pn) pn.textContent = (mines.active && !mines.over) ? fmtX(minesMult(found + 1, mines.count)) : '—';
+      if (pp) pp.textContent = (mines.active && !mines.over && found > 0) ? fmt(mines.bet * cur) + ' Coins' : '—';
       if (mines.active && !mines.over){
         const next = minesMult(found + 1, mines.count);
         $('minesNext').textContent = fmtX(next) + ' (' + fmt(mines.bet * next) + ')';
@@ -7654,6 +7833,7 @@
         wrap.classList.remove('shake'); void wrap.offsetWidth; wrap.classList.add('shake');
         Sound.thud();
         $('minesHint').textContent = 'Boom — that was a bomb. Hit BET to play again.';
+        updateMinesPanel();
         $('minesAction').textContent = 'BET'; $('minesAction').disabled = false;
         unlockMinesInputs();
         $('minesNext').textContent = '—';
@@ -7685,6 +7865,7 @@
       Sound.coinCascade(mult >= 5);
       toast((auto ? 'Board cleared! ' : 'Cashed out ') + fmt(payout) + ' Coins at ' + fmtX(mult), 'green');
       $('minesHint').textContent = 'Cashed out at ' + fmtX(mult) + '. Hit BET for a new board.';
+      updateMinesPanel();
       $('minesAction').textContent = 'BET'; $('minesAction').disabled = false;
       unlockMinesInputs();
       $('minesNext').textContent = '—';
@@ -7711,7 +7892,7 @@
         high:   [130, 65, 26, 9, 4, 2, 0.2, 0.2, 0.2, 0.2, 0.2, 2, 4, 9, 26, 65, 130],
       },
     };
-    const plinko = { rows:16, risk:'medium', balls:[], pegs:[], flash:new Map(), raf:0, running:false, buckets:null, spawnY:16 };
+    const plinko = { rows:16, risk:'medium', balls:[], pegs:[], flash:new Map(), pegFlash:new Map(), raf:0, running:false, buckets:null, spawnY:16 };
     const PW = 920, PH = 640;
     const pctx = $('plinkoCanvas').getContext('2d');
     function plinkoLayout(){
@@ -7740,13 +7921,52 @@
       if (m >= 0.5) return '#8A6D1F';
       return '#93333F';
     }
+    /* Bucket palette by position: cool indigo/violet at the centre
+       shifting out through magenta/orange to fiery red on the edges. */
+    function bucketColorAt(i, n){
+      const c = (n - 1) / 2;
+      const t = c === 0 ? 0 : Math.abs(i - c) / c;
+      const stops = [[0,'#5b5bd6'],[0.38,'#8b5cf6'],[0.62,'#d946ef'],[0.82,'#f97316'],[1,'#e8252c']];
+      const hx = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+      for (let s = 0; s < stops.length - 1; s++){
+        if (t <= stops[s+1][0]){
+          const f = (t - stops[s][0]) / (stops[s+1][0] - stops[s][0] || 1);
+          const a = hx(stops[s][1]), b = hx(stops[s+1][1]);
+          return 'rgb(' + a.map((v,k) => Math.round(v + (b[k]-v)*f)).join(',') + ')';
+        }
+      }
+      return '#e8252c';
+    }
+    function shadeColor(col, f){
+      const m = /rgb\((\d+),(\d+),(\d+)\)/.exec(col);
+      if (!m) return col;
+      return 'rgb(' + [1,2,3].map(k => Math.max(0, Math.min(255, Math.round(+m[k] * f)))).join(',') + ')';
+    }
     function drawPlinko(){
       plinkoLayout();
       const ctx = pctx;
       ctx.clearRect(0,0,PW,PH);
-      plinko.pegs.forEach(p => {
+      const pnow = performance.now();
+      plinko.pegs.forEach((p, pi) => {
+        /* Soft peg glow */
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 4, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(217,210,255,.13)'; ctx.fill();
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-        ctx.fillStyle = '#D9D2FF'; ctx.fill();
+        ctx.fillStyle = '#F4F1FF'; ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x - 1.6, p.y - 1.6, 1.7, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill();
+        /* Bounce pulse — expanding purple/cyan ring, fading over 300ms */
+        const pf = plinko.pegFlash.get(pi);
+        if (pf !== undefined){
+          const age = pnow - pf;
+          if (age < 300){
+            const pr = age / 300;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 3 + pr * 11, 0, Math.PI*2);
+            ctx.strokeStyle = 'rgba(168,85,247,' + (0.85 * (1 - pr)) + ')'; ctx.lineWidth = 2.4; ctx.stroke();
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 1.5 + pr * 6, 0, Math.PI*2);
+            ctx.strokeStyle = 'rgba(56,189,248,' + (0.7 * (1 - pr)) + ')'; ctx.lineWidth = 1.6; ctx.stroke();
+          } else plinko.pegFlash.delete(pi);
+        }
       });
       const table = PLINKO_TABLES[plinko.rows][plinko.risk];
       const B = plinko.buckets;
@@ -7758,23 +7978,47 @@
         const x = B.left + i * B.w;
         const fl = plinko.flash.get(i);
         const flashing = fl && now - fl < 420;
-        ctx.fillStyle = bucketColor(m);
-        ctx.globalAlpha = flashing ? 1 : 0.85;
-        const lift = flashing ? -5 : 0;
-        const r = 6, bx = x + 2, by = B.y + lift, bw2 = B.w - 4, bh = B.h;
+        /* Bucket physically depresses (sinks down) then springs back,
+           flashing bright while pressed. */
+        const sink = flashing ? Math.sin(Math.min(1, (now - fl) / 420) * Math.PI) * 5 : 0;
+        const base = bucketColorAt(i, B.n);
+        const r = 6, bx = x + 2, by = B.y + sink, bw2 = B.w - 4, bh = B.h;
+        const bg2 = ctx.createLinearGradient(0, by, 0, by + bh);
+        bg2.addColorStop(0, shadeColor(base, flashing ? 1.5 : 1.18));
+        bg2.addColorStop(0.45, shadeColor(base, flashing ? 1.3 : 1));
+        bg2.addColorStop(1, shadeColor(base, 0.62));
         ctx.beginPath();
         ctx.moveTo(bx + r, by);
         ctx.lineTo(bx + bw2 - r, by); ctx.arcTo(bx + bw2, by, bx + bw2, by + r, r);
         ctx.lineTo(bx + bw2, by + bh - r); ctx.arcTo(bx + bw2, by + bh, bx + bw2 - r, by + bh, r);
         ctx.lineTo(bx + r, by + bh); ctx.arcTo(bx, by + bh, bx, by + bh - r, r);
         ctx.lineTo(bx, by + r); ctx.arcTo(bx, by, bx + r, by, r);
-        ctx.closePath(); ctx.fill();
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = m >= 1 ? '#0D0B1A' : '#F3D9DC';
+        ctx.closePath();
+        ctx.fillStyle = bg2; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1; ctx.stroke();
+        /* Bevel highlight along the top edge */
+        ctx.beginPath(); ctx.moveTo(bx + r, by + 1.5); ctx.lineTo(bx + bw2 - r, by + 1.5);
+        ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.6; ctx.stroke();
+        if (flashing){
+          ctx.fillStyle = 'rgba(255,255,255,.28)';
+          ctx.fillRect(bx + 2, by + 2, bw2 - 4, bh - 4);
+        }
+        ctx.fillStyle = '#FFFFFF';
+        ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 3;
         const label = m >= 100 ? String(Math.round(m)) : ('' + m);
-        ctx.fillText(label + '×', x + B.w/2, B.y + lift + B.h/2 + 1);
+        ctx.fillText(label + '×', x + B.w/2, by + B.h/2 + 1);
+        ctx.shadowBlur = 0;
       }
       plinko.balls.forEach(b => {
+        /* Glowing motion trail — fading ghosts of recent positions */
+        if (b.trail && b.trail.length > 1){
+          for (let ti = 0; ti < b.trail.length; ti++){
+            const tp = b.trail[ti];
+            const tf = ti / b.trail.length;
+            ctx.beginPath(); ctx.arc(tp.x, tp.y, b.r * (0.35 + 0.55 * tf), 0, Math.PI*2);
+            ctx.fillStyle = 'rgba(255,184,0,' + (0.30 * tf) + ')'; ctx.fill();
+          }
+        }
         const grad = ctx.createRadialGradient(b.x - 3, b.y - 3, 1, b.x, b.y, b.r + 6);
         grad.addColorStop(0, '#FFE9A8'); grad.addColorStop(0.35, '#FFB800'); grad.addColorStop(1, 'rgba(255,184,0,0)');
         ctx.fillStyle = grad;
@@ -7860,6 +8104,10 @@
             landPlinkoBall(b, now);
             plinko.balls.splice(i, 1);
           } else {
+            /* Pulse the peg the ball just bounced off (waypoints sit
+               12px above their peg). Visual only — path unchanged. */
+            const pgi = plinko.pegs.findIndex(pg => Math.abs(pg.x - p.x) < 0.6 && Math.abs(pg.y - (p.y + 12)) < 0.6);
+            if (pgi >= 0) plinko.pegFlash.set(pgi, now);
             Sound.tick();
           }
           continue;
@@ -7874,6 +8122,10 @@
           /* Clean peg-to-peg bounce: a small hop arc between pegs. */
           b.y = a.y + (c.y - a.y) * t - Math.sin(t * Math.PI) * 7;
         }
+        /* Record the motion trail (rendered as fading ghosts). */
+        if (!b.trail) b.trail = [];
+        b.trail.push({ x: b.x, y: b.y });
+        if (b.trail.length > 9) b.trail.shift();
       }
       $('plinkoBalls').textContent = plinko.balls.length;
       drawPlinko();
@@ -7902,7 +8154,7 @@
       const pts = plinkoWaypoints(outcome.flips, outcome.bucket);
       plinko.balls.push({
         x: pts[0].x, y: pts[0].y, r: 8, bet,
-        pts, seg: 0, segStart: 0,
+        pts, seg: 0, segStart: 0, trail: [],
         bucket: outcome.bucket, mult: table[outcome.bucket],
       });
       $('plinkoBalls').textContent = plinko.balls.length;
