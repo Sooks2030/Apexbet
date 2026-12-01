@@ -170,6 +170,7 @@
       .art-baccarat{background:linear-gradient(135deg,#1E3A8A 0%,#4C1D95 52%,#7F1D2D 100%)}
       .art-roulette{background:linear-gradient(150deg,#2A1660 0%,#5B21B6 52%,#7F1D2D 118%)}
       .art-chicken{background:linear-gradient(150deg,#2A1660 0%,#6D5DF6 55%,#B45309 125%)}
+      .art-dragon{background:linear-gradient(150deg,#0F212E 0%,#213743 52%,#B45309 125%)}
       .card-art .live-tag{position:absolute;top:9px;left:9px;background:rgba(13,11,26,.65);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.12em;padding:3px 7px;border-radius:99px}
       .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
       .card-body .t{font-family:var(--font-disp);font-weight:700;font-size:16.5px}
@@ -1473,6 +1474,74 @@
       @media (min-width:901px){
         .games-sheet{border-left:1px solid var(--line);border-right:1px solid var(--line)}
       }
+      /* ============ DRAGON TOWER — STAKE-STYLE SLATE TOWER ============
+         Stake's Dragon Tower layout recoloured onto APEX.BET: a dark
+         slate control panel (#213743) beside a deep-navy tower frame
+         (#0f212e), flat #2f4553 tiles with a #213743 bevel lip, the
+         active row lit #3d5564 with a pulsing border, golden dragon
+         eggs on safe picks, crimson skull tiles, and the floating
+         green-bordered Stake win card on cashout. */
+      .dt-panel{background:#213743;border-color:#2f4553;color:#E7EEF3}
+      .dt-panel label{color:#B1BAD3}
+      .dt-panel .stat-row{border-color:rgba(255,255,255,.08);color:#B1BAD3}
+      .dt-panel .stat-row b{color:#fff}
+      .dt-mode-tabs{display:flex;background:#0f212e;border-radius:99px;padding:4px;gap:4px}
+      .dt-mode-tabs button{flex:1;border:none;background:transparent;color:#B1BAD3;font-family:var(--font-disp);font-weight:700;font-size:13.5px;letter-spacing:.04em;padding:9px 0;border-radius:99px;cursor:pointer;transition:background .15s,color .15s;min-height:40px}
+      .dt-mode-tabs button.active{background:#2f4553;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+      .dt-select{width:100%;background:#0f212e;border:1px solid #2f4553;border-radius:10px;padding:0 12px;min-height:46px;font-size:15px;font-weight:700;font-family:var(--font-disp);color:#fff;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B1BAD3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+      .dt-select:focus{border-color:#00e701;box-shadow:0 0 0 3px rgba(0,231,1,.22)}
+      .dt-select:disabled{opacity:.55;cursor:not-allowed}
+      .dt-panel .bet-input-wrap{background:#0f212e;border-color:#2f4553}
+      .dt-panel .bet-input-wrap input{color:#fff}
+      .dt-panel .qbtn{background:#2f4553;border-color:#3d5564;color:#fff}
+      .dt-panel .qbtn:disabled{opacity:.45}
+      .dt-diff-info{font-size:12.5px;color:#8FA3B8;margin:8px 0 0;line-height:1.5}
+      .dt-diff-info b{color:#FFD34D}
+      .dt-bet-btn{width:100%;min-height:54px;border:none;border-radius:12px;background:#00e701;color:#04240a;font-family:var(--font-disp);font-weight:800;font-size:17px;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 22px rgba(0,231,1,.28),inset 0 -3px 0 rgba(0,0,0,.22);transition:filter .15s,transform .08s}
+      .dt-bet-btn:hover:not(:disabled){filter:brightness(1.07)}
+      .dt-bet-btn:active:not(:disabled){transform:translateY(1px)}
+      .dt-bet-btn:disabled{opacity:.55;cursor:not-allowed}
+      .dt-rand-btn{width:100%;min-height:48px;margin-top:10px;border:1px solid #3d5564;border-radius:12px;background:#2f4553;color:#fff;font-family:var(--font-disp);font-weight:700;font-size:14.5px;letter-spacing:.03em;cursor:pointer;transition:background .15s}
+      .dt-rand-btn:hover:not(:disabled){background:#3d5564}
+      .dt-rand-btn:disabled{opacity:.5;cursor:not-allowed}
+      .dt-auto-status{font-size:12.5px;color:#8FA3B8;margin-top:9px;line-height:1.5;min-height:18px}
+      .dt-stage{background:#0f212e;border-color:#213743;background-image:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(255,150,40,.09),transparent 62%);padding:20px 18px 16px;display:flex;flex-direction:column;align-items:center}
+      .dt-dragon{width:118px;height:auto;margin:2px auto 12px;filter:drop-shadow(0 4px 14px rgba(255,150,40,.35))}
+      .dt-tower{width:100%;max-width:560px;display:flex;flex-direction:column;gap:7px}
+      .dt-row{display:flex;gap:7px;align-items:stretch}
+      .dt-rowlabel{flex:0 0 52px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding-right:2px;line-height:1.15}
+      .dt-rowlabel .rl-n{font-size:10px;font-weight:800;letter-spacing:.1em;color:#5B7186}
+      .dt-rowlabel .rl-m{font-family:var(--font-disp);font-size:12.5px;font-weight:700;color:#8FA3B8}
+      .dt-row.active .dt-rowlabel .rl-m{color:#FFD34D}
+      .dt-row.done .dt-rowlabel .rl-m{color:#7EE2A0}
+      .dt-tile{flex:1 1 0;min-width:0;height:52px;border:none;border-bottom:4px solid #213743;border-radius:9px;background:#2f4553;color:#fff;display:flex;align-items:center;justify-content:center;position:relative;padding:0;transition:transform .12s,background .15s,box-shadow .15s;cursor:default}
+      .dt-tile svg{width:30px;height:30px;pointer-events:none}
+      .dt-row.active .dt-tile{background:#3d5564;cursor:pointer;animation:dtRowPulse 1.5s ease-in-out infinite}
+      .dt-row.active .dt-tile:hover{transform:translateY(-2px);background:#476478}
+      @keyframes dtRowPulse{0%,100%{box-shadow:inset 0 0 0 1.5px rgba(140,190,230,.35)}50%{box-shadow:inset 0 0 0 2px rgba(160,210,250,.85),0 0 10px rgba(110,170,225,.25)}}
+      @media (prefers-reduced-motion: reduce){ .dt-row.active .dt-tile{animation:none} }
+      .dt-row.locked .dt-tile{opacity:.45}
+      .dt-tile.safe{background:#1a2c38;border-bottom-color:#0f212e}
+      .dt-tile.dim-safe{background:#1a2c38;border-bottom-color:#0f212e;opacity:.42}
+      .dt-tile.skull{background:#3a1d24;border:1.5px solid #FF4D6D;border-bottom:4px solid #2a1218}
+      .dt-tile.skull svg{filter:drop-shadow(0 0 7px rgba(255,77,109,.9))}
+      .dt-tile.dim-skull{background:#2a161d;border-bottom-color:#1a0d11;opacity:.55}
+      .dt-tile .dt-mult{position:absolute;top:4px;right:6px;font-size:10px;font-weight:800;letter-spacing:.03em;color:#FFD34D;background:rgba(0,0,0,.35);padding:1px 5px;border-radius:99px;pointer-events:none}
+      .dt-tile.xray-egg{box-shadow:inset 0 0 0 2px rgba(0,231,1,.75),0 0 8px rgba(0,231,1,.3)}
+      .dt-tile.xray-skull{box-shadow:inset 0 0 0 2px rgba(255,77,94,.85),0 0 8px rgba(255,77,94,.35)}
+      .dt-wincard{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.85);min-width:210px;background:rgba(15,33,46,.97);border:2.5px solid #00e701;border-radius:14px;padding:18px 26px 16px;text-align:center;z-index:8;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 26px rgba(0,231,1,.25)}
+      .dt-wincard.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+      .dt-wincard .wc-m{font-family:var(--font-disp);font-weight:800;font-size:27px;color:#00e701;line-height:1.1}
+      .dt-wincard .wc-div{height:1.5px;background:rgba(255,255,255,.22);margin:11px 4px}
+      .dt-wincard .wc-p{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--font-disp);font-weight:800;font-size:19px;color:#FFD34D}
+      .dt-hint{color:#5B7186;font-size:12.5px;margin:14px 2px 0;text-align:center;line-height:1.55;max-width:560px}
+      .dt-hint b{color:#8FA3B8}
+      @media (max-width:640px){
+        .dt-tile{height:48px}
+        .dt-tile svg{width:26px;height:26px}
+        .dt-rowlabel{flex-basis:44px}
+        .dt-dragon{width:92px}
+      }
     </style>
   </head>
   <body>
@@ -1619,6 +1688,10 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.8" cy="5.4" r="2.2"/><path d="M18.9 5.2 21.4 4.2l-1 2.4"/><path d="M15.3 7.1C11.6 7.9 8.9 10.8 8.9 14.3c0 .9.2 1.8.6 2.6H6.2l2.3 2.4M9.5 16.9c1 1.5 2.8 2.4 4.9 2.4 3.2 0 5.7-2.3 5.7-5.3 0-1.1-.3-2.2-.9-3"/><path d="M2 22h20" stroke-dasharray="3.5 3"/></svg>
           Chicken <span class="newb">NEW</span>
         </button>
+        <button class="nav-tab" data-game="dragontower">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-3.2C6.9 16.9 5.5 15 5.5 12.6A6.5 6.5 0 0 1 12 6c.7-1.3 2-2.3 3.5-2.6L14.2 5l2.2-.5L15.3 6.3c1.9 1 3.2 3 3.2 5.2 0 2.9-2 5.4-4.8 6.1V21"/><path d="M3 21h18"/></svg>
+          Dragon Tower <span class="newb">NEW</span>
+        </button>
         <div class="side-divider"></div>
         <div class="side-label">Account</div>
         <button class="nav-tab admin-tab admin-only" id="sideAdmin" style="display:none">
@@ -1637,8 +1710,8 @@
         <section class="game-view active" id="view-lobby">
           <div class="hero">
             <div class="hero-kicker">Apex Originals</div>
-            <h1>Nine originals.<br />One golden vault.</h1>
-            <p>Crash, Mines, Plinko, Case Unbox, Blackjack, Apex Olympus, Baccarat, Roulette and Chicken — all running on free virtual Coins. Ride the curve, dodge the bombs, crack the Royal Case, beat the dealer, climb the temple reels, call Player or Banker, spin the wheel, and guide the chicken across the highway.</p>
+            <h1>Ten originals.<br />One golden vault.</h1>
+            <p>Crash, Mines, Plinko, Case Unbox, Blackjack, Apex Olympus, Baccarat, Roulette, Chicken and Dragon Tower — all running on free virtual Coins. Ride the curve, dodge the bombs, crack the Royal Case, beat the dealer, climb the temple reels, call Player or Banker, spin the wheel, guide the chicken across the highway, and climb the dragon's tower egg by egg.</p>
             <div class="hero-row">
               <button class="hero-play" id="heroPlay">PLAY NOW</button>
               <div class="rain-timer">
@@ -1768,6 +1841,18 @@
                 </svg>
               </div>
               <div class="card-body"><div class="t">Chicken</div><div class="d">Guide the chicken across traffic lane by lane — cash out before getting hit.</div><div class="play">PLAY →</div></div>
+            </button>
+            <button class="game-card" data-open="dragontower">
+              <div class="card-art art-dragon"><span class="live-tag">NEW</span>
+                <svg width="84" height="84" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <path d="M60 8 L74 30 L96 22 L84 42 L102 40 L86 56 C92 66 90 78 82 84 L74 70 L62 82 L54 68 L40 78 C34 68 36 54 44 46 L28 44 L44 32 L32 16 L52 24 Z" fill="rgba(255,150,40,.2)" stroke="#FFB800" stroke-width="2.5" stroke-linejoin="round"/>
+                  <ellipse cx="38" cy="98" rx="11" ry="14" fill="#FFB800" stroke="#FFE9A8" stroke-width="2"/>
+                  <ellipse cx="62" cy="102" rx="11" ry="14" fill="#F59E0B" stroke="#FFE9A8" stroke-width="2"/>
+                  <ellipse cx="86" cy="98" rx="11" ry="14" fill="#FFB800" stroke="#FFE9A8" stroke-width="2"/>
+                  <path d="M33 92l3 3M60 97l3 3M84 93l3 3" stroke="#8a5c00" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-body"><div class="t">Dragon Tower</div><div class="d">Climb 9 rows of dragon eggs, dodge the skulls — Master pays up to 220,449.60×.</div><div class="play">PLAY →</div></div>
             </button>
           </div>
 
@@ -2277,6 +2362,87 @@
                 </div>
               </div>
               <p style="color:var(--muted2);font-size:12.5px;margin:12px 2px 0" id="chickHint">Easy is a 24-lane run — ~13% risk a lane, climbing 1.03× to a 24.00× golden finish. Medium ~12% / ~1.13× · Hard ~24% / ~1.30× · Expert ~40% / ~1.65× are endless. Cash out whenever you like. Drag the road sideways (or swipe / scroll) to scout ahead — hopping snaps the camera back to the chicken.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== DRAGON TOWER ========== -->
+        <section class="game-view" id="view-dragontower">
+          <button class="back-btn" data-open="lobby">← Back to Lobby</button>
+          <div class="game-head">
+            <h1>Dragon Tower</h1><span class="orig">Apex Original</span>
+            <p>Climb the dragon's tower one row at a time — every row hides golden dragon eggs and deadly skulls. Pick an egg to climb, cash out whenever you like, and clear all 9 rows for the top payout.</p>
+          </div>
+          <div class="game-layout">
+            <div class="panel dt-panel">
+              <div class="dt-mode-tabs" role="tablist" aria-label="Dragon Tower mode">
+                <button type="button" id="dtTabManual" class="active" role="tab" aria-selected="true">Manual</button>
+                <button type="button" id="dtTabAuto" role="tab" aria-selected="false">Auto</button>
+              </div>
+              <div id="dtManualPane">
+                <div class="fld">
+                  <label for="dtBet">Bet Amount</label>
+                  <div class="bet-row">
+                    <div class="bet-input-wrap">
+                      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFB800"/><path d="M12 7.4 L14.1 15.2 L9.9 15.2 Z" fill="#8a5c00"/></svg>
+                      <input id="dtBet" class="num" type="number" min="0" step="10" value="100" inputmode="decimal" />
+                      <span class="cur">COINS</span>
+                    </div>
+                    <div class="quick-btns">
+                      <button class="qbtn" data-qb="dtBet" data-op="half">½</button>
+                      <button class="qbtn" data-qb="dtBet" data-op="double">2×</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="fld">
+                  <label for="dtDiff">Difficulty</label>
+                  <select id="dtDiff" class="dt-select" aria-label="Dragon Tower difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                    <option value="expert">Expert</option>
+                    <option value="master">Master</option>
+                  </select>
+                  <p class="dt-diff-info" id="dtDiffInfo"></p>
+                </div>
+                <button class="dt-bet-btn" id="dtAction">Bet</button>
+                <button class="dt-rand-btn" id="dtRandom" style="display:none">Pick Random Tile</button>
+              </div>
+              <div id="dtAutoPane" style="display:none">
+                <div class="fld">
+                  <label for="dtAutoBets">Number of Bets <span style="color:#8FA3B8;font-weight:600">(0 = unlimited)</span></label>
+                  <input id="dtAutoBets" class="plain-input num" type="number" min="0" max="1000" step="1" value="10" inputmode="numeric" style="background:#0f212e;border-color:#2f4553;color:#fff" />
+                </div>
+                <div class="fld">
+                  <label for="dtAutoRow">Auto Cashout at Row (1 – 9)</label>
+                  <input id="dtAutoRow" class="plain-input num" type="number" min="1" max="9" step="1" value="3" inputmode="numeric" style="background:#0f212e;border-color:#2f4553;color:#fff" />
+                </div>
+                <button class="dt-bet-btn" id="dtAutoBtn">Start Autobet</button>
+                <div class="dt-auto-status" id="dtAutoStatus">Autobet picks a random tile each row and cashes out at your target row, using the Bet Amount and Difficulty set in the Manual tab.</div>
+              </div>
+              <div class="stat-rows">
+                <div class="stat-row"><span>Rows climbed</span><b class="num" id="dtRowsOut">0 / 9</b></div>
+                <div class="stat-row"><span>Current multiplier</span><b class="num" id="dtMultOut">1.00×</b></div>
+                <div class="stat-row"><span>Next row pays</span><b class="num" id="dtNextOut">—</b></div>
+                <div class="stat-row"><span>Last climb</span><b class="num" id="dtLastOut">—</b></div>
+              </div>
+            </div>
+            <div class="stage dt-stage" id="dtStage">
+              <svg class="dt-dragon" viewBox="0 0 120 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="dtDragonG" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFD34D"/><stop offset=".55" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/>
+                  </linearGradient>
+                </defs>
+                <path fill="url(#dtDragonG)" d="M10 33 L22 25 L18 15 L28 21 L34 10 L37 22 C44 17 52 15 59 17 L76 3 L73 18 L87 10 L81 25 C90 28 97 34 100 42 L88 39 C85 34 79 31 71 31 L42 31 C34 31 27 33 21 37 L14 41 L17 35 Z M71 38 L66 47 L60 39 C54 43 46 44 39 42 L45 36 Z M100 42 L112 36 L108 46 L114 48 L103 52 Z"/>
+              </svg>
+              <div class="dt-tower" id="dtTower" aria-label="Dragon Tower board"></div>
+              <div class="dt-wincard" id="dtWinCard" role="status">
+                <div class="wc-m" id="dtWinMult">1.00×</div>
+                <div class="wc-div"></div>
+                <div class="wc-p"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFB800"/><path d="M12 7.4 L14.1 15.2 L9.9 15.2 Z" fill="#8a5c00"/></svg><span id="dtWinAmt">0.00</span></div>
+              </div>
+              <p class="dt-hint" id="dtHint">Pick a difficulty and hit <b>Bet</b> — then climb: click a tile in the glowing row. An egg climbs, a skull ends the climb. Cash out any time, or clear all 9 rows to auto-cash the top payout.</p>
             </div>
           </div>
         </section>
@@ -2981,6 +3147,7 @@
           <button class="gsheet-card" data-sheet-game="baccarat"><span class="gt">Baccarat</span><span class="gd">Player, Banker or Tie — closest to 9 wins.</span><span class="gp">PLAY →</span></button>
           <button class="gsheet-card" data-sheet-game="roulette"><span class="gt">Roulette</span><span class="gd">Numbers, colors or dozens — spin for up to 36x.</span><span class="gp">PLAY →</span></button>
           <button class="gsheet-card" data-sheet-game="chicken"><span class="gt">Chicken</span><span class="gd">Cross the highway lane by lane — cash out before traffic hits.</span><span class="gp">PLAY →</span></button>
+          <button class="gsheet-card" data-sheet-game="dragontower"><span class="gt">Dragon Tower</span><span class="gd">Climb 9 rows of dragon eggs — dodge the skulls.</span><span class="gp">PLAY →</span></button>
         </div>
       </div>
     </div>
@@ -2997,6 +3164,11 @@
        localStorage under apex_updates_seen). Admin-added entries are
        stored on top of this list under apex_custom_updates. */
     const SITE_UPDATES = [
+      { version: '1.11.0', date: '2026-11-30', category: 'NEW', title: 'Dragon Tower — New Game', changes: [
+        'Dragon Tower joins the lobby as the 10th Apex Original: climb a 9-row tower of dragon eggs and skulls in Stake style — pick an egg to climb, cash out whenever you like, clear all 9 rows for the top payout.',
+        'Five difficulties: Easy (4 tiles, up to 11.27x), Medium (3 tiles, 32.48x), Hard (2 tiles, 430.08x), Expert (3 tiles, 16,533.72x) and Master (4 tiles, up to 220,449.60x).',
+        'Manual and Auto modes: Autobet picks random tiles and cashes out at your target row, and a Pick Random Tile button rides along in Manual once a climb starts.'
+      ]},
       { version: '1.10.0', date: '2026-11-29', category: 'IMPROVED', title: 'Chicken Road — Endless Highway', changes: [
         'Chicken gets the full Chicken Road look: a brick tunnel start, a big cartoon chicken, cast-iron manhole medallions on every lane, construction barriers dropping on cleared lanes, and fire vents glowing along the curb.',
         'The road is now endless — no more finish line. Lanes generate forever ahead of the chicken while the camera scrolls, and multipliers keep growing lane after lane on every difficulty.',
@@ -9181,6 +9353,279 @@
     chickSetDiffUI();
     chickInitDrag();
 
+    /* ==================== DRAGON TOWER ====================
+       Stake-style tower climb: 9 rows, Row 1 at the bottom. Every
+       row's skull positions are dealt up front at Bet (pre-determined,
+       exactly like Mines' mineSet — the Admin X-Ray below reads the
+       same dt.skulls map the picks resolve against, so the preview
+       can never disagree with the climb). Multipliers are the brief's
+       exact endpoints (Easy 1.31x → 11.27x … Master 3.92x →
+       220,449.60x) with a smooth geometric climb between them — a
+       consistent ~0.981 per-step retention on all five difficulties.
+       Wagers funnel through placeBet() and every ending settles once
+       through settle(), so balance, Stats & Fairness, Live Bets and
+       the Firebase sync all move exactly like every other game. */
+    const DT_EGG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="dtEggG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".55" stop-color="#FFB800"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><path d="M12 2.6c3.1 0 6.3 5.4 6.3 10.1a6.3 6.3 0 1 1-12.6 0C5.7 8 8.9 2.6 12 2.6z" fill="url(#dtEggG)"/><circle cx="9.2" cy="10.5" r="1" fill="#B45309" opacity=".55"/><circle cx="14.6" cy="13.8" r="1.2" fill="#B45309" opacity=".45"/><circle cx="10.8" cy="16.6" r=".8" fill="#B45309" opacity=".5"/><ellipse cx="9.6" cy="7.6" rx="1.6" ry="2.4" fill="#FFF7D6" opacity=".65" transform="rotate(-18 9.6 7.6)"/></svg>';
+    const DT_SKULL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4a8.1 8.1 0 0 0-8.1 8.1c0 3 1.7 5.6 4.1 7v3a1.6 1.6 0 0 0 1.6 1.6h4.8A1.6 1.6 0 0 0 16 20.5v-3c2.4-1.4 4.1-4 4.1-7A8.1 8.1 0 0 0 12 2.4z" fill="#FF8FA3"/><circle cx="8.6" cy="11" r="1.9" fill="#3a1d24"/><circle cx="15.4" cy="11" r="1.9" fill="#3a1d24"/><path d="M12 13.4l1.3 2.4h-2.6z" fill="#3a1d24"/><path d="M10 18.6v2M12 18.6v2M14 18.6v2" stroke="#3a1d24" stroke-width="1.1" stroke-linecap="round"/></svg>';
+    const DT_DIFFS = {
+      easy:   { label:'Easy',   cols:4, eggs:3, mults:[1.31, 1.71, 2.24, 2.94, 3.84, 5.03, 6.58, 8.61, 11.27] },
+      medium: { label:'Medium', cols:3, eggs:2, mults:[1.47, 2.16, 3.19, 4.69, 6.91, 10.17, 14.98, 22.06, 32.48] },
+      hard:   { label:'Hard',   cols:2, eggs:1, mults:[1.96, 3.85, 7.54, 14.80, 29.03, 56.96, 111.74, 219.22, 430.08] },
+      expert: { label:'Expert', cols:3, eggs:1, mults:[2.94, 8.65, 25.46, 74.92, 220.47, 648.80, 1909.26, 5618.46, 16533.72] },
+      master: { label:'Master', cols:4, eggs:1, mults:[3.92, 15.38, 60.37, 236.89, 929.60, 3647.96, 14315.40, 56176.72, 220449.60] }
+    };
+    const dt = { active:false, over:false, bet:0, diff:'medium', row:0, skulls:[], picked:[], hasCashedOut:false, autoRound:false, tileEls:[], rowEls:[] };
+    const dtAuto = { running:false, left:0, targetRow:3, timer:null, roundsDone:0 };
+    let dtWinTimer = null;
+    function dtDiff(){ return DT_DIFFS[dt.diff]; }
+    function dtMultAt(rows){ return rows <= 0 ? 1 : dtDiff().mults[rows - 1]; }
+    function dtSetDiffInfo(){
+      const d = dtDiff();
+      $('dtDiffInfo').innerHTML = '<b>' + d.label + '</b> — ' + d.cols + ' tiles per row · ' + d.eggs + ' egg' + (d.eggs > 1 ? 's' : '') + ' / ' + (d.cols - d.eggs) + ' skull' + (d.cols - d.eggs > 1 ? 's' : '') + ' · top payout <b>' + fmtX(d.mults[8]) + '</b>';
+    }
+    function dtBuildTower(){
+      const t = $('dtTower'); t.innerHTML = '';
+      dt.tileEls = []; dt.rowEls = [];
+      const d = dtDiff();
+      for (let r = 9; r >= 1; r--){
+        const rowEl = document.createElement('div');
+        rowEl.className = 'dt-row';
+        const lab = document.createElement('div');
+        lab.className = 'dt-rowlabel';
+        lab.innerHTML = '<span class="rl-n">ROW ' + r + '</span><span class="rl-m">' + fmtX(d.mults[r - 1]) + '</span>';
+        rowEl.appendChild(lab);
+        const tiles = [];
+        for (let c = 0; c < d.cols; c++){
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'dt-tile';
+          b.setAttribute('aria-label', 'Row ' + r + ' tile ' + (c + 1));
+          b.disabled = true;
+          ((rr, cc) => { b.addEventListener('click', () => dtPick(rr, cc)); })(r, c);
+          rowEl.appendChild(b);
+          tiles.push(b);
+        }
+        t.appendChild(rowEl);
+        dt.rowEls[r] = rowEl; dt.tileEls[r] = tiles;
+      }
+      dtPaintRows();
+    }
+    function dtPaintRows(){
+      for (let r = 1; r <= 9; r++){
+        const rowEl = dt.rowEls[r]; if (!rowEl) continue;
+        const isNext = dt.active && !dt.over && r === dt.row + 1;
+        rowEl.classList.toggle('done', r <= dt.row);
+        rowEl.classList.toggle('active', isNext);
+        rowEl.classList.toggle('locked', dt.active && !dt.over && r > dt.row + 1);
+        (dt.tileEls[r] || []).forEach(b => { b.disabled = !isNext; });
+      }
+    }
+    function dtSetControlsLocked(){
+      const roundLive = dt.active && !dt.over;
+      const busy = roundLive || dtAuto.running;
+      $('dtBet').disabled = busy;
+      document.querySelectorAll('.qbtn[data-qb="dtBet"]').forEach(b => { b.disabled = busy; });
+      $('dtDiff').disabled = busy;
+      $('dtTabManual').disabled = roundLive;
+      $('dtTabAuto').disabled = roundLive;
+      $('dtAutoBets').disabled = busy;
+      $('dtAutoRow').disabled = busy;
+      $('dtAutoBtn').disabled = roundLive && !dtAuto.running;
+    }
+    function dtUpdatePanel(){
+      const d = dtDiff();
+      $('dtRowsOut').textContent = dt.row + ' / 9';
+      $('dtMultOut').textContent = fmtX(dtMultAt(dt.row));
+      $('dtNextOut').textContent = (dt.active && !dt.over && dt.row < 9)
+        ? fmtX(d.mults[dt.row]) + ' (' + fmt(dt.bet * d.mults[dt.row]) + ')'
+        : '—';
+      const act = $('dtAction');
+      if (dt.active && !dt.over){
+        act.textContent = dt.row === 0 ? 'Pick a Tile to Climb' : 'Cashout · ' + fmt(Math.floor(dt.bet * dtMultAt(dt.row) * 100) / 100) + ' Coins';
+        act.disabled = dt.row === 0;
+        $('dtRandom').style.display = '';
+      } else {
+        act.textContent = 'Bet'; act.disabled = false;
+        $('dtRandom').style.display = 'none';
+      }
+      dtPaintRows();
+      dtSetControlsLocked();
+    }
+    function dtHideWinCard(){
+      if (dtWinTimer){ clearTimeout(dtWinTimer); dtWinTimer = null; }
+      $('dtWinCard').classList.remove('show');
+    }
+    function dtStart(fromAuto){
+      let bet = readBet('dtBet');
+      const placed = placeBet(bet, 'Dragon Tower', 'dtBet');
+      if (placed === false) return false;
+      bet = placed;
+      dt.bet = bet; dt.row = 0; dt.active = true; dt.over = false;
+      dt.hasCashedOut = false; dt.autoRound = !!fromAuto; dt.picked = [];
+      /* Deal every row's skulls up front — the climb is fully
+         pre-determined before the first pick. */
+      const d = dtDiff();
+      dt.skulls = [];
+      for (let r = 1; r <= 9; r++){
+        const skullCount = d.cols - d.eggs;
+        const set = new Set();
+        while (set.size < skullCount) set.add(Math.floor(Math.random() * d.cols));
+        dt.skulls[r] = set;
+      }
+      dtHideWinCard();
+      dtBuildTower();
+      dtUpdatePanel();
+      $('dtHint').innerHTML = 'Climbing on <b>' + d.label + '</b> — click a tile in the glowing row. An egg climbs, a skull ends the climb.';
+      if (!fromAuto) Sound.pop();
+      return true;
+    }
+    function dtRevealAll(hitR, hitC){
+      for (let r = 1; r <= 9; r++){
+        (dt.tileEls[r] || []).forEach((tile, c) => {
+          if (tile.classList.contains('safe') || tile.classList.contains('skull')) return;
+          if (dt.skulls[r] && dt.skulls[r].has(c)){
+            tile.classList.add('dim-skull'); tile.innerHTML = DT_SKULL_SVG;
+          } else {
+            tile.classList.add('dim-safe'); tile.innerHTML = DT_EGG_SVG;
+          }
+        });
+      }
+    }
+    function dtPick(r, c){
+      if (!dt.active || dt.over || r !== dt.row + 1) return;
+      const tile = dt.tileEls[r][c];
+      if (dt.skulls[r].has(c)){
+        dt.over = true; dt.active = false;
+        tile.classList.add('skull'); tile.innerHTML = DT_SKULL_SVG;
+        dtRevealAll(r, c);
+        settle(0, dt.bet, 'Dragon Tower');
+        Sound.thud();
+        const stage = $('dtStage');
+        stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
+        $('dtLastOut').textContent = 'Skull on row ' + r + ' · −' + fmt(dt.bet);
+        $('dtHint').innerHTML = 'A skull on <b>row ' + r + '</b> — the climb is over and the eggs you passed are revealed. Hit <b>Bet</b> to climb again.';
+        dtUpdatePanel();
+        if (dt.autoRound) dtAutoAfterRound();
+        return;
+      }
+      dt.row = r; dt.picked.push(c);
+      tile.classList.add('safe');
+      tile.innerHTML = DT_EGG_SVG + '<span class="dt-mult">' + fmtX(dtDiff().mults[r - 1]) + '</span>';
+      Sound.chime(r);
+      if (r === 9){ dtCashout(true); return; }
+      dtUpdatePanel();
+      if (dt.autoRound) dtAutoContinue();
+    }
+    function dtCashout(autoTop){
+      /* Cashout fires at most once per climb, and never before row 1. */
+      if (!dt.active || dt.hasCashedOut || dt.row < 1) return;
+      dt.hasCashedOut = true;
+      const mult = dtMultAt(dt.row);
+      const payout = Math.floor(dt.bet * mult * 100) / 100;
+      dt.active = false; dt.over = true;
+      settle(payout, dt.bet, 'Dragon Tower');
+      dtRevealAll(-1, -1);
+      Sound.coinCascade(mult >= 5);
+      $('dtLastOut').textContent = fmtX(mult) + ' · +' + fmt(payout - dt.bet);
+      $('dtWinMult').textContent = fmtX(mult);
+      $('dtWinAmt').textContent = fmt(payout);
+      $('dtWinCard').classList.add('show');
+      if (dtWinTimer) clearTimeout(dtWinTimer);
+      dtWinTimer = setTimeout(dtHideWinCard, 4200);
+      $('dtHint').innerHTML = (autoTop ? 'Top of the tower — auto-cashed ' : 'Cashed out ') + '<b>' + fmt(payout) + ' Coins</b> at <b>' + fmtX(mult) + '</b>. The eggs you left behind are revealed. Hit <b>Bet</b> to climb again.';
+      dtUpdatePanel();
+      if (dt.autoRound) dtAutoAfterRound();
+    }
+    /* ---------- Autobet ---------- */
+    function dtAutoStatus(msg){ $('dtAutoStatus').textContent = msg; }
+    function dtAutoStop(reason){
+      dtAuto.running = false;
+      if (dtAuto.timer){ clearTimeout(dtAuto.timer); dtAuto.timer = null; }
+      $('dtAutoBtn').textContent = 'Start Autobet';
+      if (reason) dtAutoStatus(reason);
+      dtSetControlsLocked();
+    }
+    function dtAutoNext(){
+      if (!dtAuto.running) return;
+      if (dtAuto.left > 0 && dtAuto.roundsDone >= dtAuto.left){
+        dtAutoStop('Autobet finished — ' + dtAuto.roundsDone + ' climb' + (dtAuto.roundsDone === 1 ? '' : 's') + ' played.');
+        return;
+      }
+      if (!dtStart(true)){ dtAutoStop('Autobet stopped — the bet could not be placed. Check your balance and bet amount.'); return; }
+      dtAutoStatus('Autobet running — climb ' + (dtAuto.roundsDone + 1) + (dtAuto.left > 0 ? ' of ' + dtAuto.left : '') + ' · cashout at row ' + dtAuto.targetRow + '.');
+      dtAuto.timer = setTimeout(dtAutoStep, 480);
+    }
+    function dtAutoStep(){
+      if (!dtAuto.running || !dt.active || dt.over) return;
+      dtPick(dt.row + 1, Math.floor(Math.random() * dtDiff().cols));
+    }
+    function dtAutoContinue(){
+      if (!dtAuto.running) return;
+      if (dt.row >= dtAuto.targetRow){ dtCashout(false); return; }
+      dtAuto.timer = setTimeout(dtAutoStep, 420);
+    }
+    function dtAutoAfterRound(){
+      dtAuto.roundsDone++;
+      if (!dtAuto.running) return;
+      dtAuto.timer = setTimeout(dtAutoNext, 800);
+    }
+    $('dtAutoBtn').addEventListener('click', () => {
+      if (dtAuto.running){
+        /* Stop: settle the live climb fairly — cash it out if it has
+           climbed at least one row, refund it untouched if it hasn't. */
+        dtAutoStop('Autobet stopped after ' + dtAuto.roundsDone + ' climb' + (dtAuto.roundsDone === 1 ? '' : 's') + '.');
+        if (dt.active && !dt.over){
+          if (dt.row >= 1) dtCashout(false);
+          else {
+            dt.hasCashedOut = true; dt.active = false; dt.over = true;
+            settle(dt.bet, dt.bet, 'Dragon Tower');
+            dtRevealAll(-1, -1);
+            $('dtLastOut').textContent = 'Autobet stopped · bet refunded';
+            dtUpdatePanel();
+          }
+        }
+        return;
+      }
+      if (dt.active){ toast('Finish the current climb before starting Autobet.', 'gold'); return; }
+      const n = clamp(Math.floor(parseFloat($('dtAutoBets').value) || 0), 0, 1000);
+      $('dtAutoBets').value = n;
+      dtAuto.targetRow = clamp(Math.floor(parseFloat($('dtAutoRow').value) || 3), 1, 9);
+      $('dtAutoRow').value = dtAuto.targetRow;
+      dtAuto.left = n; dtAuto.roundsDone = 0; dtAuto.running = true;
+      $('dtAutoBtn').textContent = 'Stop Autobet';
+      dtSetControlsLocked();
+      Sound.click();
+      dtAutoNext();
+    });
+    /* ---------- Panel wiring ---------- */
+    function dtShowPane(auto){
+      $('dtTabManual').classList.toggle('active', !auto);
+      $('dtTabAuto').classList.toggle('active', auto);
+      $('dtTabManual').setAttribute('aria-selected', String(!auto));
+      $('dtTabAuto').setAttribute('aria-selected', String(auto));
+      $('dtManualPane').style.display = auto ? 'none' : '';
+      $('dtAutoPane').style.display = auto ? '' : 'none';
+    }
+    $('dtTabManual').addEventListener('click', () => { if (!dt.active){ dtShowPane(false); Sound.click(); } });
+    $('dtTabAuto').addEventListener('click', () => { if (!dt.active){ dtShowPane(true); Sound.click(); } });
+    $('dtAction').addEventListener('click', () => {
+      if (dt.active && !dt.over){ if (dt.row > 0) dtCashout(false); }
+      else if (!dt.active){ Sound.click(); dtStart(false); }
+    });
+    $('dtRandom').addEventListener('click', () => {
+      if (!dt.active || dt.over) return;
+      dtPick(dt.row + 1, Math.floor(Math.random() * dtDiff().cols));
+    });
+    $('dtDiff').addEventListener('change', () => {
+      dt.diff = $('dtDiff').value;
+      dtSetDiffInfo();
+      if (!dt.active) dtBuildTower();
+      Sound.click();
+    });
+    dt.diff = $('dtDiff').value;
+    dtSetDiffInfo();
+    dtBuildTower();
+    dtUpdatePanel();
+
     /* ==================== ADMIN X-RAY — LIVE OUTCOME PREVIEW ====================
        Owner-only (isAdmin() — suksdorfg@gmail.com). Reads the already-
        determined state of every active round and renders it into the
@@ -9263,6 +9708,21 @@
         }
         cards.push(xrayCard('CHICKEN — LIVE RUN', true, rows + 'Cleared so far: <b>' + chick.step + '</b>' + (cd.lanes ? ' / ' + cd.lanes + ' · finish pays <b>' + chickFmtMult(cd.cap) + '</b>' : '') + ' · ' + cd.label + ' · bet ' + fmt(chick.bet) + ' Coins'));
       } else cards.push(xrayIdle('CHICKEN'));
+      /* Dragon Tower — full 9-row egg/skull map of the active climb
+         (Row 9 at the top, Row 1 at the bottom, same as the tower). */
+      if (dt.active && !dt.over){
+        const dd = DT_DIFFS[dt.diff];
+        let grid = '';
+        for (let r = 9; r >= 1; r--){
+          for (let c = 0; c < dd.cols; c++){
+            const skull = !!(dt.skulls[r] && dt.skulls[r].has(c));
+            grid += '<span class="' + (skull ? 'mine' : 'gem') + (r <= dt.row ? ' seen' : '') + '">' + (skull ? '💀' : '🥚') + '</span>';
+          }
+        }
+        cards.push(xrayCard('DRAGON TOWER — LIVE MAP', true,
+          '<div class="xray-mini" style="grid-template-columns:repeat(' + dd.cols + ',1fr)">' + grid + '</div>'
+          + '<div style="margin-top:6px">' + dd.label + ' · climbed <b>' + dt.row + ' / 9</b> rows · next row pays <b>' + fmtX(dd.mults[dt.row]) + '</b> · bet ' + fmt(dt.bet) + ' Coins</div>'));
+      } else cards.push(xrayIdle('DRAGON TOWER'));
       return cards.join('');
     }
     function xrayApplyOverlays(){
@@ -9277,6 +9737,17 @@
       chick.laneEls.forEach((el, i) => {
         el.classList.toggle('xray-haz', !!(on && chick.active && chickHazardAt(i)));
       });
+      /* Dragon Tower board overlay: green outline on egg tiles, red on skulls. */
+      if (dt.tileEls){
+        for (let r = 1; r <= 9; r++){
+          const tiles = dt.tileEls[r] || [];
+          for (let c = 0; c < tiles.length; c++){
+            const live = !!(on && dt.active && !dt.over && dt.skulls[r]);
+            tiles[c].classList.toggle('xray-skull', !!(live && dt.skulls[r].has(c)));
+            tiles[c].classList.toggle('xray-egg', !!(live && !dt.skulls[r].has(c)));
+          }
+        }
+      }
     }
     function xrayTick(){
       const sec = $('xraySec'), hud = $('xrayHud');
